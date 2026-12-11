@@ -14,7 +14,7 @@ So… I built this site. This post walks through the decisions behind it, and th
 
 ## Static, because there's nothing to run
 
-The site is built with [Astro](https://astro.build) and comes out as plain static files: HTML, CSS, fonts and two PDFs. No server runtime, no database. Posts are Markdown files in the repo, so writing one means adding a file and pushing a commit - no CMS and no admin panel (which also means no password for me to forget).
+The site is built with [Astro](https://astro.build) and comes out as plain static files: HTML, CSS, fonts, an RSS feed and two PDFs. No server runtime, no database. Posts are Markdown files in the repo, so writing one means adding a file and pushing a commit - no CMS and no admin panel (which also means no password for me to forget).
 
 Astro checks every post against a schema when it builds. A post needs a title, a description, a date and at least one tag, and tags come from a fixed list in the code:
 
@@ -32,15 +32,15 @@ The plan for hosting is Cloudflare Pages: every push to `main` gets built and de
 
 ## Dark, editorial, and every value in one file
 
-I wanted the site to look like somebody designed it on purpose, rather than a template with my name swapped in.
+The goal was a site that looks like somebody designed it on purpose, rather than a template with my name swapped in.
 
 [TODO Alex: why dark and editorial - taste, books, something else?]
 
 So it's dark only: an ink background (`#14130f`) with paper-coloured text (`#e8e4da`), never pure black or pure white. No light mode, no theme switch. There's exactly one accent colour, a muted moss green, and it means one thing: this is a link (or the page you're on). Even the focus ring around a selected link is paper rather than moss, so the green never starts meaning two things.
 
-Every colour, font size, spacing step, radius and animation duration lives in one file, `tokens.css`, named by what it's for (`--color-text-muted`, `--space-section`) instead of what it looks like. Everything else uses those names. And since I don't trust myself to remember that forever… there's a test for it. It scans every other stylesheet and fails if it finds a raw hex colour or a pixel value. A second test checks every text and background pair against the WCAG 2.2 AA contrast minimums, and also fails if the contrast table in the docs no longer matches the actual colours.
+Every colour, font size, spacing step, radius and animation duration lives in one file, `tokens.css`, named by what it's for (`--color-text-muted`, `--space-section`) instead of what it looks like. Everything else uses those names. And since nobody remembers a rule like that forever… there's a test for it. It scans every other stylesheet and fails if it finds a raw hex colour or a pixel value. A second test checks every text and background pair against the WCAG 2.2 AA contrast minimums, and also fails if the contrast table in the docs no longer matches the actual colours.
 
-The editorial bits each have a job. Thin rules separate sections. The first paragraph of a post opens with a drop cap (look up). The reading column is about 70 characters wide - and yes, there's a test that measures it on a wide screen and fails if a line runs outside 45 to 90 characters.
+The editorial bits each have a job. Thin rules separate sections. The first paragraph of a post opens with a drop cap (look up). The reading column is about 70 characters wide - and yes, there's a test that measures a paragraph on a wide screen and fails if it averages outside 45 to 90 characters per line.
 
 ## All serif (well, almost)
 
@@ -56,7 +56,7 @@ So that's two serifs and a mono. Calling it "all serif" is a slight stretch… b
 
 All three are self-hosted. The font files come from the Fontsource packages, get bundled into the build and are served from alexkuchar.com itself - no Google Fonts. That way, opening a page here doesn't tell anyone else that you did. There's a test for that too: it loads every page and fails if the browser makes a single request to another origin.
 
-One small detail I like: the fonts are cut down to the Latin character set, which covers the German ä, ö, ü and ß… except the capital ẞ, which lives in a different file. So each font has a second, tiny entry just for that one letter, and your browser only downloads it on a page that actually uses it.
+One small detail: the fonts are cut down to the Latin character set, which covers the German ä, ö, ü and ß… except the capital ẞ, which lives in a different file. So each font has a second, tiny entry just for that one letter, and your browser only downloads it on a page that actually uses it.
 
 ## One test seam: the built site
 
@@ -73,7 +73,7 @@ Every page has to:
 
 Some rules are about the build itself, so a few tests build the site from tiny fixture posts: one with a tag that isn't on the list and one with a missing field (both builds have to fail), and one draft (which has to appear nowhere in the output).
 
-(Full disclosure: the token checks are the one exception. They're plain Node tests that read the stylesheet directly - you don't need a browser to spot a stray hex value.)
+(Full disclosure: there are two small exceptions. The token checks are plain Node tests that read the stylesheet directly - you don't need a browser to spot a stray hex value. And one test makes sure the patterns the CV tests use to look for a phone number or a street address actually catch a made-up one.)
 
 Dogear's API tests follow the same idea: they run the whole application against real PostgreSQL, Elasticsearch and friends in Testcontainers, instead of poking at its insides.
 
@@ -81,7 +81,7 @@ Dogear's API tests follow the same idea: they run the whole application against 
 
 ## The CV is a web page first
 
-I didn't want to keep an English PDF and a German PDF in sync by hand (they would drift - it's only a question of when). So the CV exists once in the repo, in English and German side by side. That one source renders the [/cv](/cv/) and [/cv/de](/cv/de/) pages, and after the site is built, a small script opens both pages in Playwright's Chromium and prints them to PDF. A print stylesheet does the rest: A4 pages, ink on white instead of the dark screen design, with its own small set of print tokens.
+Keeping an English PDF and a German PDF in sync by hand is how two versions of one CV end up saying different things. So the CV exists once in the repo, in English and German side by side. That one source renders the [/cv](/cv/) and [/cv/de](/cv/de/) pages, and after the site is built, a small script opens both pages in Playwright's Chromium and prints them to PDF. A print stylesheet does the rest: A4 pages, ink on white instead of the dark screen design, with its own small set of print tokens.
 
 The side effect is that whatever builds the site needs a browser, too. A slightly odd requirement for a static site… but a fair trade for never fixing the same typo twice.
 
@@ -89,9 +89,9 @@ Tests check that the CV page links both PDFs, that each PDF has every section of
 
 ## No analytics
 
-There are no analytics on this site. No cookies, no tracking scripts. Would it be nice to know whether anyone reads this? Sure. But not nice enough to send every visit to a third party.
+There are no analytics on this site. No cookies, no tracking scripts.
 
-[TODO Alex: your own reason, if it's a different one.]
+[TODO Alex: why no analytics, in your own words.]
 
 The [privacy policy](/datenschutz/) says the same thing (in German, since it's written for German law): the hosting provider's server logs and the emails you send me, and that's it.
 
@@ -106,7 +106,7 @@ Now the part an interviewer will probably ask about: a lot of the code here was 
 
 [TODO Alex: what the grilling was like - a question that changed your mind, or something you hadn't thought about before.]
 
-From there, agents picked up tickets in parallel, each on its own branch in its own git worktree, and every branch got a code review before it was merged: one pass against the repo's standards and one against what the ticket and the spec actually asked for. You can see it in the git history… quite a few commits are some version of "address review findings".
+From there, agents picked up tickets in parallel, each on its own branch, and most branches got a code review before they were merged: one pass against the repo's standards and one against what the ticket and the spec actually asked for. You can see it in the git history… quite a few commits are some version of "address review findings".
 
 The other guardrail is a design-quality skill: written rules that every agent follows when it touches the site, adapted from the one in Dogear. Next to the rules for design and copy, it has a list of words that give generated text away - any of them showing up in a draft counts as a finding.
 
