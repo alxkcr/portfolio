@@ -1,5 +1,7 @@
 # alexkuchar.com
 
+For any UI work, any text on the site (blog drafts included) and any review of either, use the `design-quality` skill (`.claude/skills/design-quality/`). Every design value comes from `src/styles/tokens.css`; see `README.md` for commands and `docs/tokens.md` for the tokens.
+
 ## Agent skills
 
 ### Issue tracker

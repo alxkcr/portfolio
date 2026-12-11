@@ -1,0 +1,33 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT } from "../site.ts";
+---
+
+<Base description="Alex Kuchar is a backend developer in Hamburg working with Java and Spring, open to junior developer roles and apprenticeships.">
+  <section class="intro" aria-labelledby="positioning">
+    <h1 id="positioning" class="display-headline">I’m Alex Kuchar, a backend developer working with Java and Spring.</h1>
+    <p class="lead">
+      By day I work in logistics in Hamburg. I’m open to junior developer roles and apprenticeships.
+    </p>
+    <p class="contact">
+      Email <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+    </p>
+  </section>
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-page-top);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-after-headline);
+    font-size: var(--text-lead);
+  }
+
+  .contact {
+    margin-top: var(--space-stack);
+    color: var(--color-text-muted);
+  }
+</style>
