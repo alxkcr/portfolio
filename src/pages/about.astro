@@ -5,7 +5,8 @@ import { CONTACT } from "../site.ts";
 const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
 
 /*
- * The copy below is a draft written for Alex to review. When Alex has
+ * The copy below is a draft written for Alex to review. It does not yet say
+ * why or when Alex started programming; no source states that. When Alex has
  * approved it, delete the draft note and its test in tests/site/about.spec.ts.
  */
 ---
@@ -37,8 +38,8 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
         evidence of how I work. I’m looking for a junior developer role or an apprenticeship.
       </p>
       <p>
-        I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL. My projects run in Docker,
-        with tests in JUnit and builds in GitHub Actions. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
+        I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL, with Docker, JUnit and
+        GitHub Actions around them. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
         React.
       </p>
       <p>
@@ -59,8 +60,7 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
     <section aria-labelledby="reading">
       <h2 id="reading">Reading</h2>
       <p>
-        I read in my free time. Once Dogear’s API is deployed, this site will get a bookshelf that shows what I’m
-        reading, taken from my shelf in Dogear.
+        Outside work and code, I read. Dogear, my main project, is a book-tracking API.
       </p>
     </section>
 
@@ -70,7 +70,7 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
         Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or find me on{" "}
         <a href={CONTACT.linkedin}>LinkedIn</a> and <a href={CONTACT.github}>GitHub</a>.
       </p>
-      <p><a href="/cv">My CV</a> lists my experience, schooling and skills.</p>
+      <p><a href="/cv">My CV</a> has the full timeline.</p>
     </section>
   </article>
 </Base>
@@ -97,12 +97,12 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
   }
 
   section {
-    margin-top: var(--space-12);
+    margin-top: var(--space-section);
   }
 
   h2 {
     margin-bottom: var(--space-heading);
-    font-size: var(--text-heading-3);
+    font-size: var(--text-heading-2);
   }
 
   section p + p {

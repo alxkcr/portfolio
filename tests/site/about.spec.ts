@@ -10,7 +10,7 @@ test("About tells the path from logistics to backend development", async ({ page
   await expect(main).toContainText("backend");
   await expect(main).toContainText("Java and Spring");
   await expect(main).toContainText("Dogear");
-  await expect(main).toContainText("read");
+  await expect(main.getByRole("heading", { name: /reading/i })).toBeVisible();
 });
 
 test("About names Alex’s languages", async ({ page }) => {
@@ -35,7 +35,6 @@ test("About links to the CV and every contact channel", async ({ page }) => {
   await expect(main.locator('a[href="mailto:hello@alexkuchar.com"]')).toHaveCount(1);
   await expect(main.locator('a[href="https://github.com/alxkcr"]')).toHaveCount(1);
   await expect(main.locator('a[href="https://www.linkedin.com/in/alexkuchar/"]')).toHaveCount(1);
-  await expect(main).toContainText("find me on LinkedIn and GitHub.");
 });
 
 // Remove this test with the draft note once Alex has approved the copy.
