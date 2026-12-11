@@ -4,6 +4,8 @@ import { builtPages, UNKNOWN_PATH } from "./pages.ts";
 const SITE = "https://alexkuchar.com";
 /** The size link previews are drawn at: 1.91:1, as Open Graph and X expect. */
 const PREVIEW_SIZE = { width: 1200, height: 630 };
+/** Printed as the German PDF and not linked, so it is the one page kept out of search results. */
+const GERMAN_CV = "/cv/de/";
 
 interface Metadata {
   title: string;
@@ -50,9 +52,10 @@ async function fetchFromSite(request: APIRequestContext, url: string) {
   return request.get(pathname + search);
 }
 
-test("every page has its own title and description, a canonical URL and a preview image", async ({ page, request }) => {
+test("every page has its own title, description, canonical URL and preview image", async ({ page, request }) => {
   const titles = new Map<string, string>();
   const descriptions = new Map<string, string>();
+  const images = new Map<string, string>();
   const problems: string[] = [];
 
   for (const path of builtPages()) {
@@ -66,6 +69,9 @@ test("every page has its own title and description, a canonical URL and a previe
       if (descriptions.has(m.description)) problems.push(`${path}: description also on ${descriptions.get(m.description)}`);
       descriptions.set(m.description, path);
     }
+
+    // Only the German CV, a print source, stays out of search results.
+    if (path !== GERMAN_CV && m.robots?.includes("noindex")) problems.push(`${path}: marked noindex`);
 
     if (path === UNKNOWN_PATH) {
       // The 404 page answers any address, so it names no address as its own.
@@ -89,6 +95,8 @@ test("every page has its own title and description, a canonical URL and a previe
       problems.push(`${path}: og:image ${m.ogImage} is not an absolute URL on ${SITE}`);
       continue;
     }
+    if (images.has(m.ogImage)) problems.push(`${path}: preview image also used by ${images.get(m.ogImage)}`);
+    images.set(m.ogImage, path);
     const image = await fetchFromSite(request, m.ogImage);
     const size = image.ok() ? pngSize(await image.body()) : null;
     if (!image.ok()) problems.push(`${path}: og:image ${m.ogImage} answers ${image.status()}`);
@@ -100,31 +108,10 @@ test("every page has its own title and description, a canonical URL and a previe
   expect(problems).toEqual([]);
 });
 
-test("each page has its own preview image", async ({ page }) => {
-  const images = new Map<string, string>();
-  const shared: string[] = [];
-  for (const path of builtPages()) {
-    const { ogImage } = await metadataOf(page, path);
-    if (ogImage && images.has(ogImage)) shared.push(`${path} and ${images.get(ogImage)} share ${ogImage}`);
-    if (ogImage) images.set(ogImage, path);
-  }
-  expect(shared).toEqual([]);
-});
-
 test("the German CV is left out of search results and points at itself", async ({ page }) => {
-  const m = await metadataOf(page, "/cv/de/");
+  const m = await metadataOf(page, GERMAN_CV);
   expect(m.robots).toContain("noindex");
-  expect(m.canonical).toBe(`${SITE}/cv/de/`);
-});
-
-test("pages other than the German CV may be indexed", async ({ page }) => {
-  const blocked: string[] = [];
-  for (const path of builtPages()) {
-    if (path === "/cv/de/") continue;
-    const { robots } = await metadataOf(page, path);
-    if (robots?.includes("noindex")) blocked.push(path);
-  }
-  expect(blocked).toEqual([]);
+  expect(m.canonical).toBe(`${SITE}${GERMAN_CV}`);
 });
 
 test("the favicon and touch icon resolve", async ({ page, request }) => {

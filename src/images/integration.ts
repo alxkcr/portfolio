@@ -17,7 +17,7 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { iconFiles } from "./icons.ts";
 import { createPreviewRenderer, type PreviewContent } from "./preview.ts";
-import { SITE_URL } from "../meta.ts";
+import { SITE_URL } from "../site.ts";
 
 function htmlFiles(dir: string): string[] {
   return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
@@ -41,7 +41,9 @@ function decodeEntities(text: string): string {
 
 /** The `content` of each `<meta>` in the page's head, keyed by its `name` or `property`. */
 function metaTags(html: string): Map<string, string> {
-  const head = html.slice(0, html.indexOf("</head>"));
+  const end = html.indexOf("</head>");
+  if (end === -1) throw new Error("page has no </head>");
+  const head = html.slice(0, end);
   const tags = new Map<string, string>();
   for (const [tag] of head.matchAll(/<meta\s[^>]*>/gi)) {
     const attributes = new Map([...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map(([, name, value]) => [name!, decodeEntities(value!)]));

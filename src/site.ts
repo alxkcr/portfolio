@@ -6,3 +6,6 @@ export const CONTACT = {
 } as const;
 
 export const SITE_NAME = "Alex Kuchar";
+
+/** The production address; canonical URLs and preview image URLs use it. */
+export const SITE_URL = "https://alexkuchar.com";

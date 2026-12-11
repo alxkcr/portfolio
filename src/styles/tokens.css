@@ -171,9 +171,10 @@
   --stroke-icon: 2;
 
   /* The circuit-vein leaf: the favicon, the touch icon and the mark on
-   * preview images. It sits on its own ink tile so it reads on light and
+   * preview images. Paper, not the accent: moss is reserved for links and
+   * the current page. It sits on its own ink tile so it reads on light and
    * dark browser tabs alike. */
-  --color-icon: var(--palette-moss);
+  --color-icon: var(--palette-paper);
   --color-icon-tile: var(--palette-ink);
 
   /* ── Layout ─────────────────────────────────────────────────────────── */
@@ -243,13 +244,16 @@
   --preview-margin: 80px;
   /* The leaf in the top-left corner. */
   --preview-icon: 56px;
-  /* The site name beside the leaf: mono label. */
-  --preview-text-label: 26px;
+  /* Between the leaf and the site name. */
+  --preview-gap-inline: 16px;
+  /* The site name beside the leaf: mono label. 28 px stays above the 11 px
+   * floor when a chat shows the card at 500 px wide. */
+  --preview-text-label: 28px;
   /* The page title: Fraunces. */
   --preview-text-title: 76px;
   /* The page description: Newsreader. */
   --preview-text-description: 34px;
-  /* Between the title and the description. */
+  /* Under the site name's rule, and between the title and the description. */
   --preview-gap: 32px;
 
   /* ── Layers ─────────────────────────────────────────────────────────── */

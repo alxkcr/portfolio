@@ -1,11 +1,8 @@
 /**
- * Where the head metadata of a page points: the site's own address, its icon
- * files and each page's preview image. Imported by the page layout and by
+ * Where the head metadata of a page points: its icon files and its preview
+ * image. Imported by the page layout and by
  * the build step that draws the images, so both agree on every path.
  */
-
-/** The production address; canonical URLs and preview image URLs use it. */
-export const SITE_URL = "https://alexkuchar.com";
 
 /** Icon files by the path they are served at. */
 export const ICON_PATHS = {

@@ -8,7 +8,8 @@ import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type Font, type FontWeight } from "satori";
 import { leafSvg } from "../icon/leaf.ts";
-import { PREVIEW_SIZE, SITE_URL } from "../meta.ts";
+import { PREVIEW_SIZE } from "../meta.ts";
+import { SITE_URL } from "../site.ts";
 import { readTokens, resolveColour, resolveFamily, resolveNumber, resolvePx, resolveToken } from "../styles/token-values.ts";
 
 export interface PreviewContent {
@@ -36,10 +37,11 @@ function emToPx(value: string, fontSize: number): number {
   return Number(match[1]) * fontSize;
 }
 
-type Node = { type: string; props: Record<string, unknown> };
+/** An element in the shape Satori reads (that of a React element), without needing React. */
+type CardElement = { type: string; props: Record<string, unknown> };
 
-function el(type: string, style: Record<string, unknown>, children?: unknown, extra: Record<string, unknown> = {}): Node {
-  return { type, props: { style, children, ...extra } };
+function element(type: string, style: Record<string, unknown>, children?: unknown, attributes: Record<string, unknown> = {}): CardElement {
+  return { type, props: { style, children, ...attributes } };
 }
 
 /** Creates a renderer that draws preview PNGs; fonts and tokens are read once. */
@@ -52,6 +54,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
   const titleSize = resolvePx(tokens, "--preview-text-title");
   const descriptionSize = resolvePx(tokens, "--preview-text-description");
   const gap = resolvePx(tokens, "--preview-gap");
+  const gapInline = resolvePx(tokens, "--preview-gap-inline");
 
   const display = resolveFamily(tokens, "--font-display");
   const text = resolveFamily(tokens, "--font-text");
@@ -80,7 +83,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
   };
 
   return async ({ title, description, lang }) => {
-    const card = el(
+    const card = element(
       "div",
       {
         width,
@@ -93,19 +96,19 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
         backgroundColor: colour.bg,
       },
       [
-        el(
+        element(
           "div",
           {
             display: "flex",
             width: contentWidth,
             alignItems: "center",
-            gap: gap / 2,
+            gap: gapInline,
             paddingBottom: gap,
             borderBottom: `${resolveToken(tokens, "--border-hairline")} solid ${colour.rule}`,
           },
           [
-            el("img", { width: iconSize, height: iconSize }, undefined, { src: leafSrc, width: iconSize, height: iconSize }),
-            el(
+            element("img", { width: iconSize, height: iconSize }, undefined, { src: leafSrc, width: iconSize, height: iconSize }),
+            element(
               "div",
               {
                 fontFamily: mono,
@@ -118,8 +121,8 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
             ),
           ],
         ),
-        el("div", { display: "flex", flexDirection: "column", gap, width: contentWidth }, [
-          el(
+        element("div", { display: "flex", flexDirection: "column", gap, width: contentWidth }, [
+          element(
             "div",
             {
               fontFamily: display,
@@ -133,7 +136,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
             },
             title,
           ),
-          el(
+          element(
             "div",
             {
               fontFamily: text,
@@ -151,7 +154,8 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
       { lang },
     );
 
-    const svg = await satori(card as never, { width, height, fonts });
+    // Satori types its input as a React node; CardElement is that shape without React.
+    const svg = await satori(card as unknown as Parameters<typeof satori>[0], { width, height, fonts });
     return new Resvg(svg, { fitTo: { mode: "width", value: width } }).render().asPng();
   };
 }

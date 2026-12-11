@@ -36,7 +36,7 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and 
 | `src/styles/tokens.css` | Every colour, type, spacing, radius and motion value, named by role. The only file with raw values. |
 | `src/styles/fonts.css` | Self-hosted Fraunces, Newsreader and JetBrains Mono, Latin subset (covers German). |
 | `src/layouts/Base.astro` | Page shell: head metadata (canonical URL, icons, link preview), skip link, header, main, footer. |
-| `src/meta.ts` | The site's address and the paths of the icon files and preview images. |
+| `src/meta.ts` | The paths of the icon files and preview images, shared by the layout and the build step that draws them. |
 | `src/icon/leaf.ts` | The circuit-vein leaf icon, as SVG. |
 | `src/images/` | The build step that draws the icon files and each page's preview image. |
 | `src/pages/` | One file per route. |

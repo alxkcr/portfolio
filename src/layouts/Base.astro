@@ -3,8 +3,8 @@ import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
-import { SITE_NAME } from "../site.ts";
-import { ICON_PATHS, PREVIEW_SIZE, previewImagePath, SITE_URL } from "../meta.ts";
+import { SITE_NAME, SITE_URL } from "../site.ts";
+import { ICON_PATHS, PREVIEW_SIZE, previewImagePath } from "../meta.ts";
 import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
 
@@ -29,7 +29,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
 const previewTitle = title ?? SITE_NAME;
 const canonicalUrl = canonical ? new URL(Astro.url.pathname, SITE_URL).href : undefined;
 const previewImage = new URL(previewImagePath(Astro.url.pathname), SITE_URL).href;
-const previewAlt = `“${previewTitle}” beside the circuit-vein leaf of alexkuchar.com`;
+const previewAlt = `“${previewTitle}” and the page description, under the alexkuchar.com name and leaf icon`;
 ---
 
 <!doctype html>
