@@ -1,0 +1,11 @@
+---
+import Cv from "../../components/Cv.astro";
+import Base from "../../layouts/Base.astro";
+import { CV } from "../../cv.ts";
+
+const cv = CV.en;
+---
+
+<Base title={cv.pageTitle} description={cv.description} lang={cv.lang}>
+  <Cv cv={cv} />
+</Base>

@@ -86,4 +86,16 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
   main:focus {
     outline: none;
   }
+
+  /* On paper the page is the content alone: no site chrome, no page gutter. */
+  @media print {
+    body > :global(*) {
+      margin-inline: 0;
+    }
+
+    .skip-link,
+    .header {
+      display: none;
+    }
+  }
 </style>

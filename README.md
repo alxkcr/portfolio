@@ -16,10 +16,12 @@ npm run dev        # http://localhost:4321
 ```sh
 npm run check        # astro check: TypeScript (strict) and .astro files
 npm run test:tokens  # token contrast and the no-raw-values rule
-npm run build        # static output in dist/
 npx playwright install chromium   # once
+npm run build        # static output in dist/, then the CV PDFs
 npm run test:site    # Playwright against the built site
 ```
+
+`build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. A host that builds the site therefore needs Chromium too.
 
 `test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
 
@@ -33,6 +35,7 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and 
 | `src/styles/fonts.css` | Self-hosted Fraunces, Newsreader and JetBrains Mono, Latin subset (covers German). |
 | `src/layouts/Base.astro` | Page shell: skip link, header, main, footer. |
 | `src/pages/` | One file per route. |
+| `src/cv.ts` | The CV in English and German: one source for `/cv`, `/cv/de` and both PDFs. |
 | `docs/tokens.md` | Token reference and recorded WCAG contrast results. |
 | `docs/bookshelf-plan.md` | Plan for a future Bookshelf section fed by Dogear. |
 
