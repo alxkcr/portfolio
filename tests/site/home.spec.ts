@@ -25,7 +25,7 @@ test("Home states the role Alex is looking for", async ({ page }) => {
   await expect(headline).toContainText("backend developer");
   await expect(headline).toContainText("Java and Spring");
   const main = page.getByRole("main");
-  await expect(main).toContainText("I work in logistics in Hamburg.");
+  await expect(main).toContainText("I work night shifts in logistics in Hamburg.");
   await expect(main).toContainText("I’m open to junior developer roles and apprenticeships.");
 });
 
@@ -35,31 +35,24 @@ test("Home runs from the positioning line to selected work, then latest writing"
   await expect(headings).toHaveText([/backend developer/, "Selected work", "Latest writing"]);
 });
 
-test("the intro links to the CV, both CV PDFs, About and every contact channel", async ({ page }) => {
+test("the intro offers two ways in, the CV and email, and nothing else", async ({ page }) => {
   await page.goto("/");
   const links = intro(page).getByRole("link");
-  const expected: [string | RegExp, string][] = [
-    ["Read the CV", "/cv/"],
-    ["CV (PDF, English)", "/cv/alex-kuchar-cv.pdf"],
-    ["Lebenslauf (PDF, Deutsch)", "/cv/alex-kuchar-lebenslauf.pdf"],
-    ["hello@alexkuchar.com", "mailto:hello@alexkuchar.com"],
-    ["GitHub", "https://github.com/alxkcr"],
-    ["LinkedIn", "https://www.linkedin.com/in/alexkuchar/"],
-  ];
-  for (const [name, href] of expected) {
-    await expect(links.filter({ hasText: name })).toHaveAttribute("href", href);
-  }
-  await expect(intro(page).getByRole("link", { name: /logistics/ })).toHaveAttribute("href", "/about/");
+  await expect(links).toHaveText(["Read my CV", "Email me"]);
+  await expect(links.nth(0)).toHaveAttribute("href", "/cv/");
+  await expect(links.nth(1)).toHaveAttribute("href", "mailto:hello@alexkuchar.com");
 });
 
 test("selected work comes from the Work collection, in the Work index order", async ({ page }) => {
   await page.goto("/work/");
   const workIndex = await linkedHeadings(page.getByRole("main").getByRole("listitem"));
-  expect(workIndex.length).toBeGreaterThan(0);
 
   await page.goto("/");
-  expect(await linkedHeadings(section(page, "Selected work"))).toEqual(workIndex.slice(0, 3));
-  await expect(section(page, "Selected work").getByRole("link", { name: "See all work" })).toHaveAttribute("href", "/work/");
+  const selected = section(page, "Selected work");
+  expect(await linkedHeadings(selected)).toEqual(workIndex.slice(0, 3));
+  // Unreviewed write-ups are left out of the build, so the section may be empty.
+  if (workIndex.length > 0) await expect(selected.getByRole("link", { name: "See all work" })).toHaveAttribute("href", "/work/");
+  else await expect(selected).toContainText("No projects yet.");
 });
 
 test("latest writing lists the newest published posts and links to Writing", async ({ page }) => {
