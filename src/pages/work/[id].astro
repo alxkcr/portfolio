@@ -18,9 +18,9 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, stack, links, reviewed } = entry.data;
+const { title, summary, stack, links, reviewed, post: postRef } = entry.data;
 const { Content } = await render(entry);
-const post = entry.data.post && (await publishedPost(entry.data.post.id));
+const post = postRef && (await publishedPost(postRef.id));
 
 const projectLinks = [
   { href: links.repo, text: "Repository on GitHub" },
