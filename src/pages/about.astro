@@ -24,60 +24,69 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
     </p>
 
     <section aria-labelledby="logistics">
-      <h2 id="logistics">Logistics</h2>
-      <p>
-        Since October 2026 I’ve worked as an FC Associate at an Amazon sortation center in Hamburg. I sort shipments,
-        load the conveyor and scan parcels with handheld devices.
-      </p>
+      <h2 class="section-label mono-label" id="logistics">Logistics</h2>
+      <div class="section-body">
+        <p>
+          Since October 2026 I’ve worked as an FC Associate at an Amazon sortation center in Hamburg. I sort shipments,
+          load the conveyor and scan parcels with handheld devices.
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="software">
-      <h2 id="software">Software</h2>
-      <p>
-        I learned to program on my own. I have no professional software experience yet, so my projects are the
-        evidence of how I work. I’m looking for a junior developer role or an apprenticeship.
-      </p>
-      <p>
-        I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL, with Docker, JUnit and
-        GitHub Actions around them. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
-        React.
-      </p>
-      <p>
-        My main project is Dogear, a book-tracking API. It is a modular monolith whose module boundaries Spring
-        Modulith checks in CI. Search runs on Elasticsearch and forgives typos, and a Spring Batch job imports books
-        from Open Library’s data dumps. The API tests run the whole app against PostgreSQL, Elasticsearch and Vault in
-        Testcontainers, and the build fails when the API drifts from its committed OpenAPI contract. Each major
-        decision has an ADR. The API is not deployed yet; <a href={DOGEAR_REPO}>Dogear’s repository</a> has a quick
-        start for running it locally.
-      </p>
+      <h2 class="section-label mono-label" id="software">Software</h2>
+      <div class="section-body">
+        <p>
+          I learned to program on my own. I have no professional software experience yet, so my projects are the
+          evidence of how I work. I’m looking for a junior developer role or an apprenticeship.
+        </p>
+        <p>
+          I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL, with Docker, JUnit and
+          GitHub Actions around them. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
+          React.
+        </p>
+        <p>
+          My main project is Dogear, a book-tracking API. It is a modular monolith whose module boundaries Spring
+          Modulith checks in CI. Search runs on Elasticsearch and forgives typos, and a Spring Batch job imports books
+          from Open Library’s data dumps. The API tests run the whole app against PostgreSQL, Elasticsearch and Vault in
+          Testcontainers, and the build fails when the API drifts from its committed OpenAPI contract. Each major
+          decision has an ADR. The API is not deployed yet; <a href={DOGEAR_REPO}>Dogear’s repository</a> has a quick
+          start for running it locally.
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="languages">
-      <h2 id="languages">Languages</h2>
-      <p>German and Russian are my native languages. My English is at C1 level.</p>
+      <h2 class="section-label mono-label" id="languages">Languages</h2>
+      <div class="section-body">
+        <p>German and Russian are my native languages. My English is at C1 level.</p>
+      </div>
     </section>
 
     <section aria-labelledby="reading">
-      <h2 id="reading">Reading</h2>
-      <p>
-        Outside work and code, I read. Dogear, my main project, is a book-tracking API.
-      </p>
+      <h2 class="section-label mono-label" id="reading">Reading</h2>
+      <div class="section-body">
+        <p>
+          Outside work and code, I read. Dogear, my main project, is a book-tracking API.
+        </p>
+      </div>
     </section>
 
     <section aria-labelledby="contact">
-      <h2 id="contact">Contact</h2>
-      <p>
-        Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or find me on{" "}
-        <a href={CONTACT.linkedin}>LinkedIn</a> and <a href={CONTACT.github}>GitHub</a>.
-      </p>
-      <p><a href="/cv">My CV</a> has the full timeline.</p>
+      <h2 class="section-label mono-label" id="contact">Contact</h2>
+      <div class="section-body">
+        <p>
+          Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or find me on{" "}
+          <a href={CONTACT.linkedin}>LinkedIn</a> and <a href={CONTACT.github}>GitHub</a>.
+        </p>
+        <p><a href="/cv">My CV</a> has the full timeline.</p>
+      </div>
     </section>
   </article>
 </Base>
 
 <style>
   .about {
-    max-width: var(--measure-text);
     padding-top: var(--space-page-top);
   }
 
@@ -87,6 +96,7 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
   }
 
   .title {
+    max-width: var(--measure-headline);
     font-size: var(--text-heading-1);
   }
 
@@ -96,16 +106,32 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
     font-size: var(--text-lead);
   }
 
+  /* Label column beside the text, as on the CV; the text wraps below the label when the page is narrow. */
   section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-heading) var(--space-gutter);
     margin-top: var(--space-section);
+    padding-top: var(--space-stack);
+    border-top: var(--border-hairline) solid var(--color-rule-subtle);
   }
 
-  h2 {
-    margin-bottom: var(--space-heading);
-    font-size: var(--text-heading-2);
+  .section-label {
+    flex: 0 0 var(--layout-label-column);
+    padding-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-mono);
+    text-transform: uppercase;
   }
 
-  section p + p {
+  .section-body {
+    flex: 1 1 var(--measure-narrow);
+    max-width: var(--measure-text);
+    min-width: 0;
+  }
+
+  .section-body p + p {
     margin-top: var(--space-stack);
   }
 </style>
