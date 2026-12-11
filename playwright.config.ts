@@ -1,6 +1,7 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = 4321;
+// PORT lets several checkouts run the suite side by side.
+const PORT = Number(process.env["PORT"] ?? 4321);
 
 /**
  * The one test seam: the built site. `npm run build` first, then this config
