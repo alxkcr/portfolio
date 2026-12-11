@@ -1,0 +1,78 @@
+---
+import Base from "../../layouts/Base.astro";
+import StackList from "../../components/StackList.astro";
+import { getWorkEntries, workHref } from "../../work.ts";
+
+const entries = await getWorkEntries();
+---
+
+<Base title="Work" description="Projects by Alex Kuchar, a backend developer working with Java and Spring: what each one does, how it is built and where to read the code.">
+  <section class="intro" aria-labelledby="work-title">
+    <h1 id="work-title">Work</h1>
+    <p class="lead">What I have built, how each project is put together, and where to read its code.</p>
+  </section>
+
+  {
+    entries.length > 0 ? (
+      <ol class="projects">
+        {entries.map((entry) => (
+          <li class="project">
+            <h2 class="project-title">
+              <a href={workHref(entry)}>{entry.data.title}</a>
+            </h2>
+            <p class="summary">{entry.data.summary}</p>
+            <StackList stack={entry.data.stack} />
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="empty">
+        No projects yet. <a href="/">Go to the home page</a>
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-page-top);
+  }
+
+  h1 {
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-heading);
+    font-size: var(--text-lead);
+  }
+
+  .projects {
+    margin: var(--space-12) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .project {
+    max-width: var(--measure-text);
+    padding-block: var(--space-section);
+    border-top: var(--border-hairline) solid var(--color-rule-subtle);
+  }
+
+  .project:first-child {
+    padding-top: var(--space-12);
+  }
+
+  .project-title {
+    font-size: var(--text-heading-2);
+  }
+
+  .summary {
+    margin-block: var(--space-heading) var(--space-stack);
+  }
+
+  .empty {
+    margin-top: var(--space-section);
+  }
+</style>

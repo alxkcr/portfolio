@@ -1,0 +1,48 @@
+/*
+ * The body of a Work write-up, rendered from Markdown. Every value comes
+ * from tokens.css.
+ */
+
+.writeup-body {
+  max-width: var(--measure-text);
+}
+
+.writeup-body > * + * {
+  margin-top: var(--space-stack);
+}
+
+.writeup-body h2 {
+  margin-top: var(--space-section);
+  font-size: var(--text-heading-2);
+}
+
+.writeup-body h3 {
+  margin-top: var(--space-12);
+  font-size: var(--text-heading-3);
+}
+
+.writeup-body h2 + *,
+.writeup-body h3 + * {
+  margin-top: var(--space-heading);
+}
+
+.writeup-body ul,
+.writeup-body ol {
+  padding-inline-start: var(--space-6);
+}
+
+.writeup-body li + li {
+  margin-top: var(--space-tight);
+}
+
+.writeup-body figure {
+  margin-inline: 0;
+  margin-block: var(--space-12);
+}
+
+.writeup-body figcaption {
+  max-width: var(--measure-narrow);
+  margin-top: var(--space-4);
+  color: var(--color-text-muted);
+  font-size: var(--text-small);
+}

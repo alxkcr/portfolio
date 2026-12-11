@@ -1,0 +1,33 @@
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
+
+/**
+ * Work: one Markdown file per project in src/content/work/. Adding a project
+ * means adding one file. The body follows problem → what was built → stack →
+ * what was learned or the outcome.
+ */
+const work = defineCollection({
+  loader: glob({ base: "./src/content/work", pattern: "*.md" }),
+  schema: z.object({
+    title: z.string(),
+    /** One or two sentences, shown on the Work index and under the title. */
+    summary: z.string(),
+    /** Position on the Work index, lowest first. */
+    order: z.number().int(),
+    /** The main technologies, named as the project's own README names them. */
+    stack: z.array(z.string()).nonempty(),
+    links: z.strictObject({
+      repo: z.url().optional(),
+      docs: z.url().optional(),
+      live: z.url().optional(),
+    }),
+    /**
+     * False until Alex has read and approved the write-up. An unreviewed
+     * write-up is still built, with a visible draft notice.
+     */
+    reviewed: z.boolean().default(false),
+  }),
+});
+
+export const collections = { work };
