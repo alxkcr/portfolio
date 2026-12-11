@@ -29,9 +29,9 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link mono-label" href="#main">Skip to content</a>
     <header class="header">
-      <a class="site-name" href="/">{SITE_NAME}</a>
+      <a class="site-name mono-label" href="/">{SITE_NAME}</a>
     </header>
     <main id="main" tabindex="-1">
       <slot />
@@ -54,9 +54,6 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     margin: 0;
     padding: var(--space-2) var(--space-4);
     background: var(--color-bg);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-label);
     transform: translateY(calc(-100% - var(--space-8)));
   }
 
@@ -65,16 +62,13 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
   }
 
   .header {
-    padding-block: var(--space-8);
+    padding-block: var(--space-band);
   }
 
   .site-name {
     display: inline-block;
     padding-block: var(--space-1);
     color: var(--color-text);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-label);
     text-transform: uppercase;
     text-decoration-line: none;
   }

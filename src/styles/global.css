@@ -76,3 +76,19 @@ pre {
   font-family: var(--font-mono);
   line-height: var(--leading-mono);
 }
+
+/* The large Fraunces headline on Home and the 404. */
+.display-headline {
+  max-width: var(--measure-headline);
+  font-size: var(--text-display);
+  font-weight: var(--weight-light);
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+}
+
+/* Small mono labels: the site name, the skip link, the copyright, status codes. */
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: var(--text-label);
+  letter-spacing: var(--tracking-label);
+}

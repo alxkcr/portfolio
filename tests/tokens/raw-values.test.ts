@@ -20,7 +20,7 @@ function styleFiles(dir: string): string[] {
 }
 
 /** The CSS a file contributes: a whole .css file, or the <style> blocks and style="" attributes of an .astro file. */
-function css(path: string): string {
+function stylesIn(path: string): string {
   const source = readFileSync(path, "utf8");
   if (path.endsWith(".css")) return source;
   const blocks = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)].map((m) => m[1]);
@@ -30,7 +30,7 @@ function css(path: string): string {
 
 test("raw design values appear only in tokens.css", () => {
   const findings = styleFiles(SRC).flatMap((path) =>
-    [...css(path).matchAll(RAW_VALUE)].map((m) => `${relative(SRC, path)}: ${m[0]}`),
+    [...stylesIn(path).matchAll(RAW_VALUE)].map((m) => `${relative(SRC, path)}: ${m[0]}`),
   );
   assert.deepEqual(findings, []);
 });

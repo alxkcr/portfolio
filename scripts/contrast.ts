@@ -8,12 +8,12 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 
-export const TOKENS_PATH = fileURLToPath(
+const TOKENS_PATH = fileURLToPath(
   new URL("../src/styles/tokens.css", import.meta.url),
 );
 
 /** Minimum ratios from WCAG 2.2: 1.4.3 (text), 1.4.11 (non-text). */
-export const MINIMUM = { text: 4.5, nonText: 3, decorative: 0 } as const;
+const MINIMUM = { text: 4.5, nonText: 3, decorative: 0 } as const;
 export type Requirement = keyof typeof MINIMUM;
 
 export interface Pair {

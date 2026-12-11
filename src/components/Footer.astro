@@ -10,7 +10,7 @@ const year = new Date().getFullYear();
     <li><a href={CONTACT.github}>GitHub</a></li>
     <li><a href={CONTACT.linkedin}>LinkedIn</a></li>
   </ul>
-  <p class="copyright">© {year} {SITE_NAME}</p>
+  <p class="copyright mono-label">© {year} {SITE_NAME}</p>
 </footer>
 
 <style>
@@ -21,7 +21,7 @@ const year = new Date().getFullYear();
     align-items: baseline;
     gap: var(--space-stack) var(--space-inline);
     margin-top: var(--space-section);
-    padding-block: var(--space-8);
+    padding-block: var(--space-band);
     border-top: var(--border-hairline) solid var(--color-rule-subtle);
     color: var(--color-text-muted);
     font-size: var(--text-small);
@@ -41,9 +41,4 @@ const year = new Date().getFullYear();
     padding-block: var(--space-1);
   }
 
-  .copyright {
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-label);
-  }
 </style>

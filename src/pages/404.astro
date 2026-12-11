@@ -4,10 +4,10 @@ import Base from "../layouts/Base.astro";
 
 <Base title="Page not found" description="There is no page at this address on alexkuchar.com.">
   <section class="not-found" aria-labelledby="not-found-title">
-    <p class="code">404</p>
-    <h1 id="not-found-title">This page doesn’t exist.</h1>
-    <p class="body">The address may be mistyped, or the page has moved.</p>
-    <p class="body"><a href="/">Go to the home page</a></p>
+    <p class="status mono-label">404</p>
+    <h1 id="not-found-title" class="display-headline">This page doesn’t exist.</h1>
+    <p class="message">The address may be mistyped, or the page has moved.</p>
+    <p class="message"><a href="/">Go to the home page</a></p>
   </section>
 </Base>
 
@@ -16,26 +16,15 @@ import Base from "../layouts/Base.astro";
     padding-top: var(--space-page-top);
   }
 
-  .code {
+  .status {
     padding-bottom: var(--space-tight);
-    margin-bottom: var(--space-8);
+    margin-bottom: var(--space-after-headline);
     width: fit-content;
     border-bottom: var(--border-hairline) solid var(--color-rule);
     color: var(--color-text-muted);
-    font-family: var(--font-mono);
-    font-size: var(--text-label);
-    letter-spacing: var(--tracking-label);
   }
 
-  h1 {
-    max-width: var(--measure-headline);
-    font-size: var(--text-display);
-    font-weight: var(--weight-light);
-    line-height: var(--leading-display);
-    letter-spacing: var(--tracking-display);
-  }
-
-  .body {
+  .message {
     max-width: var(--measure-narrow);
     margin-top: var(--space-stack);
     font-size: var(--text-lead);

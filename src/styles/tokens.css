@@ -37,8 +37,9 @@
   --color-accent: var(--palette-moss);
   /* Links on hover. */
   --color-accent-hover: var(--palette-moss-light);
-  /* Focus indicator around any focused element. */
-  --color-focus: var(--palette-moss);
+  /* Focus indicator around any focused element. Paper, not the accent:
+   * the accent is reserved for links and the current page. */
+  --color-focus: var(--palette-paper);
   /* Rules that carry meaning (e.g. separating a label from its content). Meets 3:1. */
   --color-rule: var(--palette-umber);
   /* Decorative rules between sections; no contrast requirement. */
@@ -76,7 +77,7 @@
   --text-heading-2: 2rem;
   /* Page titles. 28 px on narrow screens up to 44 px. */
   --text-heading-1: clamp(1.75rem, 1.3rem + 2vw, 2.75rem);
-  /* The Home positioning line and the 404 numeral. 36 px up to 72 px. */
+  /* The Home positioning line and the 404 headline. 36 px up to 72 px. */
   --text-display: clamp(2.25rem, 1.4rem + 4vw, 4.5rem);
 
   /* ── Type: line heights ─────────────────────────────────────────────── */
@@ -126,7 +127,11 @@
   --space-section: var(--space-16);
   /* Above the page's first headline. */
   --space-page-top: var(--space-24);
-  /* Horizontal padding at the page edge. */
+  /* Between a headline and the paragraph under it. */
+  --space-after-headline: var(--space-8);
+  /* Vertical padding of the header and footer bands. */
+  --space-band: var(--space-8);
+  /* Horizontal margin at the page edge: fluid between two grid steps. */
   --space-gutter: clamp(var(--space-6), 5vw, var(--space-16));
   /* Padding inside surfaces such as code blocks. */
   --space-inset: var(--space-4);
@@ -142,7 +147,7 @@
   /* Thickness of the focus indicator. */
   --focus-width: 2px;
   /* Gap between an element and its focus indicator. */
-  --focus-offset: 3px;
+  --focus-offset: 4px;
   /* Text links: underline thickness and offset. */
   --underline-thickness: 1px;
   --underline-offset: 0.18em;
