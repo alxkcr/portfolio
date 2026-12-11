@@ -23,9 +23,9 @@ npm run build        # static output in dist/, then the CV PDFs
 npm run test:site    # Playwright against the built site
 ```
 
-`build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. CI deploys this tested output, so Cloudflare never builds the site and needs no Chromium.
+`astro build` also writes the favicon, `favicon.ico`, the touch icon and a link preview image for every built page (`dist/previews/`), drawn with Satori and resvg from the tokens (`src/images/`). `build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. CI deploys this tested output, so Cloudflare never builds the site and needs no Chromium.
 
-`test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. It also checks the Writing index, post pages, tag pages and RSS feed, and builds the site from small fixture posts to confirm that an unknown tag or a missing field fails the build and that drafts appear nowhere. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
+`test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, every page has a unique title and description, a canonical URL on alexkuchar.com and a preview image that resolves, the icons resolve, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. It also checks the Writing index, post pages, tag pages and RSS feed, and builds the site from small fixture posts to confirm that an unknown tag or a missing field fails the build and that drafts appear nowhere. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
 
 CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and on pushes to `main`. It then uploads the tested `dist/` to Cloudflare Pages: `main` to production, pull requests to preview URLs. See [docs/deploy.md](docs/deploy.md) for the one-time setup.
 
@@ -35,7 +35,10 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and 
 | --- | --- |
 | `src/styles/tokens.css` | Every colour, type, spacing, radius and motion value, named by role. The only file with raw values. |
 | `src/styles/fonts.css` | Self-hosted Fraunces, Newsreader and JetBrains Mono, Latin subset (covers German). |
-| `src/layouts/Base.astro` | Page shell: skip link, header, main, footer. |
+| `src/layouts/Base.astro` | Page shell: head metadata (canonical URL, icons, link preview), skip link, header, main, footer. |
+| `src/meta.ts` | The paths of the icon files and preview images, shared by the layout and the build step that draws them. |
+| `src/icon/leaf.ts` | The circuit-vein leaf icon, as SVG. |
+| `src/images/` | The build step that draws the icon files and each page's preview image. |
 | `src/pages/` | One file per route. |
 | `src/cv.ts` | The CV in English and German: one source for `/cv`, `/cv/de` and both PDFs. |
 | `src/content/writing/` | Posts, one Markdown file each. |
