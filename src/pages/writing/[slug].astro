@@ -114,7 +114,10 @@ const { Content } = await render(entry);
     }
   }
 
+  /* Long identifiers break rather than push the page sideways at 320 px; each wrapped piece keeps its padding and background. */
   .prose :global(:not(pre) > code) {
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
     padding: 0 var(--space-1);
     border-radius: var(--radius-control);
     background: var(--color-surface);
