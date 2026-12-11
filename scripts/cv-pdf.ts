@@ -31,6 +31,8 @@ function fileFor(pathname: string): string {
   return extname(path) ? join(DIST, path) : join(DIST, path, "index.html");
 }
 
+// A minimal static server rather than `astro preview`: it binds a free port, so
+// the build never collides with a preview or test server already running.
 const server = createServer(async (request, response) => {
   const file = fileFor(new URL(request.url ?? "/", "http://localhost").pathname);
   try {

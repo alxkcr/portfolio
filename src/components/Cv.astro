@@ -168,6 +168,7 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
     margin-top: var(--space-tight);
   }
 
+  /* Hanging indent: a wrapped line sits under the text, not under the marker or the label. */
   .lines li,
   .items li {
     padding-left: var(--space-4);
@@ -175,7 +176,8 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
   }
 
   .lines li::before {
-    content: "–";
+    /* Decoration: the empty alt text keeps it out of screen readers and the tagged PDF. */
+    content: "–" / "";
     display: inline-block;
     width: var(--space-4);
     text-indent: 0;
@@ -194,12 +196,17 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
   @media print {
     :global(html) {
       font-size: var(--print-root-size);
-      background: none;
+      background: var(--print-paper);
       color: var(--print-text);
     }
 
     .downloads {
       display: none;
+    }
+
+    /* The rem label size would print under 11 px; labels get their own size on paper. */
+    .mono-label {
+      font-size: var(--print-text-label);
     }
 
     .cv {

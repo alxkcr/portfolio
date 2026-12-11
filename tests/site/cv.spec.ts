@@ -33,6 +33,7 @@ async function pdfText(request: APIRequestContext, path: string): Promise<string
 
 const PDFS = {
   en: {
+    page: "/cv",
     link: "CV (PDF, English)",
     expected: [
       "Alex Kuchar",
@@ -57,6 +58,7 @@ const PDFS = {
     absent: ["Strengths", "Stärken", "Goodreads"],
   },
   de: {
+    page: "/cv/de",
     link: "Lebenslauf (PDF, Deutsch)",
     expected: [
       "Alex Kuchar",
@@ -115,7 +117,7 @@ for (const [lang, pdf] of Object.entries(PDFS)) {
     await page.goto("/cv");
     const href = await page.getByRole("link", { name: pdf.link }).getAttribute("href");
     const pdfContent = await pdfText(request, href!);
-    await page.goto(lang === "en" ? "/cv" : "/cv/de");
+    await page.goto(pdf.page);
     const pageContent = await page.locator("body").innerText();
     for (const [where, text] of [
       [href!, pdfContent],

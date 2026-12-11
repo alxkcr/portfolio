@@ -191,6 +191,8 @@
   --print-rule: var(--palette-umber);
   /* Root font size on paper; the rem type and spacing scale follows it. */
   --print-root-size: 9pt;
+  /* Mono labels on paper: 8.5pt is 11.3 px, above the 11 px floor (r8). */
+  --print-text-label: 8.5pt;
   /* A4 page margin. */
   --print-page-margin: 16mm;
 

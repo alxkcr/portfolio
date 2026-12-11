@@ -153,7 +153,7 @@ export const CV: Record<Locale, Cv> = {
     role: "Backend-Entwickler, Java und Spring",
     location: "Hamburg",
     contactLabel: "Kontakt",
-    downloadsLabel: "Downloads",
+    downloadsLabel: "Zum Herunterladen",
     draftNote: "Entwurf: noch nicht von Alex geprüft.",
     sections: [
       {
@@ -167,9 +167,9 @@ export const CV: Record<Locale, Cv> = {
             lines: [
               "Modularer Monolith aus sieben Fachmodulen; Spring Modulith prüft ihre Grenzen in der CI.",
               "Suche, die Tippfehler verzeiht: Elasticsearch mit Fuzzy-, Edge-N-Gram- und phonetischem Abgleich.",
-              "Wiederaufsetzbarer Spring-Batch-Job, der die 20.000 beliebtesten Bücher aus den Datendumps von Open Library importiert.",
+              "Wiederaufsetzbarer Spring-Batch-Job, der die 20.000 beliebtesten Bücher aus den Datenexporten von Open Library importiert.",
               "API-Tests gegen PostgreSQL, Elasticsearch, S3, Mailpit und Vault in Testcontainers.",
-              "Eingecheckter OpenAPI-Vertrag; die CI bricht den Build ab, sobald die API davon abweicht.",
+              "OpenAPI-Vertrag im Repository; die CI bricht den Build ab, sobald die API davon abweicht.",
               "Zugangsdaten in HashiCorp Vault; Anmeldung mit JWTs und rotierenden Refresh-Tokens.",
               "Architecture Decision Records zu jeder größeren Entscheidung, mit den verworfenen Alternativen.",
               "Technik: Java 25, Spring Boot 4.2, Spring Modulith, Spring Batch, PostgreSQL, Flyway, Elasticsearch, Vault, Testcontainers, GitHub Actions.",
@@ -185,7 +185,7 @@ export const CV: Record<Locale, Cv> = {
             title: "FC Associate",
             place: "Amazon-Sortierzentrum, Hamburg",
             dates: "Oktober 2026 – heute",
-            lines: ["Sortieren von Sendungen, Beladen des Förderbands, Arbeit mit TC-Geräten und Fingerscannern."],
+            lines: ["Sortieren von Sendungen, Beladen des Förderbands, Arbeit mit Handscannern und Fingerscannern."],
           },
           {
             title: "Ausbildung Metallbau (Konstruktionstechnik)",

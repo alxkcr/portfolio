@@ -81,9 +81,10 @@ The screen stays dark. On paper the CV is ink on a white sheet, so print has its
 
 | Token | Value | Role |
 | --- | --- | --- |
-| `--print-paper` | #ffffff | The sheet; the PDF draws no background, this is what it lands on |
+| `--print-paper` | #ffffff | The sheet: the print background, which the PDF leaves undrawn |
 | `--print-text` | #14130f ink | Text and links |
 | `--print-text-muted` | #6e6a5e | Dates, section labels, contact |
 | `--print-rule` | #6e6a5e | Section rules |
 | `--print-root-size` | 9pt | Root font size; the rem type and spacing scale follows it |
+| `--print-text-label` | 8.5pt | Mono labels (dates, section labels), kept above 11 px |
 | `--print-page-margin` | 16mm | A4 page margin |
