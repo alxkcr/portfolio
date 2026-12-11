@@ -2,10 +2,10 @@
 import Base from "../../layouts/Base.astro";
 import PostList from "../../components/PostList.astro";
 import TagList from "../../components/TagList.astro";
-import { WRITING_DESCRIPTION, publishedPosts } from "../../writing/posts.ts";
+import { WRITING_DESCRIPTION, visiblePosts } from "../../writing/posts.ts";
 import { TAGS } from "../../writing/tags.ts";
 
-const posts = await publishedPosts();
+const posts = await visiblePosts();
 ---
 
 <Base title="Writing" description={WRITING_DESCRIPTION}>

@@ -39,11 +39,11 @@ const contactLinks = [
 ---
 
 <footer class="footer" lang="en">
-  <ul class="links" aria-label="Legal">
+  <ul class="links bare-list" aria-label="Legal">
     <li><a href="/impressum/" hreflang="de">Imprint</a></li>
     <li><a href="/datenschutz/" hreflang="de">Privacy</a></li>
   </ul>
-  <ul class="links icons" aria-label="Contact">
+  <ul class="links icons bare-list" aria-label="Contact">
     {
       contactLinks.map(({ name, href, paths }) => (
         <li>
@@ -79,9 +79,6 @@ const contactLinks = [
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-tight) var(--space-inline);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .links a {

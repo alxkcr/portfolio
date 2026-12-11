@@ -9,7 +9,7 @@
  * postcode or phone number here: tests/site/cv.spec.ts fails on them.
  */
 
-export type Locale = "en" | "de";
+import { DOGEAR_URL, type Locale } from "./site.ts";
 
 export interface Entry {
   title: string;
@@ -53,7 +53,8 @@ export const CV_PDFS: Record<Locale, { href: string; label: string }> = {
   de: { href: "/cv/alex-kuchar-lebenslauf.pdf", label: "Lebenslauf (PDF, Deutsch)" },
 };
 
-const DOGEAR_URL = "https://github.com/alxkcr/dogear";
+/** The CV's languages, in the order its download links list them. */
+export const CV_LOCALES = Object.keys(CV_PDFS) as Locale[];
 
 export const CV: Record<Locale, Cv> = {
   en: {

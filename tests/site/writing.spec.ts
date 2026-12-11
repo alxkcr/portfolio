@@ -151,8 +151,8 @@ test.describe("a post's body", () => {
       for (const block of await page.getByRole("article").locator("pre").all()) {
         blocks++;
         await expect(block).toBeVisible();
-        const colours = await block.evaluate((pre) => new Set([...pre.querySelectorAll("span")].map((s) => getComputedStyle(s).color)).size);
-        expect(colours).toBeGreaterThanOrEqual(3);
+        const colors = await block.evaluate((pre) => new Set([...pre.querySelectorAll("span")].map((s) => getComputedStyle(s).color)).size);
+        expect(colors).toBeGreaterThanOrEqual(3);
         await expect(block).toHaveCSS("overflow-x", "auto");
         await expect(block).toHaveCSS("font-family", /JetBrains Mono/);
       }

@@ -5,7 +5,7 @@
  * docs/tokens.md records; tests/tokens/contrast.test.ts fails when a pair
  * drops below its minimum or the recorded table is out of date.
  */
-import { readTokens, resolveColour } from "../src/styles/token-values.ts";
+import { readTokens, resolveColor } from "../src/styles/token-values.ts";
 
 /** Minimum ratios from WCAG 2.2: 1.4.3 (text), 1.4.11 (non-text). */
 const MINIMUM = { text: 4.5, nonText: 3, decorative: 0 } as const;
@@ -68,8 +68,8 @@ export interface Result extends Pair {
 
 export function evaluate(tokens: Map<string, string> = readTokens()): Result[] {
   return PAIRS.map((pair) => {
-    const foregroundHex = resolveColour(tokens, pair.foreground);
-    const backgroundHex = resolveColour(tokens, pair.background);
+    const foregroundHex = resolveColor(tokens, pair.foreground);
+    const backgroundHex = resolveColor(tokens, pair.background);
     const ratio = contrastRatio(foregroundHex, backgroundHex);
     // WCAG compares the unrounded ratio: 4.49:1 fails 4.5:1.
     return { ...pair, foregroundHex, backgroundHex, ratio, passes: ratio >= MINIMUM[pair.requirement] };

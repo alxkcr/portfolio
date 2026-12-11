@@ -1,0 +1,33 @@
+/*
+ * Headings and lists in a body rendered from Markdown: a post or a Work
+ * write-up: the spacing between blocks, headings and lists. Each page adds
+ * its own extras, such as figures or the drop cap. Every value comes from
+ * tokens.css.
+ */
+
+/* Blocks bring no margins of their own; the gap between two is set once here. */
+.prose :where(ul, ol, blockquote, pre) {
+  margin-block: 0;
+}
+
+.prose > * + * {
+  margin-top: var(--space-stack);
+}
+
+.prose h2 {
+  margin-top: var(--space-section);
+  font-size: var(--text-heading-2);
+}
+
+.prose h3 {
+  margin-top: var(--space-12);
+  font-size: var(--text-heading-3);
+}
+
+.prose :is(h2, h3) + * {
+  margin-top: var(--space-heading);
+}
+
+.prose :is(ul, ol) {
+  padding-inline-start: var(--space-6);
+}

@@ -3,15 +3,15 @@ import Base from "../layouts/Base.astro";
 import PostMeta from "../components/PostMeta.astro";
 import StackList from "../components/StackList.astro";
 import { CONTACT } from "../site.ts";
-import { getWorkEntries, workHref } from "../work.ts";
-import { postPath, publishedPosts } from "../writing/posts.ts";
+import { getWorkEntries, workPath } from "../work.ts";
+import { postPath, visiblePosts } from "../writing/posts.ts";
 
 /** How many projects and posts Home shows; the rest are one link away. */
 const SELECTED_WORK = 3;
 const LATEST_POSTS = 3;
 
 const [featured, ...moreWork] = (await getWorkEntries()).slice(0, SELECTED_WORK);
-const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
+const posts = (await visiblePosts()).slice(0, LATEST_POSTS);
 ---
 
 <Base description="Alex Kuchar is a backend developer in Hamburg working with Java and Spring, open to junior developer roles and apprenticeships.">
@@ -33,17 +33,17 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
         <>
           <article class="featured">
             <h3 class="featured-title">
-              <a href={workHref(featured)}>{featured.data.title}</a>
+              <a class="title-link" href={workPath(featured)}>{featured.data.title}</a>
             </h3>
             <p class="featured-summary">{featured.data.summary}</p>
             <StackList stack={featured.data.stack} />
           </article>
           {moreWork.length > 0 && (
-            <ul class="more-work">
+            <ul class="more-work bare-list">
               {moreWork.map((entry) => (
                 <li>
                   <h3 class="item-title">
-                    <a href={workHref(entry)}>{entry.data.title}</a>
+                    <a class="title-link" href={workPath(entry)}>{entry.data.title}</a>
                   </h3>
                   <p class="item-text">{entry.data.summary}</p>
                 </li>
@@ -63,11 +63,11 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     {
       posts.length > 0 ? (
         <>
-          <ol class="posts">
+          <ol class="posts bare-list">
             {posts.map((entry) => (
               <li>
                 <h3 class="item-title">
-                  <a href={postPath(entry)}>{entry.data.title}</a>
+                  <a class="title-link" href={postPath(entry)}>{entry.data.title}</a>
                 </h3>
                 <div class="item-meta">
                   <PostMeta entry={entry} />
@@ -117,16 +117,6 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     border-top: var(--border-hairline) solid var(--color-rule-subtle);
   }
 
-  .item-title a,
-  .featured-title a {
-    text-decoration-line: none;
-  }
-
-  .item-title a:hover,
-  .featured-title a:hover {
-    text-decoration-line: underline;
-  }
-
   /* The first project carries the section: large title, summary, stack. */
   .featured {
     max-width: var(--measure-text);
@@ -149,8 +139,6 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     gap: var(--space-stack);
     max-width: var(--measure-text);
     margin: var(--space-after-headline) 0 0;
-    padding: 0;
-    list-style: none;
   }
 
   /* Posts: the densest list on the page, title and date only. */

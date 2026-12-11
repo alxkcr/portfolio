@@ -4,7 +4,8 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import StackList from "../../components/StackList.astro";
 import { getWorkEntries, type WorkEntry } from "../../work.ts";
-import { postPath, publishedPost } from "../../writing/posts.ts";
+import { postPath, visiblePost } from "../../writing/posts.ts";
+import "../../styles/prose.css";
 import "../../styles/writeup.css";
 import "../../styles/diagram.css";
 
@@ -20,7 +21,7 @@ interface Props {
 const { entry } = Astro.props;
 const { title, summary, stack, links, reviewed, post: postRef } = entry.data;
 const { Content } = await render(entry);
-const post = postRef && (await publishedPost(postRef.id));
+const post = postRef && (await visiblePost(postRef.id));
 
 const projectLinks = [
   { href: links.repo, text: "Repository on GitHub" },
@@ -53,7 +54,7 @@ const projectLinks = [
             <div>
               <dt class="label mono-label">Links</dt>
               <dd>
-                <ul class="links">
+                <ul class="links bare-list">
                   {projectLinks.map((link) => (
                     <li>
                       <a href={link.href}>{link.text}</a>
@@ -65,7 +66,7 @@ const projectLinks = [
           )
         }
       </dl>
-      <div class="label-row-body writeup-body">
+      <div class="label-row-body prose writeup-body">
         <Content />
         {
           post && (
@@ -122,9 +123,6 @@ const projectLinks = [
     display: grid;
     gap: var(--space-1);
     font-size: var(--text-small);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .parent-link a,

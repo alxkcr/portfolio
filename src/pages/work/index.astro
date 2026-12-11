@@ -1,7 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import StackList from "../../components/StackList.astro";
-import { getWorkEntries, workHref } from "../../work.ts";
+import { getWorkEntries, workPath } from "../../work.ts";
 
 const entries = await getWorkEntries();
 ---
@@ -14,7 +14,7 @@ const entries = await getWorkEntries();
 
   {
     entries.length > 0 ? (
-      <ol class="projects">
+      <ol class="projects bare-list">
         {entries.map((entry) => (
           <li class="project label-row content-first">
             <div class="label-row-label">
@@ -22,7 +22,7 @@ const entries = await getWorkEntries();
             </div>
             <div class="label-row-body">
               <h2 class="project-title">
-                <a href={workHref(entry)}>{entry.data.title}</a>
+                <a href={workPath(entry)}>{entry.data.title}</a>
               </h2>
               <p class="summary">{entry.data.summary}</p>
             </div>
@@ -54,8 +54,6 @@ const entries = await getWorkEntries();
 
   .projects {
     margin: var(--space-section) 0 0;
-    padding: 0;
-    list-style: none;
   }
 
   .project:first-child {

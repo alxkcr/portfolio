@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import type { AstroIntegration } from "astro";
 import { iconFiles } from "./icons.ts";
 import { createPreviewRenderer, type PreviewContent } from "./preview.ts";
+import { requestPath } from "../dev-server.ts";
 import { SITE_URL } from "../site.ts";
 
 function htmlFiles(dir: string): string[] {
@@ -74,7 +75,7 @@ export function siteImages(): AstroIntegration {
       "astro:server:setup": ({ server }) => {
         const icons = iconFiles();
         server.middlewares.use((request, response, next) => {
-          const icon = icons.get(request.url?.split("?")[0] ?? "");
+          const icon = icons.get(requestPath(request.url));
           if (!icon) return next();
           response.setHeader("Content-Type", icon.type);
           response.end(icon.body);

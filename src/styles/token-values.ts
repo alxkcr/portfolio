@@ -35,10 +35,10 @@ export function resolveToken(tokens: Map<string, string>, name: string): string 
 }
 
 /** A colour token as a lowercase 6-digit hex value. */
-export function resolveColour(tokens: Map<string, string>, name: string): string {
+export function resolveColor(tokens: Map<string, string>, name: string): string {
   const value = resolveToken(tokens, name);
   if (/^#[0-9a-f]{6}$/i.test(value)) return value.toLowerCase();
-  throw new Error(`${name} resolves to ${value}, expected a 6-digit hex colour`);
+  throw new Error(`${name} resolves to ${value}, expected a 6-digit hex color`);
 }
 
 /** A length token in px: px as written, rem at the browser default of 16 px. */

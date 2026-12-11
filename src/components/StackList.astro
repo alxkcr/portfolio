@@ -8,7 +8,7 @@ interface Props {
 const { stack, stacked = false } = Astro.props;
 ---
 
-<ul class:list={["stack mono-label", { stacked }]} aria-label="Stack">
+<ul class:list={["stack mono-label bare-list", { stacked }]} aria-label="Stack">
   {stack.map((item) => <li>{item}</li>)}
 </ul>
 
@@ -17,9 +17,6 @@ const { stack, stacked = false } = Astro.props;
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-2);
-    margin: 0;
-    padding: 0;
-    list-style: none;
     color: var(--color-text-muted);
   }
 

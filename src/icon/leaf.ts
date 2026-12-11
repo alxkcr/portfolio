@@ -37,7 +37,7 @@ const TILES = {
 
 export interface LeafOptions {
   /** Colour of the leaf, a hex value from the tokens. */
-  colour: string;
+  color: string;
   /** Stroke width in grid units (the icon grid is 24 units). */
   stroke: number;
   /**
@@ -45,16 +45,16 @@ export interface LeafOptions {
    * touch icon (the platform rounds the corners, so the leaf is inset), or
    * none for a leaf drawn straight onto another surface.
    */
-  tile?: { shape: keyof typeof TILES; colour: string };
+  tile?: { shape: keyof typeof TILES; color: string };
   /** Rendered size in px; omit to let the SVG scale to its container. */
   size?: number;
 }
 
 /** The leaf as a standalone SVG document. */
-export function leafSvg({ colour, stroke, tile, size }: LeafOptions): string {
+export function leafSvg({ color, stroke, tile, size }: LeafOptions): string {
   const dimensions = size === undefined ? "" : ` width="${size}" height="${size}"`;
   const shape = tile ? TILES[tile.shape] : undefined;
-  const background = tile && shape ? `<rect width="24" height="24" rx="${shape.radius}" fill="${tile.colour}"/>` : "";
+  const background = tile && shape ? `<rect width="24" height="24" rx="${shape.radius}" fill="${tile.color}"/>` : "";
   const transform = shape?.transform ?? "";
   const lines = [OUTLINE, MIDRIB, ...TRACES].map((d) => `<path d="${d}"/>`).join("");
   const points = SOLDER_POINTS.map(({ cx, cy }) => `<circle cx="${cx}" cy="${cy}" r="${SOLDER_RADIUS}"/>`).join("");
@@ -62,8 +62,8 @@ export function leafSvg({ colour, stroke, tile, size }: LeafOptions): string {
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"${dimensions}>` +
     background +
     `<g${transform}>` +
-    `<g fill="none" stroke="${colour}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${lines}</g>` +
-    `<g fill="${colour}">${points}</g>` +
+    `<g fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${lines}</g>` +
+    `<g fill="${color}">${points}</g>` +
     `</g></svg>`
   );
 }

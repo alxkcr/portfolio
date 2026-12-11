@@ -11,7 +11,7 @@ interface Props {
 const { posts, label } = Astro.props;
 ---
 
-<ol class="posts" aria-label={label}>
+<ol class="posts bare-list" aria-label={label}>
   {
     posts.map((entry) => (
       <li class="post label-row">
@@ -20,7 +20,7 @@ const { posts, label } = Astro.props;
         </div>
         <div class="label-row-body">
           <h2 class="title">
-            <a href={postPath(entry)}>{entry.data.title}</a>
+            <a class="title-link" href={postPath(entry)}>{entry.data.title}</a>
           </h2>
           <p class="description">{entry.data.description}</p>
         </div>
@@ -30,12 +30,6 @@ const { posts, label } = Astro.props;
 </ol>
 
 <style>
-  .posts {
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
   /* The first row sits closer to what's above it; the page sets that gap. */
   .post:first-child {
     margin-top: 0;
@@ -43,14 +37,6 @@ const { posts, label } = Astro.props;
 
   .title {
     font-size: var(--text-heading-3);
-  }
-
-  .title a {
-    text-decoration-line: none;
-  }
-
-  .title a:hover {
-    text-decoration-line: underline;
   }
 
   .description {

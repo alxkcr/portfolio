@@ -18,7 +18,7 @@ function current(href: string): "page" | "true" | undefined {
 ---
 
 <nav aria-label="Main">
-  <ul class="sections">
+  <ul class="sections bare-list">
     {
       SECTIONS.map(({ name, href }) => (
         <li>
@@ -36,9 +36,6 @@ function current(href: string): "page" | "true" | undefined {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-tight) var(--space-inline);
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   /* Quiet until it matters: plain text, the accent only for where the reader is. */

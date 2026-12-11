@@ -1,13 +1,14 @@
 ---
 import type { GetStaticPaths } from "astro";
 import { render } from "astro:content";
+import "../../styles/prose.css";
 import Base from "../../layouts/Base.astro";
 import PostMeta from "../../components/PostMeta.astro";
 import TagList from "../../components/TagList.astro";
-import { publishedPosts, type Post } from "../../writing/posts.ts";
+import { visiblePosts, type Post } from "../../writing/posts.ts";
 
 export const getStaticPaths = (async () =>
-  (await publishedPosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))) satisfies GetStaticPaths;
+  (await visiblePosts()).map((entry) => ({ params: { slug: entry.id }, props: { entry } }))) satisfies GetStaticPaths;
 
 interface Props {
   entry: Post;
@@ -60,34 +61,7 @@ const { Content } = await render(entry);
     border-top: var(--border-hairline) solid var(--color-rule-subtle);
   }
 
-  /* The reading column (label-row-body sets its measure). Markdown output carries no classes, so these reach it with :global. */
-  .prose :global(:where(ul, ol, blockquote, pre)) {
-    margin-block: 0;
-  }
-
-  /* Comes after the reset above, which has the same specificity. */
-  .prose :global(:where(p, ul, ol, blockquote, pre) + *) {
-    margin-top: var(--space-stack);
-  }
-
-  .prose :global(h2) {
-    margin-top: var(--space-section);
-    font-size: var(--text-heading-2);
-  }
-
-  .prose :global(h3) {
-    margin-top: var(--space-12);
-    font-size: var(--text-heading-3);
-  }
-
-  .prose :global(:where(h2, h3) + *) {
-    margin-top: var(--space-heading);
-  }
-
-  .prose :global(:where(ul, ol)) {
-    padding-left: var(--space-6);
-  }
-
+  /* The reading column (label-row-body sets its measure); prose.css spaces its blocks. Markdown output carries no classes, so these reach it with :global. */
   .prose :global(blockquote) {
     margin-inline: 0;
     padding-left: var(--space-stack);

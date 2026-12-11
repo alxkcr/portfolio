@@ -1,5 +1,5 @@
 ---
-import { CV_PDFS, type Cv, type Locale } from "../cv.ts";
+import { CV_LOCALES, CV_PDFS, type Cv } from "../cv.ts";
 import { CONTACT, SITE_NAME } from "../site.ts";
 
 interface Props {
@@ -11,7 +11,7 @@ const { cv } = Astro.props;
 /** A URL as it reads on paper: no scheme, no www, no trailing slash. */
 const printable = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
 
-const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...CV_PDFS[lang] }));
+const downloads = CV_LOCALES.map((lang) => ({ lang, ...CV_PDFS[lang] }));
 ---
 
 <article class="cv">
@@ -19,13 +19,13 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
     {cv.draftNote && <p class="draft draft-notice mono-label">{cv.draftNote}</p>}
     <h1 class="name">{SITE_NAME}</h1>
     <p class="role">{cv.role}</p>
-    <ul class="contact" aria-label={cv.contactLabel}>
+    <ul class="contact bare-list" aria-label={cv.contactLabel}>
       <li>{cv.location}</li>
       <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
       <li><a href={CONTACT.linkedin}>{printable(CONTACT.linkedin)}</a></li>
       <li><a href={CONTACT.github}>{printable(CONTACT.github)}</a></li>
     </ul>
-    <ul class="downloads" aria-label={cv.downloadsLabel}>
+    <ul class="downloads bare-list" aria-label={cv.downloadsLabel}>
       {
         downloads.map((pdf) => (
           <li>
@@ -54,7 +54,7 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
                 {entry.dates && <span class="dates mono-label">{entry.dates}</span>}
               </p>
               {entry.lines.length > 0 && (
-                <ul class="lines">
+                <ul class="lines bare-list">
                   {entry.lines.map((line) => (
                     <li>{line}</li>
                   ))}
@@ -63,7 +63,7 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
             </div>
           ))}
           {section.items && (
-            <ul class="items">
+            <ul class="items bare-list">
               {section.items.map((item) => (
                 <li>{item}</li>
               ))}
@@ -78,12 +78,6 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
 <style>
   .cv {
     padding-top: var(--space-page-top);
-  }
-
-  ul {
-    margin: 0;
-    padding: 0;
-    list-style: none;
   }
 
   .draft {

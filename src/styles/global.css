@@ -99,6 +99,22 @@ pre {
   text-transform: uppercase;
 }
 
+/* A list that lays out links or rows rather than reading as a list. Zero specificity, so a component's own margin wins. */
+:where(.bare-list) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* A title that links to its page: underlined only on hover, since the title itself says it leads somewhere. */
+.title-link {
+  text-decoration-line: none;
+}
+
+.title-link:hover {
+  text-decoration-line: underline;
+}
+
 /* Marks copy Alex hasn't approved yet; the same short label on every page and in the CV PDFs. */
 .draft-notice {
   color: var(--color-text-muted);

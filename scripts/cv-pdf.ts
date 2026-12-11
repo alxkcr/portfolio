@@ -12,7 +12,7 @@ import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
-import { CV, CV_PDFS, type Locale } from "../src/cv.ts";
+import { CV, CV_LOCALES, CV_PDFS } from "../src/cv.ts";
 import { printCv } from "../src/cv-pdf.ts";
 
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
@@ -50,7 +50,7 @@ const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 const browser = await chromium.launch();
 
 try {
-  for (const lang of Object.keys(CV) as Locale[]) {
+  for (const lang of CV_LOCALES) {
     await writeFile(join(DIST, CV_PDFS[lang].href), await printCv(browser, origin, lang));
     console.log(`cv-pdf: ${CV[lang].path} → dist${CV_PDFS[lang].href}`);
   }

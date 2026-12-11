@@ -4,7 +4,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import SiteNav from "../components/SiteNav.astro";
-import { SITE_NAME, SITE_URL } from "../site.ts";
+import { SITE_NAME, SITE_URL, type Locale } from "../site.ts";
 import { ICON_PATHS, PREVIEW_SIZE, previewImagePath } from "../meta.ts";
 import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
@@ -14,7 +14,7 @@ interface Props {
   title?: string;
   description: string;
   /** Language of the page content. The shell (skip link, header, footer) is always English and marked so. */
-  lang?: "en" | "de";
+  lang?: Locale;
   /**
    * Whether the page names its own address as canonical. False only for the
    * 404 page, which answers any address that has no page.

@@ -6,7 +6,9 @@
  */
 import type { AstroIntegration } from "astro";
 import type { Browser } from "@playwright/test";
-import { CV, CV_PDFS, type Locale } from "./cv.ts";
+import { CV, CV_LOCALES, CV_PDFS } from "./cv.ts";
+import { requestPath } from "./dev-server.ts";
+import type { Locale } from "./site.ts";
 
 /** Prints the CV in `lang`, as served from `origin`, to a tagged PDF. */
 export async function printCv(browser: Browser, origin: string, lang: Locale): Promise<Buffer> {
@@ -23,7 +25,7 @@ export async function printCv(browser: Browser, origin: string, lang: Locale): P
 
 /** The CV language whose PDF lives at `pathname`, if any. */
 export function cvPdfAt(pathname: string): Locale | undefined {
-  return (Object.keys(CV_PDFS) as Locale[]).find((lang) => CV_PDFS[lang].href === pathname);
+  return CV_LOCALES.find((lang) => CV_PDFS[lang].href === pathname);
 }
 
 /** Under `astro dev`, answers the CV PDF links by printing the live CV page. */
@@ -36,7 +38,7 @@ export function cvPdfDev(): AstroIntegration {
         server.httpServer?.on("close", () => void browser?.then((b) => b.close()));
 
         server.middlewares.use((request, response, next) => {
-          const lang = cvPdfAt(request.url?.split("?")[0] ?? "");
+          const lang = cvPdfAt(requestPath(request.url));
           if (!lang) return next();
           // Loaded only when a PDF is asked for, so dev starts without Chromium.
           browser ??= import("@playwright/test").then(({ chromium }) => chromium.launch());

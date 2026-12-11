@@ -10,7 +10,7 @@ import satori, { type Font, type FontWeight } from "satori";
 import { leafSvg } from "../icon/leaf.ts";
 import { PREVIEW_SIZE } from "../meta.ts";
 import { SITE_URL } from "../site.ts";
-import { readTokens, resolveColour, resolveFamily, resolveNumber, resolvePx, resolveToken } from "../styles/token-values.ts";
+import { readTokens, resolveColor, resolveFamily, resolveNumber, resolvePx, resolveToken } from "../styles/token-values.ts";
 
 export interface PreviewContent {
   title: string;
@@ -69,17 +69,17 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
   ];
 
   const leaf = leafSvg({
-    colour: resolveColour(tokens, "--color-icon"),
+    color: resolveColor(tokens, "--color-icon"),
     stroke: resolveNumber(tokens, "--stroke-icon"),
     size: iconSize,
   });
   const leafSrc = `data:image/svg+xml;base64,${Buffer.from(leaf).toString("base64")}`;
 
-  const colour = {
-    bg: resolveColour(tokens, "--color-bg"),
-    text: resolveColour(tokens, "--color-text"),
-    muted: resolveColour(tokens, "--color-text-muted"),
-    rule: resolveColour(tokens, "--color-rule-subtle"),
+  const color = {
+    bg: resolveColor(tokens, "--color-bg"),
+    text: resolveColor(tokens, "--color-text"),
+    muted: resolveColor(tokens, "--color-text-muted"),
+    rule: resolveColor(tokens, "--color-rule-subtle"),
   };
 
   return async ({ title, description, lang }) => {
@@ -93,7 +93,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
         justifyContent: "space-between",
         padding: margin,
         boxSizing: "border-box",
-        backgroundColor: colour.bg,
+        backgroundColor: color.bg,
       },
       [
         element(
@@ -104,7 +104,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
             alignItems: "center",
             gap: gapInline,
             paddingBottom: gap,
-            borderBottom: `${resolveToken(tokens, "--border-hairline")} solid ${colour.rule}`,
+            borderBottom: `${resolveToken(tokens, "--border-hairline")} solid ${color.rule}`,
           },
           [
             element("img", { width: iconSize, height: iconSize }, undefined, { src: leafSrc, width: iconSize, height: iconSize }),
@@ -114,7 +114,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
                 fontFamily: mono,
                 fontSize: labelSize,
                 letterSpacing: emToPx(resolveToken(tokens, "--tracking-label"), labelSize),
-                color: colour.text,
+                color: color.text,
               },
               // Uppercased here: Satori's text-transform fails on some locales.
               new URL(SITE_URL).host.toUpperCase(),
@@ -130,7 +130,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
               fontSize: titleSize,
               lineHeight: Number(resolveToken(tokens, "--leading-display")),
               letterSpacing: emToPx(resolveToken(tokens, "--tracking-display"), titleSize),
-              color: colour.text,
+              color: color.text,
               display: "block",
               lineClamp: 2,
             },
@@ -143,7 +143,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
               fontWeight: regular,
               fontSize: descriptionSize,
               lineHeight: Number(resolveToken(tokens, "--leading-body")),
-              color: colour.muted,
+              color: color.muted,
               display: "block",
               lineClamp: 3,
             },

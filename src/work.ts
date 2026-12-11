@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { showsInThisBuild } from "./drafts.ts";
 
 export type WorkEntry = CollectionEntry<"work">;
 
@@ -8,11 +9,11 @@ export type WorkEntry = CollectionEntry<"work">;
  * `astro dev`, with a draft notice; production builds leave it out entirely.
  */
 export async function getWorkEntries(): Promise<WorkEntry[]> {
-  const entries = await getCollection("work", (entry) => import.meta.env.DEV || entry.data.reviewed);
+  const entries = await getCollection("work", (entry) => showsInThisBuild(entry.data.reviewed));
   return entries.sort((a, b) => a.data.order - b.data.order || a.data.title.localeCompare(b.data.title));
 }
 
 /** The address of an entry's write-up. */
-export function workHref(entry: WorkEntry): string {
+export function workPath(entry: WorkEntry): string {
   return `/work/${entry.id}/`;
 }

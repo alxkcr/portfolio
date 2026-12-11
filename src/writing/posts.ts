@@ -1,4 +1,5 @@
 import { getCollection, type CollectionEntry } from "astro:content";
+import { showsInThisBuild } from "../drafts.ts";
 import type { Tag } from "./tags.ts";
 
 export type Post = CollectionEntry<"writing">;
@@ -11,19 +12,19 @@ export const WRITING_DESCRIPTION =
  * The posts a reader can see, newest first. Drafts show up under `astro dev`
  * so Alex can read them locally, and never in a production build.
  */
-export async function publishedPosts(): Promise<Post[]> {
-  const posts = await getCollection("writing", (entry) => import.meta.env.DEV || !entry.data.draft);
+export async function visiblePosts(): Promise<Post[]> {
+  const posts = await getCollection("writing", (entry) => showsInThisBuild(!entry.data.draft));
   return posts.sort((a, b) => b.data.pubDate.getTime() - a.data.pubDate.getTime());
 }
 
-/** Published posts carrying `tag`, newest first. */
+/** The visible posts carrying `tag`, newest first. */
 export async function postsTagged(tag: Tag): Promise<Post[]> {
-  return (await publishedPosts()).filter((entry) => entry.data.tags.includes(tag));
+  return (await visiblePosts()).filter((entry) => entry.data.tags.includes(tag));
 }
 
 /** The post with this id if a reader can see it; undefined for a draft in a production build. */
-export async function publishedPost(id: string): Promise<Post | undefined> {
-  return (await publishedPosts()).find((entry) => entry.id === id);
+export async function visiblePost(id: string): Promise<Post | undefined> {
+  return (await visiblePosts()).find((entry) => entry.id === id);
 }
 
 export function postPath(entry: Post): string {

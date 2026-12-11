@@ -1,8 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
-import { CONTACT } from "../site.ts";
-
-const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
+import { CONTACT, DOGEAR_URL } from "../site.ts";
 
 /*
  * The copy below is a draft written for Alex to review. When Alex has
@@ -54,7 +52,7 @@ const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
           Modulith checks in CI. Search runs on Elasticsearch and forgives typos, and a Spring Batch job imports books
           from Open Library’s data dumps. The API tests run the whole app against PostgreSQL, Elasticsearch and Vault in
           Testcontainers, and the build fails when the API drifts from its committed OpenAPI contract. Each major
-          decision has an ADR. The API is not deployed yet; <a href={DOGEAR_REPO}>Dogear’s repository</a> has a quick
+          decision has an ADR. The API is not deployed yet; <a href={DOGEAR_URL}>Dogear’s repository</a> has a quick
           start for running it locally.
         </p>
       </div>

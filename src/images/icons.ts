@@ -6,7 +6,7 @@
 import { Resvg } from "@resvg/resvg-js";
 import { leafSvg } from "../icon/leaf.ts";
 import { ICON_PATHS } from "../meta.ts";
-import { readTokens, resolveColour, resolveNumber } from "../styles/token-values.ts";
+import { readTokens, resolveColor, resolveNumber } from "../styles/token-values.ts";
 
 /** The touch icon's size: iOS asks for 180 × 180. */
 const TOUCH_SIZE = 180;
@@ -42,12 +42,12 @@ function ico(images: { size: number; data: Buffer }[]): Buffer {
 
 /** Every icon file, keyed by the path it is served at. */
 export function iconFiles(tokens: Map<string, string> = readTokens()): Map<string, { body: Buffer; type: string }> {
-  const colour = resolveColour(tokens, "--color-icon");
-  const tileColour = resolveColour(tokens, "--color-icon-tile");
+  const color = resolveColor(tokens, "--color-icon");
+  const tileColor = resolveColor(tokens, "--color-icon-tile");
   const stroke = resolveNumber(tokens, "--stroke-icon");
 
-  const favicon = leafSvg({ colour, stroke, tile: { shape: "rounded", colour: tileColour } });
-  const touch = leafSvg({ colour, stroke, tile: { shape: "full-bleed", colour: tileColour } });
+  const favicon = leafSvg({ color, stroke, tile: { shape: "rounded", color: tileColor } });
+  const touch = leafSvg({ color, stroke, tile: { shape: "full-bleed", color: tileColor } });
 
   return new Map([
     [ICON_PATHS.svg, { body: Buffer.from(favicon), type: "image/svg+xml" }],
