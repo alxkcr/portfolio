@@ -16,7 +16,6 @@ const downloads = CV_LOCALES.map((lang) => ({ lang, ...CV_PDFS[lang] }));
 
 <article class="cv">
   <header class="cv-header">
-    {cv.draftNote && <p class="draft draft-notice mono-label">{cv.draftNote}</p>}
     <h1 class="name">{SITE_NAME}</h1>
     <p class="role">{cv.role}</p>
     <ul class="contact bare-list" aria-label={cv.contactLabel}>
@@ -78,10 +77,6 @@ const downloads = CV_LOCALES.map((lang) => ({ lang, ...CV_PDFS[lang] }));
 <style>
   .cv {
     padding-top: var(--space-page-top);
-  }
-
-  .draft {
-    margin-bottom: var(--space-stack);
   }
 
   .name {
@@ -209,7 +204,6 @@ const downloads = CV_LOCALES.map((lang) => ({ lang, ...CV_PDFS[lang] }));
       break-inside: avoid;
     }
 
-    .draft,
     .contact,
     .section-heading,
     .entry-meta,

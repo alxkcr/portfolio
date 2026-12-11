@@ -39,11 +39,6 @@ export interface Cv {
   location: string;
   contactLabel: string;
   downloadsLabel: string;
-  /**
-   * Shown on the page and in the PDF while the text awaits Alex's review.
-   * Delete it once Alex has approved the wording.
-   */
-  draftNote?: string;
   sections: readonly Section[];
 }
 
@@ -67,7 +62,6 @@ export const CV: Record<Locale, Cv> = {
     location: "Hamburg",
     contactLabel: "Contact",
     downloadsLabel: "Downloads",
-    draftNote: "Draft, waiting for review",
     sections: [
       {
         id: "projects",
@@ -155,7 +149,6 @@ export const CV: Record<Locale, Cv> = {
     location: "Hamburg",
     contactLabel: "Kontakt",
     downloadsLabel: "Zum Herunterladen",
-    draftNote: "Entwurf, wartet auf Prüfung",
     sections: [
       {
         id: "projekte",

@@ -11,9 +11,14 @@ function source(collection: "work" | "writing", name: string): string {
   return readFileSync(join(CONTENT, collection, name), "utf8");
 }
 
-/** The real write-up as it will read once Alex approves it. */
+/** The real write-up, approved whatever its file says, so these tests hold while it is back under review. */
 function reviewed(name: string): string {
   return source("work", name).replace(/^reviewed: false$/m, "reviewed: true");
+}
+
+/** The real write-up as it reads before Alex approves it. */
+function unreviewed(name: string): string {
+  return source("work", name).replace(/^reviewed: true$/m, "reviewed: false");
 }
 
 /** A built page, opened from the fixture's dist/ (content and accessibility only: assets don't load from file://). */
@@ -111,7 +116,7 @@ test.describe("reviewed write-ups", () => {
 test("an unreviewed write-up is left out of the build: no page, not on Work, not on Home", async ({}, testInfo) => {
   test.setTimeout(120_000);
   const build = buildSite(testInfo.outputPath("site"), {
-    work: { "dogear.md": source("work", "dogear.md"), "approved.md": approvedFixture() },
+    work: { "dogear.md": unreviewed("dogear.md"), "approved.md": approvedFixture() },
   });
   expect(build.ok, build.output).toBe(true);
 

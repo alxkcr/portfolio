@@ -6,7 +6,7 @@ stack: [Java 25, Spring Boot 4.2, Spring Modulith, PostgreSQL, Elasticsearch, Te
 links:
   repo: https://github.com/alxkcr/dogear
   docs: https://github.com/alxkcr/dogear/blob/main/docs/README.md
-reviewed: false
+reviewed: true
 ---
 
 The API is not deployed yet. It is feature-complete and waiting for its first deployment. The repository’s [quick start](https://github.com/alxkcr/dogear#quick-start) runs the whole stack locally with Docker Compose.

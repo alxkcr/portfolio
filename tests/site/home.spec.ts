@@ -50,9 +50,8 @@ test("selected work comes from the Work collection, in the Work index order", as
   await page.goto("/");
   const selected = section(page, "Selected work");
   expect(await linkedHeadings(selected)).toEqual(workIndex.slice(0, 3));
-  // Unreviewed write-ups are left out of the build, so the section may be empty.
-  if (workIndex.length > 0) await expect(selected.getByRole("link", { name: "See all work" })).toHaveAttribute("href", "/work/");
-  else await expect(selected).toContainText("No projects yet.");
+  expect(workIndex.length).toBeGreaterThan(0);
+  await expect(selected.getByRole("link", { name: "See all work" })).toHaveAttribute("href", "/work/");
 });
 
 test("latest writing lists the newest published posts and links to Writing", async ({ page }) => {

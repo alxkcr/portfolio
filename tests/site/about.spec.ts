@@ -36,9 +36,3 @@ test("About links to the CV and every contact channel", async ({ page }) => {
   await expect(main.locator('a[href="https://github.com/alxkcr"]')).toHaveCount(1);
   await expect(main.locator('a[href="https://www.linkedin.com/in/alexkuchar/"]')).toHaveCount(1);
 });
-
-// Remove this test with the draft note once Alex has approved the copy.
-test("About is marked as a draft for Alex’s review", async ({ page }) => {
-  await page.goto("/about");
-  await expect(page.getByRole("main").getByText("Draft", { exact: false }).first()).toBeVisible();
-});
