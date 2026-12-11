@@ -39,6 +39,12 @@ export const PAIRS: readonly Pair[] = [
   { foreground: "--color-rule", background: "--color-bg", requirement: "nonText", use: "Rules that carry meaning" },
   { foreground: "--color-rule", background: "--color-surface", requirement: "nonText", use: "Rules that carry meaning in panels" },
   { foreground: "--color-rule-subtle", background: "--color-bg", requirement: "decorative", use: "Decorative section rules (exempt)" },
+  { foreground: "--color-code-text", background: "--color-surface", requirement: "text", use: "Code: plain text and punctuation" },
+  { foreground: "--color-code-comment", background: "--color-surface", requirement: "text", use: "Code: comments" },
+  { foreground: "--color-code-keyword", background: "--color-surface", requirement: "text", use: "Code: keywords" },
+  { foreground: "--color-code-string", background: "--color-surface", requirement: "text", use: "Code: strings" },
+  { foreground: "--color-code-entity", background: "--color-surface", requirement: "text", use: "Code: types and functions" },
+  { foreground: "--color-code-constant", background: "--color-surface", requirement: "text", use: "Code: numbers and constants" },
 ];
 
 /** Reads the custom properties declared in the first `:root` block. */
