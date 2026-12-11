@@ -31,7 +31,7 @@ test("About leaves out the metal construction apprenticeship", async ({ page }) 
 test("About links to the CV and every contact channel", async ({ page }) => {
   await page.goto("/about");
   const main = page.getByRole("main");
-  await expect(main.locator('a[href="/cv"]')).toHaveCount(1);
+  await expect(main.locator('a[href="/cv/"]')).toHaveCount(1);
   await expect(main.locator('a[href="mailto:hello@alexkuchar.com"]')).toHaveCount(1);
   await expect(main.locator('a[href="https://github.com/alxkcr"]')).toHaveCount(1);
   await expect(main.locator('a[href="https://www.linkedin.com/in/alexkuchar/"]')).toHaveCount(1);
