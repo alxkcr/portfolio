@@ -47,28 +47,21 @@ Dogear's shelf endpoints (`/api/v1/me/shelf`) need a user's access token. The po
 
 ## Nightly rebuild
 
-The shelf changes without any commit to this repo, so the site is rebuilt on a schedule:
+The shelf changes without any commit to this repo, so the site is rebuilt on a schedule. Cloudflare never builds the site (see [deploy.md](deploy.md)): CI builds, tests and uploads it, because the build needs Chromium for the CV PDFs and the `IMPRINT_ADDRESS` secret. So the nightly rebuild is a scheduled run of the same CI workflow, not a Cloudflare deploy hook. A Direct Upload project has no deploy hooks anyway.
 
-1. In Cloudflare Pages, create a deploy hook for the `main` branch. Its URL is a secret.
-2. Store it in GitHub as the repository secret `CLOUDFLARE_DEPLOY_HOOK_URL`.
-3. Add `.github/workflows/nightly-rebuild.yml`:
+Add a schedule to the triggers in `.github/workflows/ci.yml`:
 
 ```yaml
-name: Nightly rebuild
 on:
+  pull_request:
+  push:
+    branches: [main]
   schedule:
-    - cron: "0 3 * * *" # 03:00 UTC
+    - cron: "0 3 * * *" # 03:00 UTC, on main
   workflow_dispatch:
-permissions: {}
-jobs:
-  rebuild:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Trigger the Cloudflare Pages deploy hook
-        run: curl --fail --silent --show-error -X POST "$HOOK"
-        env:
-          HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK_URL }}
 ```
+
+The deploy job already deploys every run that isn't a pull request, under the branch name `main` for scheduled and manual runs. If the shelf fetch fails, the build fails, and the last good deploy stays live.
 
 GitHub pauses scheduled workflows in a repository with no activity for 60 days; a commit or a manual run re-enables it.
 

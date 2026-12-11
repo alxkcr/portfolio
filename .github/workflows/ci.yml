@@ -10,7 +10,8 @@ permissions:
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # A newer push replaces a pull request's run; on main, a deploy is never cut off mid-upload.
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
 jobs:
   site:
@@ -68,8 +69,8 @@ jobs:
     needs: site
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    # Pushes to main go to production; pull requests from this repo get a preview URL.
-    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    # Runs on main go to production; pull requests from this repo get a preview URL.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     steps:
       # Skips the deploy until the Cloudflare secrets exist (see docs/deploy.md).
       - name: Check for Cloudflare credentials
