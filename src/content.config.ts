@@ -1,4 +1,4 @@
-import { defineCollection } from "astro:content";
+import { defineCollection, reference } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { writing } from "./writing/collection.ts";
@@ -28,6 +28,11 @@ const work = defineCollection({
      * write-up is still built, with a visible draft notice.
      */
     reviewed: z.boolean().default(false),
+    /**
+     * A post about the project, by its file name in src/content/writing/.
+     * The write-up links to it at the end, once the post is published.
+     */
+    post: reference("writing").optional(),
   }),
 });
 

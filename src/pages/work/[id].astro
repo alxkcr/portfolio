@@ -4,6 +4,7 @@ import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import StackList from "../../components/StackList.astro";
 import { getWorkEntries, type WorkEntry } from "../../work.ts";
+import { postPath, publishedPost } from "../../writing/posts.ts";
 import "../../styles/writeup.css";
 import "../../styles/diagram.css";
 
@@ -17,8 +18,9 @@ interface Props {
 }
 
 const { entry } = Astro.props;
-const { title, summary, stack, links, reviewed } = entry.data;
+const { title, summary, stack, links, reviewed, post: postRef } = entry.data;
 const { Content } = await render(entry);
+const post = postRef && (await publishedPost(postRef.id));
 
 const projectLinks = [
   { href: links.repo, text: "Repository on GitHub" },
@@ -64,6 +66,13 @@ const projectLinks = [
 
     <div class="writeup-body">
       <Content />
+      {
+        post && (
+          <p>
+            I explain the decisions behind it in the post <a href={postPath(post)}>{post.data.title}</a>.
+          </p>
+        )
+      }
     </div>
   </article>
 </Base>

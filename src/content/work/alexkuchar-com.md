@@ -6,6 +6,7 @@ stack: [Astro, TypeScript, Playwright, axe-core, Cloudflare Pages]
 links:
   repo: https://github.com/alxkcr/portfolio
 reviewed: false
+post: how-this-site-was-built
 ---
 
 ## The problem
