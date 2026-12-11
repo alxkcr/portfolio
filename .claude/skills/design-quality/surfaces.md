@@ -1,36 +1,48 @@
-# Store listings, landing page and email
+# Pages, metadata and the icon
 
-Copy on these surfaces follows [copy.md](copy.md), [copy-de.md](copy-de.md) and [ai-tells.md](ai-tells.md); this file adds what each surface needs. (rN) is rule N in `docs/research/ui-quality.md` section 9.
+What each page of the site needs on top of [visual.md](visual.md), [interaction.md](interaction.md) and [copy.md](copy.md). (rN) is rule N in `docs/research/ui-quality.md` section 9.
 
-## App Store and Google Play
+## Home
 
-| Field | Limit |
-| --- | --- |
-| App Store name, Play title | 30 characters (r63) |
-| App Store subtitle | 30 characters (r63) |
-| App Store promotional text | 170 characters (§8) |
-| App Store keywords | 100 characters, comma-separated, no spaces, no "app", no plurals of included words, no competitor names (§8) |
-| Play short description | 80 characters (r63) |
+- The first screen states the role, the stack and what Alex is looking for (backend developer, Java and Spring, open to junior roles and apprenticeships), with links to the CV and to contact. It is set like the rest of the site, not as a centered hero (r2, r62, r67).
+- Selected work comes before latest writing (r2).
 
-- Name, title and subtitle carry words only: no emoji, ALL CAPS, rankings, prices, "free" or "new" (r63).
-- The first description sentence says what Dogear does in plain words, for example "Track the books you read, keep shelves and write reviews." (r64)
-- Screenshots come from the real app with realistic data and show it in use. Login and splash screens stay out. Put the key UI in the first three, include one dark-mode shot, keep captions under 20% of the image (r65). Play screenshots are at least 1080 px, without fingers or device frames, and alt text never starts with "image of" (§8, r68).
-- The Play feature graphic is 1024×500 with key elements centered, no device frames or badges, on a background other than plain white, black or dark gray (§8).
-- Screenshots, previews and listing text exist in English and German (r66).
+## Work
 
-## Landing page (`web/`)
+- Each write-up follows problem → what was built → stack → what was learned, with links to the repository, ADRs and quick start ([copy.md](copy.md)).
+- Diagrams are SVG drawn in the site's tokens and fonts, readable at 320 px, with alt text that says what they show (r16, r68).
+- The Work index is a list a new project joins by adding one entry; its layout does not assume a fixed number of projects (r6).
 
-- Real app screenshots and real covers carry the page. The layout follows the content: a strong first screen that shows the app, then sections whose size matches what they say (r67, r6).
-- The headline is a claim only Dogear could make (r62).
-- Store badges link to both stores; German lives under `/de/` with its own copy, not a word-for-word translation (r66, ADR-0017).
-- Each page has its own alt text, meta description and social preview image (r68).
-- The web visual rules are the app's: same tokens, same type pairing, same accent, light and dark via `prefers-color-scheme` (r1, r7, r14, r16).
+## Writing
 
-## Email templates (later)
+- Post pages show date, reading time and tags in the mono family; the body sits in the reading column (r7, r9).
+- The drop cap marks the first paragraph of a post and nowhere else.
+- Code blocks use token colors for highlighting and scroll sideways instead of wrapping or overflowing the page (r11, r15).
+- Tag pages and the Writing index have an empty state ([interaction.md](interaction.md)).
 
-The research has no email-specific sources yet; these rules apply the general ones. Extend `docs/research/ui-quality.md` with email client guidance before building the first template.
+## CV
 
-- Copy follows the interface rules: du in German, verbs on buttons („E-Mail bestätigen“, "Confirm email"), no exclamation marks or emoji, one term per concept (r48, r53, r54, r56).
-- One accent color for the single call to action; text pairs meet 4.5:1 in light and dark clients (r14, r15).
-- Every image has written alt text; the message reads completely with images blocked (r68).
-- The subject line says what the email is about: "Confirm your email for Dogear", not a slogan (r62).
+- The HTML page is the source; the English and German PDFs are printed from it with the print stylesheet. A change to the CV checks the page and both PDFs (r45).
+- The print stylesheet takes its values from tokens like every other style (r1).
+- The contact block shows Hamburg, the email address, LinkedIn and GitHub. No street address, no phone number, on the page, in the PDFs or in the repository.
+
+## Impressum and Datenschutzerklärung
+
+- Written in German, linked from the footer as "Imprint" and "Privacy" ([copy-de.md](copy-de.md)).
+- They use the same layout and tokens as every other page.
+
+## 404
+
+- Designed like any other page, with links back to Home and Writing ([interaction.md](interaction.md)).
+
+## Metadata and previews
+
+- Each page has its own title, meta description, canonical URL and social preview image; none is copied from another page or left at a default (r68).
+- Preview images are generated per page at build time in the site's fonts and colors.
+- Alt text is written per image and never starts with "image of" (r68).
+- Nothing on any page requests a third-party origin: no font services, analytics or embedded trackers.
+
+## Icon
+
+- The circuit-vein leaf: one leaf, veins drawn as circuit traces ending in solder-point dots, monoline, in a token color.
+- It stays legible at 16 px as a favicon and serves as the touch icon; check it at both sizes before merging a change to it.

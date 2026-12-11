@@ -1,47 +1,35 @@
 # Interaction, states and accessibility
 
-(rN) is rule N in `docs/research/ui-quality.md` section 9; the verification table is in its section 5.
+(rN) is rule N in `docs/research/ui-quality.md` section 9; the verification table is in its section 5 (the Web column applies).
 
-## The four states
+## States
 
-Every screen and every list has a designed loading, empty, error and content state (r32).
+The site is static, so pages do not load data at runtime. The states that remain are designed like any other page (r32).
 
-- **Loading.** Under 1 s, show nothing. A full-screen load shows a skeleton shaped like the real layout; a single module shows a spinner; anything known to take over 10 s shows determinate progress (r33). A skeleton never stands in for making the request faster (§4).
-- **Empty.** Say what belongs here and offer the one action that fills it: an empty shelf links to Search (r34). "No results" appears only after loading has finished (r35).
-- **Error.** Say what happened and what to do next, next to the problem, with a retry where a retry can help (§4, r52).
-- **Status.** Saved, error and offline changes are announced to screen readers without moving focus (r38).
+- **Empty.** A listing with nothing in it (Writing before the first published post, a tag with no posts) says what belongs here and links to where the reader can go instead (r34).
+- **Missing.** An unknown URL renders the designed 404 page: it says the page does not exist and links back to Home and Writing (§4, r52).
+- **Downloads.** A link to a file names the file type and language, such as "CV (PDF, English)", so the reader knows what opens (r48).
 
 ## Navigation
 
-- Five tabs: Reading, Search, Library, Discover, Profile. Each has an icon and a one-word label; the tab bar holds destinations only (r31).
-- Tabs stay visible for guests. A guest's Library explains what signing in adds and offers sign-in, instead of disappearing (r31, §4).
-- The launch screen has no text and no marketing; the app reopens on the last tab (r42).
-- First run asks only for what the app needs to work (favorite genres) and teaches the rest in context; no onboarding carousel (r41).
+- Every page has a skip link as the first focusable element, landmarks (`header`, `nav`, `main`, `footer`), one `h1`, and headings in order (§5, WCAG 1.3.1, 2.4.1).
+- The current page in the navigation carries `aria-current="page"`, the accent, and a non-color cue (r14, r19).
+- Focus is always visible: a focus ring from tokens that reaches 3:1 against the background (r15, WCAG 2.4.7).
+- Link text names the destination and makes sense out of context; two links with the same text go to the same place (r44, WCAG 2.4.4).
+- The footer on every page links email, GitHub, LinkedIn, RSS, Imprint and Privacy.
 
-## Forms
-
-- Every field has a visible label (§4, WCAG 3.3.2).
-- Errors appear next to the field after the user leaves it, in text, with the fix; passwords may validate while typing. The user's input stays (r36).
-- Login and password fields accept paste and password managers; nothing is asked twice (r37).
-- Destructive actions confirm once and name what is lost ("Delete the review of *Middlemarch*?"); reversible actions offer undo instead (r43).
-
-## Feedback and permissions
-
-- Haptics use the system patterns by meaning (success, warning, selection), for discrete events only, always next to visible feedback (r39).
-- Ask for a permission at the moment of use: the camera prompt appears when the barcode scanner opens. The purpose string is an active sentence naming the benefit. After a denial, explain what is unavailable and link straight to Settings (r40).
-
-## Accessibility baseline (ADR-0020)
+## Accessibility baseline
 
 | Requirement | Rule | How to check |
 | --- | --- | --- |
-| WCAG 2.2 AA contrast, light and dark | r15 | iOS Accessibility Inspector, Android Accessibility Scanner, a contrast checker on web |
-| Text scaling to 200% without clipping | r10, r11 | Largest accessibility text size on iOS, largest font and display size on Android, 200% zoom and 320 px reflow on web |
-| Screen-reader label on every control | r44 | VoiceOver on a device, TalkBack linear navigation |
-| Targets 44×44 pt iOS, 48×48 dp Android, 24 CSS px web (44 for primary controls) | r30 | Inspector audit, Scanner, Play pre-launch report |
-| Reduced motion becomes a fade | r26 | Reduce Motion / Remove animations on; `prefers-reduced-motion` on web |
+| WCAG 2.2 AA contrast | r15 | Contrast checker on every token pair; the axe scan in CI |
+| 200% zoom and 320 px reflow without clipping | r11 | Browser zoom to 200%; viewport at 320 CSS px |
+| Accessible name on every link and control | r44 | Screen reader (VoiceOver on macOS) and the axe scan |
+| Targets at least 24×24 CSS px, 44 for primary controls | r30 | Inspect computed sizes, including padding |
+| Reduced motion becomes a fade | r26 | Emulate `prefers-reduced-motion: reduce` in devtools |
 | No meaning by color alone | r19 | Grayscale filter |
 
-- Labels state purpose and result, not the control type ("Add to shelf", not "Add button"). Each item in a list has a unique label ("Rate *Dune* 4 stars"). Decorative images are hidden from accessibility services (r44).
-- Icon buttons meet the target size through padding or hit slop, not through a larger icon (r30).
-- On web, mark German passages inside an English page with `lang="de"` (§5, WCAG 3.1.2).
-- Before merge, check one key screen with VoiceOver or TalkBack, at the largest text size, with reduced motion and in grayscale (r46). Android builds pass the Scanner and the pre-launch report with no target, contrast or label findings (r47).
+- Names state purpose and result, not the control type ("Download CV (PDF, English)", not "Download button"). Decorative images and ornaments are hidden from assistive technology, and a drop cap still reads as part of its word; meaningful images such as the architecture diagram have alt text that says what the diagram shows (r44, r68).
+- Small icon links meet the target size through padding, not through a larger icon (r30).
+- Each German page sets `lang="de"` on `html`; a German passage inside an English page is marked with `lang="de"` (§5, WCAG 3.1.2).
+- Before merge, check one changed page with a screen reader, at 200% zoom, with reduced motion and in grayscale (r46).

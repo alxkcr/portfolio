@@ -1,27 +1,26 @@
 # German copy
 
-Everything in [copy.md](copy.md) applies to German too. These rules add what German needs. (rN) is rule N in `docs/research/ui-quality.md` section 9.
+The site is in English. German appears in three places only: the Impressum, the Datenschutzerklärung and the German CV. These rules cover those three; everything in [copy.md](copy.md) that is not about English applies as well. (rN) is rule N in `docs/research/ui-quality.md` section 9.
 
 ## Rules
 
-- **Du everywhere**: app, website, store listings, emails, legal-adjacent screens such as account deletion. Only the Impressum and the privacy policy are formal. Never mix du and Sie in one flow (r56, issue #70).
-- **Write German, not translated English.** Start from what a German speaker would say on that screen, then check it says the same thing as the English string. Word order, sentence length and verb choice may differ (§7).
-- **Buttons are infinitive verbs naming the result**: „Rezension speichern“, „Lesen beginnen“, „Ins Regal stellen“ (r48).
+- **Register.** The Impressum and the Datenschutzerklärung are formal: address the reader with „Sie“, or write impersonally. The German CV addresses no one. Never mix du and Sie on one page (r56, overridden).
+- **Write German, not translated English.** Start from what a German speaker would write in that document, then check it says the same thing as the English source. Word order, sentence length and verb choice may differ (§7). The German CV follows German CV conventions and keeps the „Stärken“ section the English CV drops.
 - **Quotation marks** are „…“ (low opening, high closing) (r13).
 - **Dashes.** The Gedankenstrich is an en dash with spaces ( – ). Em dashes are wrong in German (r55).
-- **Plain German words** in place of anglicisms that have one: „Funktionen“ not „Features“, „Inhalte“ not „Content“. English compounds follow Durchkopplung: „E-Mail-Adresse“, „Google-Konto“ (r58).
-- **Natural address**: direct „du“ and everyday conjunctions; never the third-person „Benutzer“ (§6).
-- **Length.** German strings run up to 2–3× the English length for short labels. Check each one at real length in the narrowest layout (tabs, buttons, chips) and at 200% text size; shorten the German wording or let the layout wrap, never truncate a label (r57).
-- **Sentence case** applies as German grammar allows: nouns keep their capital, everything else follows the sentence (r50).
+- **Plain German words** in place of anglicisms that have one: „Funktionen“ not „Features“, „Inhalte“ not „Content“. English compounds follow Durchkopplung: „E-Mail-Adresse“, „Spring-Boot-Anwendung“ (r58).
+- **Length.** German runs longer than English, most for short labels. Check headings and the CV's columns at real length at 320 px and in the printed PDF; let the layout wrap, never truncate (r57).
+- **Capitalization** follows German grammar: nouns keep their capital, everything else follows the sentence (r50).
+- **Language markup.** Each German page sets `lang="de"` on `html` (§5, WCAG 3.1.2).
+- **Placeholders.** Until Alex fills in the real details, the Impressum's personal data is a placeholder marked so clearly that nobody mistakes it for real data, such as „[Straße und Hausnummer]“.
 
 ## Examples
 
 | Situation | Write |
 | --- | --- |
-| Empty Reading tab | „Gerade liest du nichts. Such dir ein Buch aus.“ + „Bücher suchen“ |
-| Search with no match | „Keine Bücher zu ‚dun‘ gefunden. Prüf die Schreibweise oder such nach dem Autor.“ |
-| Review saved | „Rezension gespeichert.“ |
-| Delete account confirm | „Konto löschen? Deine Regale, dein Leseverlauf und deine Rezensionen werden endgültig entfernt.“ + „Konto löschen“ |
-| Camera purpose string | „Dogear nutzt die Kamera, um den Barcode eines Buchs zu scannen und genau diese Ausgabe zu finden.“ |
+| Datenschutzerklärung, analytics | „Diese Website verwendet keine Cookies und keine Analysewerkzeuge.“ |
+| Datenschutzerklärung, contact | „Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse und Ihre Nachricht, um Ihnen zu antworten.“ |
+| German CV, current job | „FC Associate, Amazon-Sortierzentrum, Hamburg“ |
+| German CV download link | „Lebenslauf (PDF, Deutsch)“ |
 
-The examples show the rules; they are not approved strings.
+The examples show the rules; they are not approved strings, and the legal pages need Alex's review before launch.

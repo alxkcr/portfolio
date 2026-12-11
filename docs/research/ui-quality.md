@@ -1,5 +1,18 @@
 # UI quality research
 
+> **Portfolio note.** This research was written for Dogear (an app, its companion website and its store listings). It now backs the `design-quality` skill for the alexkuchar.com portfolio. Its findings and sources are unchanged. The portfolio's decisions (spec: issue #1) override its Dogear-specific direction as follows; the skill states the rules that apply:
+>
+> - **Dark only, no theme switch.** Ink background, paper text. Overrides the paper-and-ink light direction and r20, the light and dark token pairs in r16, and the system-appearance guidance in §2 Dark mode.
+> - **Type.** Serif display (Fraunces), serif text (Newsreader), mono for metadata (JetBrains Mono). Overrides the serif-plus-sans pairing in r7.
+> - **Accent.** One moss accent for links and the current page only. Overrides "primary action and selection" in r14.
+> - **Icon.** A circuit-vein leaf, not the dog-eared corner.
+> - **Tokens.** One tokens stylesheet in the site, not `packages/design-tokens` (r1, r8, r23).
+> - **Editorial devices.** Rules, small caps, drop caps and a narrow column, each only where it has a job.
+> - **German.** Only the Impressum, the Datenschutzerklärung and the German CV are German. They are formal or impersonal, which overrides "du" in r56; r57 and r58 apply to those three only.
+> - **Copy scope.** r48–r62 apply to interface text, Work write-ups, About and the CV, with "a claim only Alex could make" in place of "only Dogear" in r62. Blog posts follow Alex's own voice; the r59 banned words still apply to anything an agent drafts.
+> - **Evidence.** r45 becomes screenshots of each changed page at 320 px and desktop width (dark only, English); r46 is checked on the web.
+> - **Not applicable** (app-only or Dogear-only): r3, r5, r10, r29, r31, r33, r35–r43, r47, r63–r66; the iOS and Android columns of section 5; section 8 except the landing page. ADR-0020 and issues #69 and #70 refer to the Dogear repository.
+
 Reference for the `design-quality` skill (ADR-0020, issue #69). It collects guidance for the Dogear app (Expo, iOS and Android), the Astro companion website, and the store listings. The visual direction is "warm and bookish": paper off-white and ink, one accent color, serif titles, a sans for the interface, book covers leading the layout. The UI is in English and German.
 
 Every claim carries a source number from [Sources](#sources). Sources marked **(secondary)** are designer write-ups, blog posts, news articles or community guides. They are used only where no primary source exists, mostly in the section on AI tells. A sentence marked **(editorial)** is a judgement made for Dogear with no external source behind it.
@@ -60,6 +73,8 @@ Research date: 2026-12-09.
 - WCAG 1.4.12 (AA) requires that content survives users increasing line, paragraph, letter and word spacing without loss of content or function [1].
 
 ### Dynamic Type and font scaling
+
+*For the portfolio, the WCAG 200% requirement applies; the iOS, Android and React Native bullets are not applicable (app-only).*
 
 - Let people enlarge text to at least 200% [7]. WCAG 1.4.4 (AA) requires text to resize up to 200% without loss of content or function [1].
 - Use the built-in text styles so Dynamic Type works; custom fonts must also scale [8].
@@ -155,6 +170,8 @@ Research date: 2026-12-09.
 
 ### Tab bars
 
+*Not applicable to the portfolio (app-only); see the note at the top.*
+
 - Use a tab bar for navigation, not for actions; keep it visible across sections; fewer tabs are easier [16].
 - Do not disable or hide tab bar items even when their content is unavailable [16]. A guest's Library tab should explain what signing in unlocks rather than disappear **(editorial, derived from [16])**.
 - Give every tab a label, single words where possible [16]. Material navigation bars hold three to five destinations, each with icon and label [28].
@@ -185,11 +202,15 @@ Research date: 2026-12-09.
 
 ### Feedback and haptics
 
+*Not applicable to the portfolio (app-only); see the note at the top.*
+
 - Visibility of system status: show what the system is doing through timely feedback [N1].
 - Use system haptic patterns according to their documented meaning (notification, impact, selection), avoid overuse, prefer short haptics for discrete events, and make haptics optional [17].
 - Haptics supplement visual feedback; they never carry information alone [11][7].
 
 ### Permissions in context
+
+*Not applicable to the portfolio (app-only); see the note at the top.*
 
 - Request access only when the feature clearly needs it; avoid requesting at launch unless the app cannot work without it [18].
 - Purpose strings: an active sentence saying how and why, not "Microphone access is needed for a better experience" [18].
@@ -199,6 +220,8 @@ Research date: 2026-12-09.
 
 ### Onboarding and launch
 
+*Not applicable to the portfolio (app-only); see the note at the top.*
+
 - Launch instantly; restore previous state; no text on the launch screen; do not advertise on it [19].
 - Teach through interaction; prefer context-specific tips over a single onboarding flow; postpone nonessential setup [15].
 - NN/g: avoid onboarding where possible; deck-of-cards tutorials did not improve task performance. Asking for content preferences during onboarding is justified when the app needs them to start [N9]. Dogear's favorite-genre picker fits this exception **(editorial, derived from [N9])**.
@@ -206,6 +229,8 @@ Research date: 2026-12-09.
 ## 5. Accessibility baseline and how to verify it
 
 ADR-0020 sets six requirements. The table maps each to its standard and to a check per platform.
+
+*For the portfolio only the Web column applies; the iOS and Android columns are not applicable (app-only).*
 
 | Requirement | Standard | iOS | Android | Web |
 | --- | --- | --- | --- | --- |
@@ -298,6 +323,8 @@ Words to avoid in Dogear's English copy, compiled from the sources above plus th
 
 ### App Store
 
+*Not applicable to the portfolio (app-only); see the note at the top.*
+
 - Name 30 characters, subtitle 30, promotional text 170, keywords 100 characters [22]; app names are limited to 30 characters [23].
 - Name: simple, memorable, easy to spell, hinting at what the app does; subtitle: avoid generic claims like "world's best app" [22].
 - Description: a concise paragraph and a short feature list; the first sentence matters most; no prices [22].
@@ -307,6 +334,8 @@ Words to avoid in Dogear's English copy, compiled from the sources above plus th
 - Previews: up to three, 30 s, captured on device, localized [22].
 
 ### Google Play
+
+*Not applicable to the portfolio (app-only); see the note at the top.*
 
 - Title 30 characters; no emoji, repeated special characters, ALL CAPS (unless the brand), ranking claims ("#1"), price or promotion, or program names ("Editor's choice", "New") in title, icon or developer name [31].
 - Description must be accurate, without "best game ever" claims or repeated keywords [31]. Short description: 80 characters [32].
@@ -409,6 +438,8 @@ Concrete, checkable rules for the `design-quality` skill. Source numbers point b
 62. Every headline and description makes a claim only Dogear could make (books, shelves, pages read), never a swappable slogan [S3][S4].
 
 ### Store listings and website
+
+*r63–r66 are not applicable to the portfolio (app-only); r67 and r68 apply. See the note at the top.*
 
 63. App name and Play title at most 30 characters; subtitle at most 30; Play short description at most 80; no emoji, ALL CAPS, rankings, prices or "free" [22][23][31][32].
 64. First description sentence says what Dogear does in plain words [22].
