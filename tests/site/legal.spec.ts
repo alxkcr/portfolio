@@ -1,4 +1,7 @@
 import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
+import { buildWithPosts, post } from "./fixture-build.ts";
 import { builtPages } from "./pages.ts";
 
 for (const path of builtPages()) {
@@ -34,13 +37,11 @@ for (const path of LEGAL_PAGES) {
   });
 }
 
-test("the Impressum names the provider under § 5 DDG with placeholders marked as such", async ({ page }) => {
+test("the Impressum names the provider under § 5 DDG", async ({ page }) => {
   await page.goto("/impressum/");
   const main = page.getByRole("main");
   await expect(main).toContainText("§ 5 DDG");
   await expect(main).toContainText("§ 18 Abs. 2 MStV");
-  await expect(main).toContainText("[Straße und Hausnummer]");
-  await expect(main).toContainText("Platzhalter");
   await expect(main.getByRole("link", { name: "hello@alexkuchar.com" })).toHaveAttribute(
     "href",
     "mailto:hello@alexkuchar.com",
@@ -62,4 +63,35 @@ test("the Datenschutzerklärung covers hosting logs, email, fonts and the absenc
   await expect(main).toContainText("Art. 6 Abs. 1 lit. f DSGVO");
   await expect(main).toContainText("Art. 77 DSGVO");
   await expect(main.getByRole("heading", { level: 2, name: "Widerspruchsrecht" })).toBeVisible();
+});
+
+const FIXTURE_POST = {
+  "post.md": post({ title: "A post", description: "About it.", pubDate: "2026-01-01", tags: "[engineering]" }),
+};
+
+test("the postal address comes from IMPRINT_ADDRESS at build time, never from the repo", async ({}, testInfo) => {
+  test.setTimeout(120_000);
+  const address = "c/o Beispiel Adressservice GmbH | Musterweg 1 | 20095 Hamburg";
+  const build = buildWithPosts(testInfo.outputPath("site"), FIXTURE_POST, { IMPRINT_ADDRESS: address });
+  expect(build.ok, build.output).toBe(true);
+
+  for (const file of ["impressum/index.html", "datenschutz/index.html"]) {
+    const html = readFileSync(join(build.dist, file), "utf8");
+    for (const line of address.split(" | ")) expect(html, file).toContain(line);
+    expect(html, file).not.toContain("[Straße und Hausnummer]");
+  }
+  // With the address in place, the Impressum has nothing left to mark as a placeholder.
+  expect(readFileSync(join(build.dist, "impressum/index.html"), "utf8")).not.toContain("Platzhalter");
+});
+
+test("without IMPRINT_ADDRESS the legal pages show marked placeholders", async ({}, testInfo) => {
+  test.setTimeout(120_000);
+  const build = buildWithPosts(testInfo.outputPath("site"), FIXTURE_POST, { IMPRINT_ADDRESS: "" });
+  expect(build.ok, build.output).toBe(true);
+
+  for (const file of ["impressum/index.html", "datenschutz/index.html"]) {
+    const html = readFileSync(join(build.dist, file), "utf8");
+    expect(html, file).toContain("[Straße und Hausnummer]");
+    expect(html, file).toContain("Platzhalter");
+  }
 });

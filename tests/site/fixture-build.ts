@@ -18,9 +18,14 @@ export interface FixtureBuild {
 /**
  * Builds the real site (its config, pages and content schema) with the given
  * posts as the only Writing content. `root` is a fresh directory, such as
- * Playwright's testInfo.outputPath(); `posts` maps file names to Markdown.
+ * Playwright's testInfo.outputPath(); `posts` maps file names to Markdown;
+ * `env` adds environment variables to the build.
  */
-export function buildWithPosts(root: string, posts: Record<string, string>): FixtureBuild {
+export function buildWithPosts(
+  root: string,
+  posts: Record<string, string>,
+  env: Record<string, string> = {},
+): FixtureBuild {
   const contentDir = join(root, "src", "content", "writing");
   mkdirSync(contentDir, { recursive: true });
   for (const [name, markdown] of Object.entries(posts)) writeFileSync(join(contentDir, name), markdown);
@@ -38,7 +43,7 @@ export function buildWithPosts(root: string, posts: Record<string, string>): Fix
   const result = spawnSync("npx", ["astro", "build", "--root", root, "--outDir", dist], {
     cwd: REPO,
     encoding: "utf8",
-    env: { ...process.env, ASTRO_TELEMETRY_DISABLED: "1" },
+    env: { ...process.env, ...env, ASTRO_TELEMETRY_DISABLED: "1" },
   });
   return { ok: result.status === 0, output: stripVTControlCharacters(`${result.stdout}\n${result.stderr}`), dist };
 }

@@ -11,6 +11,8 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
+The postal address on the Impressum and the Datenschutzerklärung is kept out of this repo. The build reads it from `IMPRINT_ADDRESS`, lines separated by ` | `, for example `IMPRINT_ADDRESS="c/o Adressservice GmbH | Musterweg 1 | 20095 Hamburg"`. Put it in a `.env` file (git-ignored) locally and in the build host's environment settings for production. Without it, both pages show marked placeholders.
+
 ## Check it
 
 ```sh

@@ -1,5 +1,6 @@
 ---
 import Legal from "../layouts/Legal.astro";
+import { PROVIDER } from "../legal.ts";
 import { CONTACT } from "../site.ts";
 ---
 
@@ -8,17 +9,20 @@ import { CONTACT } from "../site.ts";
   description="Impressum von alexkuchar.com: Anbieterkennzeichnung nach § 5 DDG und Verantwortlicher nach § 18 Abs. 2 MStV."
   revised="Dezember 2026"
 >
-  <p class="notice">
-    Hinweis: Die Angaben in eckigen Klammern sind Platzhalter. Sie werden vor der Veröffentlichung der Website durch die
-    echten Angaben ersetzt.
-  </p>
+  {
+    PROVIDER.addressIsPlaceholder && (
+      <p class="notice">
+        Hinweis: Die Angaben in eckigen Klammern sind Platzhalter. Sie werden vor der Veröffentlichung der Website durch die
+        echten Angaben ersetzt.
+      </p>
+    )
+  }
 
   <h2>Angaben gemäß §&nbsp;5 DDG</h2>
   <address>
-    [Vor- und Nachname]<br />
-    [Straße und Hausnummer]<br />
-    [Postleitzahl und Ort]<br />
-    Deutschland
+    {PROVIDER.name}<br />
+    {PROVIDER.addressLines.map((line) => <>{line}<br /></>)}
+    {PROVIDER.country}
   </address>
 
   <h2>Kontakt</h2>
@@ -26,7 +30,7 @@ import { CONTACT } from "../site.ts";
 
   <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV</h2>
   <address>
-    [Vor- und Nachname]<br />
+    {PROVIDER.name}<br />
     Anschrift wie oben
   </address>
 </Legal>

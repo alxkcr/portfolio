@@ -1,5 +1,6 @@
 ---
 import Legal from "../layouts/Legal.astro";
+import { PROVIDER } from "../legal.ts";
 import { CONTACT } from "../site.ts";
 ---
 
@@ -16,10 +17,9 @@ import { CONTACT } from "../site.ts";
   <h2>Verantwortlicher</h2>
   <p>Verantwortlich im Sinne von Art.&nbsp;4 Nr.&nbsp;7 DSGVO ist:</p>
   <address>
-    [Vor- und Nachname]<br />
-    [Straße und Hausnummer]<br />
-    [Postleitzahl und Ort]<br />
-    Deutschland<br />
+    {PROVIDER.name}<br />
+    {PROVIDER.addressLines.map((line) => <>{line}<br /></>)}
+    {PROVIDER.country}<br />
     E-Mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
   </address>
   <p class="notice">Die Angaben in eckigen Klammern sind Platzhalter und werden vor der Veröffentlichung ersetzt.</p>
