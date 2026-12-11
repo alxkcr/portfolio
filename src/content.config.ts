@@ -25,7 +25,8 @@ const work = defineCollection({
     }),
     /**
      * False until Alex has read and approved the write-up. An unreviewed
-     * write-up is still built, with a visible draft notice.
+     * write-up shows only under `astro dev`, with a draft notice; production
+     * builds leave it out.
      */
     reviewed: z.boolean().default(false),
     /**

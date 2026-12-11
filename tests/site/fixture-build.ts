@@ -15,20 +15,24 @@ export interface FixtureBuild {
   dist: string;
 }
 
+/** Markdown files by name, for each content collection the fixture replaces. */
+export interface FixtureContent {
+  writing?: Record<string, string>;
+  work?: Record<string, string>;
+}
+
 /**
- * Builds the real site (its config, pages and content schema) with the given
- * posts as the only Writing content. `root` is a fresh directory, such as
- * Playwright's testInfo.outputPath(); `posts` maps file names to Markdown;
- * `env` adds environment variables to the build.
+ * Builds the real site (its config, pages and content schemas) with the given
+ * content as the only content: a collection left out is empty. `root` is a
+ * fresh directory, such as Playwright's testInfo.outputPath(); `env` adds
+ * environment variables to the build.
  */
-export function buildWithPosts(
-  root: string,
-  posts: Record<string, string>,
-  env: Record<string, string> = {},
-): FixtureBuild {
-  const contentDir = join(root, "src", "content", "writing");
-  mkdirSync(contentDir, { recursive: true });
-  for (const [name, markdown] of Object.entries(posts)) writeFileSync(join(contentDir, name), markdown);
+export function buildSite(root: string, content: FixtureContent, env: Record<string, string> = {}): FixtureBuild {
+  for (const collection of ["writing", "work"] as const) {
+    const dir = join(root, "src", "content", collection);
+    mkdirSync(dir, { recursive: true });
+    for (const [name, markdown] of Object.entries(content[collection] ?? {})) writeFileSync(join(dir, name), markdown);
+  }
 
   // The fixture root borrows src/ and public/ from the repo, so only the content differs.
   writeFileSync(
@@ -46,6 +50,15 @@ export function buildWithPosts(
     env: { ...process.env, ...env, ASTRO_TELEMETRY_DISABLED: "1" },
   });
   return { ok: result.status === 0, output: stripVTControlCharacters(`${result.stdout}\n${result.stderr}`), dist };
+}
+
+/** Builds the real site with `posts` (file name to Markdown) as the only Writing content. */
+export function buildWithPosts(
+  root: string,
+  posts: Record<string, string>,
+  env: Record<string, string> = {},
+): FixtureBuild {
+  return buildSite(root, { writing: posts }, env);
 }
 
 /** A post's Markdown with the given frontmatter fields; `null` leaves a field out. */
