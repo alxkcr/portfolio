@@ -1,6 +1,7 @@
 import { defineCollection } from "astro:content";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { writing } from "./writing/collection.ts";
 
 /**
  * Work: one Markdown file per project in src/content/work/. Adding a project
@@ -30,4 +31,4 @@ const work = defineCollection({
   }),
 });
 
-export const collections = { work };
+export const collections = { work, writing };

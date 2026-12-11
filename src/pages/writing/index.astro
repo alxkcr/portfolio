@@ -1,0 +1,70 @@
+---
+import Base from "../../layouts/Base.astro";
+import PostList from "../../components/PostList.astro";
+import TagList from "../../components/TagList.astro";
+import { WRITING_DESCRIPTION, publishedPosts } from "../../writing/posts.ts";
+import { TAGS } from "../../writing/tags.ts";
+
+const posts = await publishedPosts();
+---
+
+<Base title="Writing" description={WRITING_DESCRIPTION}>
+  <header class="intro">
+    <h1 class="page-title">Writing</h1>
+    <p class="lead">Notes on backend engineering with Java and Spring, the web, and how I work with AI agents.</p>
+    <div class="topics">
+      <!-- The list below carries the name "Tags" for assistive technology. -->
+      <p class="label mono-label" aria-hidden="true">Tags</p>
+      <TagList tags={TAGS} />
+    </div>
+    <p class="feed"><a href="/rss.xml">Subscribe by RSS</a></p>
+  </header>
+  {
+    posts.length > 0 ? (
+      <PostList posts={posts} label="Posts" />
+    ) : (
+      <p class="empty">
+        No posts yet. <a href="/">Go to the home page</a>.
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-page-top);
+    padding-bottom: var(--space-section);
+  }
+
+  .page-title {
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-after-headline);
+    font-size: var(--text-lead);
+  }
+
+  .topics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--space-tight) var(--space-inline);
+    margin-top: var(--space-stack);
+  }
+
+  .label {
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+  }
+
+  .feed {
+    margin-top: var(--space-stack);
+    font-size: var(--text-small);
+  }
+
+  .empty {
+    max-width: var(--measure-narrow);
+  }
+</style>

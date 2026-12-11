@@ -42,6 +42,12 @@ export const PAIRS: readonly Pair[] = [
   { foreground: "--print-text", background: "--print-paper", requirement: "text", use: "CV PDFs: text and links" },
   { foreground: "--print-text-muted", background: "--print-paper", requirement: "text", use: "CV PDFs: dates, labels, contact" },
   { foreground: "--print-rule", background: "--print-paper", requirement: "nonText", use: "CV PDFs: section rules" },
+  { foreground: "--color-code-text", background: "--color-surface", requirement: "text", use: "Code: plain text and punctuation" },
+  { foreground: "--color-code-comment", background: "--color-surface", requirement: "text", use: "Code: comments" },
+  { foreground: "--color-code-keyword", background: "--color-surface", requirement: "text", use: "Code: keywords" },
+  { foreground: "--color-code-string", background: "--color-surface", requirement: "text", use: "Code: strings" },
+  { foreground: "--color-code-entity", background: "--color-surface", requirement: "text", use: "Code: types and functions" },
+  { foreground: "--color-code-constant", background: "--color-surface", requirement: "text", use: "Code: numbers and constants" },
 ];
 
 /** Reads the custom properties declared in the first `:root` block. */

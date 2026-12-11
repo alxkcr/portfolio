@@ -1,0 +1,59 @@
+---
+import PostMeta from "./PostMeta.astro";
+import { postPath, type Post } from "../writing/posts.ts";
+
+interface Props {
+  posts: Post[];
+  /** Accessible name of the list, such as "Posts" or "Posts tagged Java". */
+  label: string;
+}
+
+const { posts, label } = Astro.props;
+---
+
+<ol class="posts" aria-label={label}>
+  {
+    posts.map((entry) => (
+      <li class="post">
+        <h2 class="title">
+          <a href={postPath(entry)}>{entry.data.title}</a>
+        </h2>
+        <div class="meta">
+          <PostMeta entry={entry} />
+        </div>
+        <p class="description">{entry.data.description}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  .posts {
+    display: grid;
+    gap: var(--space-section);
+    max-width: var(--measure-text);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .title {
+    font-size: var(--text-heading-3);
+  }
+
+  .title a {
+    text-decoration-line: none;
+  }
+
+  .title a:hover {
+    text-decoration-line: underline;
+  }
+
+  .meta {
+    margin-top: var(--space-tight);
+  }
+
+  .description {
+    margin-top: var(--space-heading);
+  }
+</style>

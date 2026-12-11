@@ -25,6 +25,11 @@
   --palette-umber-deep: #3a3830;
   /* The printed sheet of the CV PDFs; never drawn on screen. */
   --palette-sheet: #ffffff;
+  /* Syntax highlighting only. */
+  --palette-ochre: #d4b06c;
+  --palette-clay: #d89f88;
+  --palette-slate: #a4bccb;
+  --palette-heather: #c4b4d4;
 
   /* ── Colour: roles ──────────────────────────────────────────────────── */
   /* Page background. */
@@ -50,6 +55,15 @@
   --color-selection-bg: var(--palette-moss-deep);
   --color-selection-text: var(--palette-paper);
 
+  /* Syntax highlighting in code blocks, on --color-surface. The accent stays
+   * out of code, so it keeps meaning "link". */
+  --color-code-text: var(--palette-paper);
+  --color-code-comment: var(--palette-paper-dim);
+  --color-code-keyword: var(--palette-ochre);
+  --color-code-string: var(--palette-clay);
+  --color-code-entity: var(--palette-slate);
+  --color-code-constant: var(--palette-heather);
+
   /* ── Type: families ─────────────────────────────────────────────────── */
   /* Headlines and the positioning line. */
   --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
@@ -73,6 +87,8 @@
   --text-body: 1.125rem;
   /* Lead paragraph under a headline. 21 px. */
   --text-lead: 1.3125rem;
+  /* Code in posts, inline and in blocks. 16 px; mono sets larger than the serif. */
+  --text-code: 1rem;
   /* Third-level headings. 24 px. */
   --text-heading-3: 1.5rem;
   /* Second-level headings and section titles. 32 px. */
@@ -92,6 +108,13 @@
   /* Mono labels and code. */
   --leading-mono: 1.4;
 
+  /* ── Type: drop cap on a post's first paragraph ─────────────────────── */
+  /* Lines of text the drop cap spans, where `initial-letter` is supported. */
+  --drop-cap-lines: 3;
+  /* The floated fallback, sized to roughly the same three lines. */
+  --text-drop-cap: 4.6em;
+  --leading-drop-cap: 0.8;
+
   /* ── Type: tracking ─────────────────────────────────────────────────── */
   /* Display sizes sit slightly tighter. */
   --tracking-display: -0.01em;
@@ -99,8 +122,10 @@
   --tracking-label: 0.06em;
 
   /* ── Type: reading measure (characters per line, 45–90) ─────────────── */
-  /* Posts, write-ups, About. */
-  --measure-text: 66ch;
+  /* 1ch is the width of Newsreader's "0", wider than its average letter:
+   * 1ch holds about 1.4 characters of running text. */
+  /* Posts, write-ups, About: about 70 characters per line. */
+  --measure-text: 50ch;
   /* Headlines, which read best on fewer characters. */
   --measure-headline: 22ch;
   /* Lead paragraphs and short intros. */

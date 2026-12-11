@@ -23,7 +23,7 @@ npm run test:site    # Playwright against the built site
 
 `build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. A host that builds the site therefore needs Chromium too.
 
-`test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
+`test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. It also checks the Writing index, post pages, tag pages and RSS feed, and builds the site from small fixture posts to confirm that an unknown tag or a missing field fails the build and that drafts appear nowhere. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
 
 CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and on pushes to `main`.
 
@@ -36,10 +36,29 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and 
 | `src/layouts/Base.astro` | Page shell: skip link, header, main, footer. |
 | `src/pages/` | One file per route. |
 | `src/cv.ts` | The CV in English and German: one source for `/cv`, `/cv/de` and both PDFs. |
+| `src/content/writing/` | Posts, one Markdown file each. |
+| `src/writing/` | The Writing collection's schema, the fixed tag list, and helpers for published posts. |
 | `docs/tokens.md` | Token reference and recorded WCAG contrast results. |
 | `docs/bookshelf-plan.md` | Plan for a future Bookshelf section fed by Dogear. |
 
 The design and copy rules live in the `design-quality` skill (`.claude/skills/design-quality/`). The spec is [issue #1](https://github.com/alxkcr/portfolio/issues/1).
+
+## Write a post
+
+Add `src/content/writing/<slug>.md`; the file name becomes the URL, `/writing/<slug>/`.
+
+```md
+---
+title: "How this site was built"
+description: "One or two sentences for the Writing index, the feed and link previews."
+pubDate: 2026-12-11
+updatedDate: 2026-12-20 # optional
+tags: [engineering, web]
+draft: true # optional; drafts show in `npm run dev` and nowhere in the build
+---
+```
+
+Tags come from the fixed list in `src/writing/tags.ts` (`engineering`, `ai-workflow`, `java`, `web`). An unknown tag or a missing title, description, date or tag fails the build. Remove `src/content/writing/placeholder.md` when the first real post is published.
 
 ## Licence
 

@@ -1,0 +1,38 @@
+---
+import { formatDate, readingMinutes, type Post } from "../writing/posts.ts";
+
+interface Props {
+  entry: Post;
+  /** Show the updated date when the post has one; listings leave it out. */
+  showUpdated?: boolean;
+}
+
+const { entry, showUpdated = false } = Astro.props;
+const published = formatDate(entry.data.pubDate);
+const updated = showUpdated && entry.data.updatedDate ? formatDate(entry.data.updatedDate) : undefined;
+---
+
+<p class="meta mono-label">
+  <time datetime={published.datetime}>{published.text}</time>
+  {
+    updated && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>
+          Updated <time datetime={updated.datetime}>{updated.text}</time>
+        </span>
+      </>
+    )
+  }
+  <span aria-hidden="true">·</span>
+  <span>{readingMinutes(entry)} min read</span>
+</p>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight);
+    color: var(--color-text-muted);
+  }
+</style>
