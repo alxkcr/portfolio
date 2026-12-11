@@ -10,7 +10,8 @@
 > - **Editorial devices.** Rules, small caps, drop caps and a narrow column, each only where it has a job.
 > - **German.** Only the Impressum, the Datenschutzerklärung and the German CV are German. They are formal or impersonal, which overrides "du" in r56; r57 and r58 apply to those three only.
 > - **Copy scope.** r48–r62 apply to interface text, Work write-ups, About and the CV, with "a claim only Alex could make" in place of "only Dogear" in r62. Blog posts follow Alex's own voice; the r59 banned words still apply to anything an agent drafts.
-> - **Evidence.** r45 becomes screenshots of each changed page at 320 px and desktop width (dark only, English); r46 is checked on the web.
+> - **Evidence.** r45 becomes screenshots of each changed page at 320 px and desktop width (dark only, English), plus both CV PDFs when the CV changes; r46 is checked on the web.
+> - **Static site.** r32 covers content, empty listings and the 404; r34 empty states link to where the reader can go; r28 allows at most a short color change on frequent interactions.
 > - **Not applicable** (app-only or Dogear-only): r3, r5, r10, r29, r31, r33, r35–r43, r47, r63–r66; the iOS and Android columns of section 5; section 8 except the landing page. ADR-0020 and issues #69 and #70 refer to the Dogear repository.
 
 Reference for the `design-quality` skill (ADR-0020, issue #69). It collects guidance for the Dogear app (Expo, iOS and Android), the Astro companion website, and the store listings. The visual direction is "warm and bookish": paper off-white and ink, one accent color, serif titles, a sans for the interface, book covers leading the layout. The UI is in English and German.

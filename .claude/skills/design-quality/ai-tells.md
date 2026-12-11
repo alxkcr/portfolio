@@ -2,7 +2,7 @@
 
 Each tell is a **default** that shipped because nobody decided otherwise. Single tells are weak evidence and many appear in human work too (§7), so read this as a list of defaults to replace, each with the decision the portfolio makes instead. Run it over every change before calling it done, and over every review.
 
-The word lists are hard rules (r59, r60): a listed word in any text an agent writes or drafts, blog drafts included, is a finding. The visual tells are judgement calls, except where a rule number makes them hard.
+The word lists are hard rules (r59, r60): a listed word in any text an agent writes or drafts, blog drafts included, is a finding. The visual tells are judgement calls, except where [checklist.md](checklist.md) marks the rule **H**.
 
 ## Visual
 
@@ -23,7 +23,7 @@ The word lists are hard rules (r59, r60): a listed word in any text an agent wri
 
 ## English copy
 
-**Banned words** (r59, §7): unlock, seamless(ly), elevate, supercharge, dive in, delve, journey (and "my coding journey"), empower, effortless(ly), revolutionize, tapestry, testament, crucial, pivotal, robust, game-changer, curated (unless a person curated it). For a portfolio, add: passionate, leverage (editorial). The research vocabulary list adds: underscore, showcasing, intricate, notably, fostering, ensuring, valuable insights.
+**Banned words** (r59, §7): unlock, seamless(ly), elevate, supercharge, dive in, delve, journey (and "my coding journey"), empower, effortless(ly), revolutionize, tapestry, testament, crucial, pivotal, robust, game-changer, curated (unless a person curated it). For a portfolio, add: passionate, leverage (no source; a decision for this site). The research vocabulary list adds: underscore, showcasing, intricate, notably, fostering, ensuring, valuable insights.
 
 **Banned patterns**, each with the replacement:
 

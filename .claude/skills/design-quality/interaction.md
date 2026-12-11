@@ -4,9 +4,9 @@
 
 ## States
 
-The site is static, so pages do not load data at runtime. The states that remain are designed like any other page (r32).
+The site is static, so pages do not load data at runtime. The states that remain are designed like any other page (r32, overridden).
 
-- **Empty.** A listing with nothing in it (Writing before the first published post, a tag with no posts) says what belongs here and links to where the reader can go instead (r34).
+- **Empty.** A listing with nothing in it (Writing before the first published post, a tag with no posts) says what belongs here and links to where the reader can go instead (r34, overridden).
 - **Missing.** An unknown URL renders the designed 404 page: it says the page does not exist and links back to Home and Writing (§4, r52).
 - **Downloads.** A link to a file names the file type and language, such as "CV (PDF, English)", so the reader knows what opens (r48).
 

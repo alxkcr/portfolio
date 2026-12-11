@@ -29,11 +29,10 @@ What each page of the site needs on top of [visual.md](visual.md), [interaction.
 ## Impressum and Datenschutzerklärung
 
 - Written in German, linked from the footer as "Imprint" and "Privacy" ([copy-de.md](copy-de.md)).
-- They use the same layout and tokens as every other page.
 
 ## 404
 
-- Designed like any other page, with links back to Home and Writing ([interaction.md](interaction.md)).
+- Links back to Home and Writing ([interaction.md](interaction.md)).
 
 ## Metadata and previews
 
@@ -45,4 +44,4 @@ What each page of the site needs on top of [visual.md](visual.md), [interaction.
 ## Icon
 
 - The circuit-vein leaf: one leaf, veins drawn as circuit traces ending in solder-point dots, monoline, in a token color.
-- It stays legible at 16 px as a favicon and serves as the touch icon; check it at both sizes before merging a change to it.
+- It stays legible at 16 px as a favicon and is also the touch icon; check it at both sizes before merging a change to it.

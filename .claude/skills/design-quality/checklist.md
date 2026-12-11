@@ -51,7 +51,7 @@ One line per rule; the reference file named in each heading holds the detail. (r
 ## Copy ([copy.md](copy.md), [copy-de.md](copy-de.md))
 
 - [ ] Links name the result or destination (r48)
-- [ ] One term per concept, matching `GLOSSARY.md` (r49)
+- [ ] One term per concept, matching `GLOSSARY.md` where it exists (r49)
 - [ ] Sentence case; no "we" in interface text (r50, r51)
 - [ ] The 404 and empty states say what happened and where to go (r52)
 - [ ] **H** No exclamation marks, no emoji outside blog posts (r53, r54)

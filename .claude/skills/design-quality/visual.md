@@ -42,4 +42,4 @@ Rules for layout, type, color and motion. (rN) is rule N in `docs/research/ui-qu
 - Opacity and color transitions settle without overshoot (r25).
 - Under `prefers-reduced-motion: reduce`, every movement becomes a fade or an instant change. Write it as a CSS media query so it follows the setting live (r26, §3).
 - Input works during every animation; nothing makes the reader wait for motion to finish (r27).
-- Frequent interactions (link hovers, page navigation) get at most a short color change (r28).
+- Frequent interactions (link hovers, page navigation) get at most a short color change (r28, overridden).

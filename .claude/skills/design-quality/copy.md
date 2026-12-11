@@ -20,12 +20,12 @@ Plain and specific, like a careful engineer's notes: it names the stack, the mod
 - **One term per concept.** A post is always a post, a write-up always a write-up, Dogear's terms match its README. Use `GLOSSARY.md` terms where it defines them (r49).
 - **Sentence case** for all English text: headings, navigation, labels, link text (r50).
 - **Name things directly**: "Work", "Writing", "About", not "My work" or "Check out my projects". Interface text uses no "we"; About and write-ups speak as "I", because one person did the work (r51).
-- **Errors and missing pages say what happened and where to go**, without jokes: "This page doesn't exist. Go to the home page or browse the writing." (r52).
+- **Errors and missing pages say what happened and where to go**, without jokes: “This page doesn’t exist. Go to the home page or browse the writing.” (r52).
 - **Periods, not exclamation marks** (r53).
 - **Words, not emoji**, in text, links, headings and lists (r54).
 - **Commas, colons and periods carry the sentence.** At most one em dash per page (r55).
 - **Lists have as many items as the facts**: two, four or five are fine. Headlines make one claim, not a three-beat slogan (r61).
-- **Claims only Alex could make.** Every headline and description names something concrete: Java and Spring, the backend, Dogear's modules and tests, the move from logistics to software. If it would fit any developer's portfolio, rewrite it (r62).
+- **Claims only Alex could make.** Every headline and description names something concrete: Java and Spring, the backend, Dogear's modules and tests, the move from logistics to software. If it would fit any developer's portfolio, rewrite it (r62, overridden).
 - **Honest status.** Say what is not done: Dogear's API is not deployed yet, Alex is looking for a first developer role. No claim the reader cannot check against the repo, the ADRs or the CV (r62).
 - **Curly quotes** in typeset text: “…” and ’ (r13).
 - **The reader's language, not the tooling's**: no HTTP status codes or build errors in visible text (§6).
@@ -54,10 +54,10 @@ When an agent drafts a post:
 
 | Situation | Write |
 | --- | --- |
-| Home positioning line | "Backend developer, Java and Spring. By day in logistics in Hamburg; open to junior roles and apprenticeships." |
-| Empty tag page | "No posts with this tag yet." + "See all writing" |
-| CV download links | "CV (PDF, English)", "Lebenslauf (PDF, Deutsch)" |
-| Write-up status line | "The API is not deployed yet. The repository has a quick start for running it locally." |
-| 404 | "This page doesn't exist." + "Go to the home page" |
+| Home positioning line | “Backend developer, Java and Spring. By day in logistics in Hamburg; open to junior roles and apprenticeships.” |
+| Empty tag page | “No posts with this tag yet.” + “See all writing” |
+| CV download links | “CV (PDF, English)”, “Lebenslauf (PDF, Deutsch)” |
+| Write-up status line | “The API is not deployed yet. The repository has a quick start for running it locally.” |
+| 404 | “This page doesn’t exist.” + “Go to the home page” |
 
 The examples show the rules; they are not approved strings. Write each string for its page.

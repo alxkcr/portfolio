@@ -1,6 +1,6 @@
 ---
 name: design-quality
-description: "The alexkuchar.com portfolio's design and copy standard: visual design, motion, accessibility, page states, metadata, interface text, Work write-ups, About, the CV, and the German legal pages. Use for any UI work on the site, for writing or drafting any text on it (blog drafts included), and for reviewing changes that touch them."
+description: "Design and copy standard for the alexkuchar.com portfolio. Use for any UI work on the site, for writing or drafting any text on it (blog drafts included), and for reviewing changes that touch them."
 ---
 
 # Design quality
@@ -27,7 +27,7 @@ Rule numbers such as (r14) point to section 9 of `docs/research/ui-quality.md`; 
    - [copy.md](copy.md): interface text, Work write-ups, About and the CV, plus the rules for blog posts. [copy-de.md](copy-de.md) as well for the Impressum, the Datenschutzerklärung and the German CV.
    - [ai-tells.md](ai-tells.md): every time, before you call the work done.
 2. Design every state a page can reach up front: content, empty listing, and the 404 for a missing route (r32).
-3. When you change the CV, change the English and German content in the same change (r49).
+3. When you change the CV, change the English and German content in the same change, so the two PDFs never diverge.
 4. Walk [checklist.md](checklist.md). The work is done when every applicable item passes and the pull request carries screenshots of each changed page at 320 px and desktop width (r45).
 
 ## Reviewing UI changes
@@ -36,4 +36,4 @@ Reviews of a diff that touches the site's pages, components, styles or content a
 
 1. Read the diff and the pull request's screenshots. Missing screenshots of a changed page is a finding (r45).
 2. Walk every item of [checklist.md](checklist.md) against the diff; read the reference file behind any item that applies.
-3. Report each finding with file and line, the rule number, and the change that fixes it. Mark it **hard** (tokens, accessibility baseline, contrast, banned words, private data) or **judgement** (visual tells and rhythm, which are heuristics per §7).
+3. Report each finding with file and line, the rule number, and the change that fixes it. Mark it **hard** if its checklist item carries **H**, otherwise **judgement** (visual tells and rhythm are heuristics per §7).
