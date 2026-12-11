@@ -165,6 +165,11 @@
   /* Between inline items such as footer links. */
   --space-inline: var(--space-6);
 
+  /* ── Icons ──────────────────────────────────────────────────────────── */
+  /* Line icons, such as the footer's contact links; the link's padding brings the target to 24 px or more. */
+  --size-icon: 1.25rem;
+  --stroke-icon: 2;
+
   /* ── Layout ─────────────────────────────────────────────────────────── */
   /* Widest the page content gets. */
   --layout-max: 72rem;
