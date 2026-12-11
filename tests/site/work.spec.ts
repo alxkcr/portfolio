@@ -1,4 +1,5 @@
 import { expect, test } from "@playwright/test";
+import { builtPages } from "./pages.ts";
 
 test("Work lists the projects in order, each linking to its write-up", async ({ page }) => {
   await page.goto("/work/");
@@ -70,4 +71,14 @@ test("the entry for this site links its public repository", async ({ page }) => 
     "href",
     "https://github.com/alxkcr/portfolio",
   );
+});
+
+test("the entry for this site links to the post on how it was built, whenever that post is in the build", async ({ page }) => {
+  const POST = "/writing/how-this-site-was-built/";
+  await page.goto("/work/alexkuchar-com/");
+  const link = page.getByRole("main").getByRole("link", { name: "How this site was built" });
+
+  // The post is a draft until Alex publishes it; a draft has no page, so the entry must not link to it.
+  if (builtPages().includes(POST)) await expect(link).toHaveAttribute("href", POST);
+  else await expect(link).toHaveCount(0);
 });

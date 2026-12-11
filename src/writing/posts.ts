@@ -21,6 +21,11 @@ export async function postsTagged(tag: Tag): Promise<Post[]> {
   return (await publishedPosts()).filter((entry) => entry.data.tags.includes(tag));
 }
 
+/** The post with this id if a reader can see it; undefined for a draft in a production build. */
+export async function publishedPost(id: string): Promise<Post | undefined> {
+  return (await publishedPosts()).find((entry) => entry.id === id);
+}
+
 export function postPath(entry: Post): string {
   return `/writing/${entry.id}/`;
 }
