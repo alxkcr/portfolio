@@ -1,0 +1,32 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { CONTACT } from "../site.ts";
+---
+
+<Legal
+  title="Impressum"
+  description="Impressum von alexkuchar.com: Anbieterkennzeichnung nach § 5 DDG und Verantwortlicher nach § 18 Abs. 2 MStV."
+  revised="Dezember 2026"
+>
+  <p class="notice">
+    Hinweis: Die Angaben in eckigen Klammern sind Platzhalter. Sie werden vor der Veröffentlichung der Website durch die
+    echten Angaben ersetzt.
+  </p>
+
+  <h2>Angaben gemäß §&nbsp;5 DDG</h2>
+  <address>
+    [Vor- und Nachname]<br />
+    [Straße und Hausnummer]<br />
+    [Postleitzahl und Ort]<br />
+    Deutschland
+  </address>
+
+  <h2>Kontakt</h2>
+  <p>E-Mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></p>
+
+  <h2>Verantwortlich für den Inhalt nach §&nbsp;18 Abs.&nbsp;2 MStV</h2>
+  <address>
+    [Vor- und Nachname]<br />
+    Anschrift wie oben
+  </address>
+</Legal>

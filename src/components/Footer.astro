@@ -4,11 +4,15 @@ import { CONTACT, SITE_NAME } from "../site.ts";
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer" lang="en">
   <ul class="links" aria-label="Contact">
     <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
     <li><a href={CONTACT.github}>GitHub</a></li>
     <li><a href={CONTACT.linkedin}>LinkedIn</a></li>
+  </ul>
+  <ul class="links" aria-label="Legal">
+    <li><a href="/impressum/" hreflang="de">Imprint</a></li>
+    <li><a href="/datenschutz/" hreflang="de">Privacy</a></li>
   </ul>
   <p class="copyright mono-label">© {year} {SITE_NAME}</p>
 </footer>
