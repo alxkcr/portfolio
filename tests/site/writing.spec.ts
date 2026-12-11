@@ -144,13 +144,20 @@ test.describe("a post's body", () => {
   });
 
   test("code blocks are syntax-highlighted in several colours and scroll inside themselves", async ({ page }) => {
-    const block = page.getByRole("article").locator("pre").first();
-    await expect(block).toBeVisible();
-
-    const colours = await block.evaluate((pre) => new Set([...pre.querySelectorAll("span")].map((s) => getComputedStyle(s).color)).size);
-    expect(colours).toBeGreaterThanOrEqual(3);
-    await expect(block).toHaveCSS("overflow-x", "auto");
-    await expect(block).toHaveCSS("font-family", /JetBrains Mono/);
+    // Not every post has code, so look through all of them for the blocks there are.
+    let blocks = 0;
+    for (const post of await writingIndex(page)) {
+      await page.goto(post.path);
+      for (const block of await page.getByRole("article").locator("pre").all()) {
+        blocks++;
+        await expect(block).toBeVisible();
+        const colours = await block.evaluate((pre) => new Set([...pre.querySelectorAll("span")].map((s) => getComputedStyle(s).color)).size);
+        expect(colours).toBeGreaterThanOrEqual(3);
+        await expect(block).toHaveCSS("overflow-x", "auto");
+        await expect(block).toHaveCSS("font-family", /JetBrains Mono/);
+      }
+    }
+    expect(blocks).toBeGreaterThan(0);
   });
 
   test("only the first paragraph opens with a drop cap", async ({ page }) => {

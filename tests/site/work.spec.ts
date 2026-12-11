@@ -144,7 +144,9 @@ test("the entry for this site never links to the build post while that post is a
   test.setTimeout(120_000);
   const build = buildSite(testInfo.outputPath("site"), {
     work: { "alexkuchar-com.md": reviewed("alexkuchar-com.md") },
-    writing: { "how-this-site-was-built.md": source("writing", "how-this-site-was-built.md") },
+    writing: {
+      "how-this-site-was-built.md": source("writing", "how-this-site-was-built.md").replace(/^draft: false$/m, "draft: true"),
+    },
   });
   expect(build.ok, build.output).toBe(true);
   const html = readFileSync(join(build.dist, "work", "alexkuchar-com", "index.html"), "utf8");
