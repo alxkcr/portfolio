@@ -61,4 +61,5 @@ test("the Datenschutzerklärung covers hosting logs, email, fonts and the absenc
   await expect(main).toContainText("keine Cookies und keine Analysewerkzeuge");
   await expect(main).toContainText("Art. 6 Abs. 1 lit. f DSGVO");
   await expect(main).toContainText("Art. 77 DSGVO");
+  await expect(main.getByRole("heading", { level: 2, name: "Widerspruchsrecht" })).toBeVisible();
 });
