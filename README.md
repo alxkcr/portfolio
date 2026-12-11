@@ -11,7 +11,7 @@ npm install
 npm run dev        # http://localhost:4321
 ```
 
-The postal address on the Impressum and the Datenschutzerklärung is kept out of this repo. The build reads it from `IMPRINT_ADDRESS`, lines separated by ` | `, for example `IMPRINT_ADDRESS="c/o Adressservice GmbH | Musterweg 1 | 20095 Hamburg"`. Put it in a `.env` file (git-ignored) locally and in the build host's environment settings for production. Without it, both pages show marked placeholders.
+The postal address on the Impressum and the Datenschutzerklärung is kept out of this repo. The build reads it from `IMPRINT_ADDRESS`, lines separated by ` | `, for example `IMPRINT_ADDRESS="c/o Adressservice GmbH | Musterweg 1 | 20095 Hamburg"`. Put it in a `.env` file (git-ignored) locally, and in the `IMPRINT_ADDRESS` GitHub Actions secret for deploys. Without it, both pages show marked placeholders.
 
 ## Check it
 
@@ -23,11 +23,11 @@ npm run build        # static output in dist/, then the CV PDFs
 npm run test:site    # Playwright against the built site
 ```
 
-`build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. A host that builds the site therefore needs Chromium too.
+`build` runs `astro build`, then `build:cv` (`scripts/cv-pdf.ts`), which prints the English and German CV pages to `dist/cv/alex-kuchar-cv.pdf` and `dist/cv/alex-kuchar-lebenslauf.pdf` with Playwright's Chromium. CI deploys this tested output, so Cloudflare never builds the site and needs no Chromium.
 
 `test:site` serves `dist/` with `astro preview` and runs the suite in `tests/site/` against it: every page renders with the contact footer, axe finds no accessibility violations, no internal link is broken, no page requests another origin, the skip link and focus indicator work, nothing moves with reduced motion on, and nothing scrolls sideways at 320 px. It also checks the Writing index, post pages, tag pages and RSS feed, and builds the site from small fixture posts to confirm that an unknown tag or a missing field fails the build and that drafts appear nowhere. The page list is read from `dist/`, so new pages are covered without editing the tests. Build before you run it.
 
-CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and on pushes to `main`.
+CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and on pushes to `main`. It then uploads the tested `dist/` to Cloudflare Pages: `main` to production, pull requests to preview URLs. See [docs/deploy.md](docs/deploy.md) for the one-time setup.
 
 ## How it is put together
 
