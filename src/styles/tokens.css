@@ -170,6 +170,12 @@
   --size-icon: 1.25rem;
   --stroke-icon: 2;
 
+  /* The circuit-vein leaf: the favicon, the touch icon and the mark on
+   * preview images. It sits on its own ink tile so it reads on light and
+   * dark browser tabs alike. */
+  --color-icon: var(--palette-moss);
+  --color-icon-tile: var(--palette-ink);
+
   /* ── Layout ─────────────────────────────────────────────────────────── */
   /* Widest the page content gets. */
   --layout-max: 72rem;
@@ -227,6 +233,24 @@
   --print-text-label: 8.5pt;
   /* A4 page margin. */
   --print-page-margin: 16mm;
+
+  /* ── Preview images: the link previews drawn at build time ───────────
+   * A fixed 1200 × 630 bitmap (the size is set in src/meta.ts), so lengths
+   * are px. Chats show it at about 500 px wide, so the type is set large
+   * enough to read at that scale. Colours and families come from the role
+   * tokens above. */
+  /* Margin around the card's content. */
+  --preview-margin: 80px;
+  /* The leaf in the top-left corner. */
+  --preview-icon: 56px;
+  /* The site name beside the leaf: mono label. */
+  --preview-text-label: 26px;
+  /* The page title: Fraunces. */
+  --preview-text-title: 76px;
+  /* The page description: Newsreader. */
+  --preview-text-description: 34px;
+  /* Between the title and the description. */
+  --preview-gap: 32px;
 
   /* ── Layers ─────────────────────────────────────────────────────────── */
   /* The skip link sits above everything when focused. */

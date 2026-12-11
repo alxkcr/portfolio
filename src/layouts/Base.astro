@@ -4,6 +4,7 @@ import "../styles/fonts.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
 import { SITE_NAME } from "../site.ts";
+import { ICON_PATHS, PREVIEW_SIZE, previewImagePath, SITE_URL } from "../meta.ts";
 import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
 
@@ -13,10 +14,22 @@ interface Props {
   description: string;
   /** Language of the page content. The shell (skip link, header, footer) is always English and marked so. */
   lang?: "en" | "de";
+  /**
+   * Whether the page names its own address as canonical. False only for the
+   * 404 page, which answers any address that has no page.
+   */
+  canonical?: boolean;
+  /** Keep the page out of search results, for a page that exists only to be printed. */
+  noindex?: boolean;
 }
 
-const { title, description, lang = "en" } = Astro.props;
+const { title, description, lang = "en", canonical = true, noindex = false } = Astro.props;
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend developer, Java and Spring`;
+// The heading a link preview shows; the image itself is drawn at build time (src/images/integration.ts).
+const previewTitle = title ?? SITE_NAME;
+const canonicalUrl = canonical ? new URL(Astro.url.pathname, SITE_URL).href : undefined;
+const previewImage = new URL(previewImagePath(Astro.url.pathname), SITE_URL).href;
+const previewAlt = `“${previewTitle}” beside the circuit-vein leaf of alexkuchar.com`;
 ---
 
 <!doctype html>
@@ -27,6 +40,22 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <meta name="color-scheme" content="dark" />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonicalUrl && <link rel="canonical" href={canonicalUrl} />}
+    <link rel="icon" href={ICON_PATHS.ico} sizes="32x32" />
+    <link rel="icon" href={ICON_PATHS.svg} type="image/svg+xml" />
+    <link rel="apple-touch-icon" href={ICON_PATHS.touch} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={previewTitle} />
+    <meta property="og:description" content={description} />
+    {canonicalUrl && <meta property="og:url" content={canonicalUrl} />}
+    <meta property="og:image" content={previewImage} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content={String(PREVIEW_SIZE.width)} />
+    <meta property="og:image:height" content={String(PREVIEW_SIZE.height)} />
+    <meta property="og:image:alt" content={previewAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME}: Writing`} href="/rss.xml" />
     <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
