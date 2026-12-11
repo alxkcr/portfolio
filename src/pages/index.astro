@@ -2,7 +2,7 @@
 import Base from "../layouts/Base.astro";
 import PostMeta from "../components/PostMeta.astro";
 import StackList from "../components/StackList.astro";
-import { CV_PDFS } from "../cv.ts";
+import { CV_PDFS, type Locale } from "../cv.ts";
 import { CONTACT } from "../site.ts";
 import { getWorkEntries, workHref } from "../work.ts";
 import { postPath, publishedPosts } from "../writing/posts.ts";
@@ -11,8 +11,9 @@ import { postPath, publishedPosts } from "../writing/posts.ts";
 const SELECTED_WORK = 3;
 const LATEST_POSTS = 3;
 
-const [lead, ...moreWork] = (await getWorkEntries()).slice(0, SELECTED_WORK);
+const [featured, ...moreWork] = (await getWorkEntries()).slice(0, SELECTED_WORK);
 const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
+const pdfs = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...CV_PDFS[lang] }));
 ---
 
 <Base description="Alex Kuchar is a backend developer in Hamburg working with Java and Spring, open to junior developer roles and apprenticeships.">
@@ -21,13 +22,18 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     <p class="lead">
       I work in logistics in Hamburg. I’m open to junior developer roles and apprenticeships.
     </p>
-    <dl class="next">
+    <dl class="ways-in">
       <div>
         <dt class="mono-label">CV</dt>
         <dd>
           <a href="/cv/">Read the CV</a>
-          <a href={CV_PDFS.en.href} hreflang="en">{CV_PDFS.en.label}</a>
-          <a href={CV_PDFS.de.href} hreflang="de" lang="de">{CV_PDFS.de.label}</a>
+          {
+            pdfs.map((pdf) => (
+              <a href={pdf.href} hreflang={pdf.lang} lang={pdf.lang === "en" ? undefined : pdf.lang}>
+                {pdf.label}
+              </a>
+            ))
+          }
         </dd>
       </div>
       <div>
@@ -40,22 +46,22 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
       </div>
       <div>
         <dt class="mono-label">About</dt>
-        <dd><a href="/about/">From logistics to backend development</a></dd>
+        <dd><a href="/about/">Read about my path from logistics to software</a></dd>
       </div>
     </dl>
   </section>
 
-  <section class="band" aria-labelledby="selected-work">
+  <section class="evidence" aria-labelledby="selected-work">
     <h2 id="selected-work" class="label mono-label">Selected work</h2>
     {
-      lead ? (
+      featured ? (
         <>
-          <article class="lead-project">
-            <h3 class="lead-title">
-              <a href={workHref(lead)}>{lead.data.title}</a>
+          <article class="featured">
+            <h3 class="featured-title">
+              <a href={workHref(featured)}>{featured.data.title}</a>
             </h3>
-            <p class="lead-summary">{lead.data.summary}</p>
-            <StackList stack={lead.data.stack} />
+            <p class="featured-summary">{featured.data.summary}</p>
+            <StackList stack={featured.data.stack} />
           </article>
           {moreWork.length > 0 && (
             <ul class="more-work">
@@ -69,33 +75,39 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
               ))}
             </ul>
           )}
+          <p class="see-all"><a href="/work/">See all work</a></p>
         </>
       ) : (
         <p class="empty">No projects yet.</p>
       )
     }
-    <p class="all"><a href="/work/">See all work</a></p>
   </section>
 
-  <section class="band" aria-labelledby="latest-writing">
+  <section class="evidence" aria-labelledby="latest-writing">
     <h2 id="latest-writing" class="label mono-label">Latest writing</h2>
     {
       posts.length > 0 ? (
-        <ol class="posts">
-          {posts.map((entry) => (
-            <li>
-              <h3 class="item-title">
-                <a href={postPath(entry)}>{entry.data.title}</a>
-              </h3>
-              <PostMeta entry={entry} />
-            </li>
-          ))}
-        </ol>
+        <>
+          <ol class="posts">
+            {posts.map((entry) => (
+              <li>
+                <h3 class="item-title">
+                  <a href={postPath(entry)}>{entry.data.title}</a>
+                </h3>
+                <div class="item-meta">
+                  <PostMeta entry={entry} />
+                </div>
+              </li>
+            ))}
+          </ol>
+          <p class="see-all"><a href="/writing/">See all writing</a></p>
+        </>
       ) : (
-        <p class="empty">No posts yet.</p>
+        <p class="empty">
+          No posts yet. New posts arrive by <a href="/rss.xml">RSS</a>.
+        </p>
       )
     }
-    <p class="all"><a href="/writing/">See all writing</a></p>
   </section>
 </Base>
 
@@ -111,38 +123,38 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
   }
 
   /* CV, contact and About: a label column beside the links, stacked on narrow screens. */
-  .next {
+  .ways-in {
     display: grid;
     gap: var(--space-4);
     margin: var(--space-stack) 0 0;
   }
 
-  .next > div {
+  .ways-in > div {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     column-gap: var(--space-inline);
   }
 
-  .next dt {
-    flex: 0 0 var(--space-24);
+  .ways-in dt {
+    flex: 0 0 var(--layout-label-column);
     color: var(--color-text-muted);
     text-transform: uppercase;
   }
 
-  .next dd {
+  .ways-in dd {
     display: flex;
     flex-wrap: wrap;
     gap: var(--space-1) var(--space-inline);
     margin: 0;
   }
 
-  .next a {
+  .ways-in a {
     padding-block: var(--space-1);
   }
 
   /* Each section after the intro opens with a rule and a small label. */
-  .band {
+  .evidence {
     margin-top: var(--space-section);
     padding-top: var(--space-stack);
     border-top: var(--border-hairline) solid var(--color-rule-subtle);
@@ -154,31 +166,31 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
   }
 
   .item-title a,
-  .lead-title a {
+  .featured-title a {
     text-decoration-line: none;
   }
 
   .item-title a:hover,
-  .lead-title a:hover {
+  .featured-title a:hover {
     text-decoration-line: underline;
   }
 
   /* The first project carries the section: large title, summary, stack. */
-  .lead-project {
+  .featured {
     max-width: var(--measure-text);
     margin-top: var(--space-after-headline);
   }
 
-  .lead-title {
+  .featured-title {
     font-size: var(--text-heading-1);
   }
 
-  .lead-summary {
+  .featured-summary {
     margin-block: var(--space-heading) var(--space-stack);
     font-size: var(--text-lead);
   }
 
-  /* Further projects and the posts: a tighter list of title and one line under it. */
+  /* Further projects: title and summary, a step quieter than the featured one. */
   .more-work,
   .posts {
     display: grid;
@@ -189,12 +201,17 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     list-style: none;
   }
 
+  /* Posts: the densest list on the page, title and date only. */
+  .posts {
+    gap: var(--space-heading);
+  }
+
   .item-title {
     font-size: var(--text-heading-3);
   }
 
   .item-text,
-  .posts :global(.meta) {
+  .item-meta {
     margin-top: var(--space-tight);
   }
 
@@ -202,7 +219,7 @@ const posts = (await publishedPosts()).slice(0, LATEST_POSTS);
     margin-top: var(--space-stack);
   }
 
-  .all {
+  .see-all {
     margin-top: var(--space-after-headline);
     font-size: var(--text-small);
   }

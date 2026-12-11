@@ -77,7 +77,7 @@ test("latest writing lists the newest published posts and links to Writing", asy
 test.describe("built from fixture posts", () => {
   test.describe.configure({ timeout: 120_000 });
 
-  test("Home shows the three newest published posts and never a draft", async ({ page }, testInfo) => {
+  test("Home shows the three newest published posts, never a draft, and says when there is no work", async ({ page }, testInfo) => {
     const fields = (title: string, pubDate: string, draft?: boolean) => ({
       title: `"${title}"`,
       description: '"A fixture post."',
@@ -102,5 +102,7 @@ test.describe("built from fixture posts", () => {
       "Older fixture post",
     ]);
     await expect(page.getByRole("main")).not.toContainText("Draft fixture post");
+    // The fixture site has no Work entries, so Selected work shows its empty state.
+    await expect(section(page, "Selected work")).toContainText("No projects yet.");
   });
 });
