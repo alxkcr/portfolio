@@ -66,7 +66,7 @@ export const CV: Record<Locale, Cv> = {
     location: "Hamburg",
     contactLabel: "Contact",
     downloadsLabel: "Downloads",
-    draftNote: "Draft: not yet reviewed by Alex.",
+    draftNote: "Draft, waiting for review",
     sections: [
       {
         id: "projects",
@@ -154,7 +154,7 @@ export const CV: Record<Locale, Cv> = {
     location: "Hamburg",
     contactLabel: "Kontakt",
     downloadsLabel: "Zum Herunterladen",
-    draftNote: "Entwurf: noch nicht von Alex geprüft.",
+    draftNote: "Entwurf, wartet auf Prüfung",
     sections: [
       {
         id: "projekte",

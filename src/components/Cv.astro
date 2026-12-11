@@ -16,7 +16,7 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
 
 <article class="cv">
   <header class="cv-header">
-    {cv.draftNote && <p class="draft mono-label">{cv.draftNote}</p>}
+    {cv.draftNote && <p class="draft draft-notice mono-label">{cv.draftNote}</p>}
     <h1 class="name">{SITE_NAME}</h1>
     <p class="role">{cv.role}</p>
     <ul class="contact" aria-label={cv.contactLabel}>
@@ -40,11 +40,11 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
 
   {
     cv.sections.map((section) => (
-      <section class="section" aria-labelledby={section.id}>
-        <h2 id={section.id} class="section-heading mono-label">
+      <section class="section label-row" aria-labelledby={section.id}>
+        <h2 id={section.id} class="section-heading label-row-label label mono-label">
           {section.heading}
         </h2>
-        <div class="section-body">
+        <div class="section-body label-row-body">
           {section.entries?.map((entry) => (
             <div class="entry">
               <h3 class="entry-title">{entry.title}</h3>
@@ -88,7 +88,6 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
 
   .draft {
     margin-bottom: var(--space-stack);
-    color: var(--color-text-muted);
   }
 
   .name {
@@ -119,31 +118,6 @@ const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...C
   .entry-meta a {
     display: inline-block;
     padding-block: var(--space-1);
-  }
-
-  /* Label column beside the content; the content wraps below it when the page is narrow. */
-  .section {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-heading) var(--space-gutter);
-    margin-top: var(--space-section);
-    padding-top: var(--space-stack);
-    border-top: var(--border-hairline) solid var(--color-rule-subtle);
-  }
-
-  .section-heading {
-    flex: 0 0 var(--layout-label-column);
-    padding-top: var(--space-1);
-    color: var(--color-text-muted);
-    font-weight: var(--weight-regular);
-    line-height: var(--leading-mono);
-    text-transform: uppercase;
-  }
-
-  .section-body {
-    flex: 1 1 var(--measure-narrow);
-    max-width: var(--measure-text);
-    min-width: 0;
   }
 
   .entry + .entry {

@@ -37,18 +37,18 @@ const projectLinks = [
       <p class="lead">{summary}</p>
       {
         !reviewed && (
-          <p class="draft">Draft. This write-up has not been reviewed yet and may change.</p>
+          <p class="draft draft-notice mono-label">Draft, waiting for review</p>
         )
       }
       <dl class="facts">
         <div>
-          <dt class="mono-label">Stack</dt>
+          <dt class="label mono-label">Stack</dt>
           <dd><StackList stack={stack} /></dd>
         </div>
         {
           projectLinks.length > 0 && (
             <div>
-              <dt class="mono-label">Links</dt>
+              <dt class="label mono-label">Links</dt>
               <dd>
                 <ul class="links">
                   {projectLinks.map((link) => (
@@ -98,11 +98,7 @@ const projectLinks = [
   }
 
   .draft {
-    width: fit-content;
     margin-top: var(--space-stack);
-    padding: var(--space-2) var(--space-3);
-    border: var(--border-hairline) solid var(--color-rule);
-    font-size: var(--text-small);
   }
 
   .facts {
@@ -112,8 +108,6 @@ const projectLinks = [
   }
 
   dt {
-    color: var(--color-text-muted);
-    text-transform: uppercase;
     margin-bottom: var(--space-1);
   }
 

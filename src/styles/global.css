@@ -92,3 +92,40 @@ pre {
   font-size: var(--text-label);
   letter-spacing: var(--tracking-label);
 }
+
+/* A mono label that names what follows: section names, list headings. Muted, so the content stays in front. */
+.label {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+/* Marks copy Alex hasn't approved yet; the same short label on every page and in the CV PDFs. */
+.draft-notice {
+  color: var(--color-text-muted);
+}
+
+/*
+ * A section with its label in a column of its own beside the content, as on
+ * the CV and About. The content wraps below the label on narrow screens.
+ */
+.label-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-heading) var(--space-gutter);
+  margin-top: var(--space-section);
+  padding-top: var(--space-stack);
+  border-top: var(--border-hairline) solid var(--color-rule-subtle);
+}
+
+.label-row-label {
+  flex: 0 0 var(--layout-label-column);
+  padding-top: var(--space-1);
+  font-weight: var(--weight-regular);
+  line-height: var(--leading-mono);
+}
+
+.label-row-body {
+  flex: 1 1 var(--measure-narrow);
+  max-width: var(--measure-text);
+  min-width: 0;
+}
