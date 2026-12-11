@@ -91,7 +91,7 @@ Sizes are in rem so the site follows the reader's browser font size.
 - Radius: `--radius-none` for the editorial page, `--radius-control` (2 px) for focus rings and inline code, `--radius-surface` (4 px) for code blocks.
 - Durations: `--duration-feedback` 100 ms (hover), `--duration-change` 200 ms, `--duration-exit` 150 ms. Easings: `--ease-standard`, `--ease-enter` (decelerate), `--ease-exit` (accelerate), from Material 3.
 - Under `prefers-reduced-motion: reduce`, `--duration-change` and `--duration-exit` become 0 ms; colour fades on hover stay.
-- `--layout-label-column` (10rem) is the label column beside each CV section.
+- `--layout-label-column` (10rem) is the label column of `.label-row` in `global.css`: section labels on the CV, About, Work and Writing, and the facts beside a post or write-up.
 
 ## Preview images
 

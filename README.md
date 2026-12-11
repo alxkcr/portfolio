@@ -63,7 +63,7 @@ draft: true # optional; drafts show in `npm run dev` and nowhere in the build
 ---
 ```
 
-Tags come from the fixed list in `src/writing/tags.ts` (`engineering`, `ai-workflow`, `java`, `web`). An unknown tag or a missing title, description, date or tag fails the build. Remove `src/content/writing/placeholder.md` when the first real post is published.
+Tags come from the fixed list in `src/writing/tags.ts` (`engineering`, `ai-workflow`, `java`, `web`). An unknown tag or a missing title, description, date or tag fails the build.
 
 ## Licence
 
