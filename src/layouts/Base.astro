@@ -3,6 +3,7 @@ import "../styles/tokens.css";
 import "../styles/fonts.css";
 import "../styles/global.css";
 import Footer from "../components/Footer.astro";
+import SiteNav from "../components/SiteNav.astro";
 import { SITE_NAME } from "../site.ts";
 import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
 import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
@@ -35,6 +36,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     <a class="skip-link mono-label" href="#main" lang="en">Skip to content</a>
     <header class="header" lang="en">
       <a class="site-name mono-label" href="/">{SITE_NAME}</a>
+      <SiteNav />
     </header>
     <main id="main" tabindex="-1">
       <slot />
@@ -64,7 +66,13 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     transform: none;
   }
 
+  /* Site name at the start, the sections at the end; the sections wrap below on narrow screens. */
   .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-tight) var(--space-inline);
     padding-block: var(--space-band);
   }
 
