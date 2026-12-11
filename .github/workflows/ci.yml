@@ -37,7 +37,8 @@ jobs:
       - name: Token contrast and raw-value checks
         run: npm run test:tokens
 
-      - name: Build
+      # Also prints the CV PDFs into dist/ with Playwright's Chromium.
+      - name: Build the site and the CV PDFs
         run: npm run build
 
       - name: Test the built site

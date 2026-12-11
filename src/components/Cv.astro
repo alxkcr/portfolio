@@ -1,0 +1,265 @@
+---
+import { CV_PDFS, type Cv, type Locale } from "../cv.ts";
+import { CONTACT, SITE_NAME } from "../site.ts";
+
+interface Props {
+  cv: Cv;
+}
+
+const { cv } = Astro.props;
+
+/** A URL as it reads on paper: no scheme, no www, no trailing slash. */
+const printable = (url: string) => url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+
+const downloads = (Object.keys(CV_PDFS) as Locale[]).map((lang) => ({ lang, ...CV_PDFS[lang] }));
+---
+
+<article class="cv">
+  <header class="cv-header">
+    {cv.draftNote && <p class="draft mono-label">{cv.draftNote}</p>}
+    <h1 class="name">{SITE_NAME}</h1>
+    <p class="role">{cv.role}</p>
+    <ul class="contact" aria-label={cv.contactLabel}>
+      <li>{cv.location}</li>
+      <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+      <li><a href={CONTACT.linkedin}>{printable(CONTACT.linkedin)}</a></li>
+      <li><a href={CONTACT.github}>{printable(CONTACT.github)}</a></li>
+    </ul>
+    <ul class="downloads" aria-label={cv.downloadsLabel}>
+      {
+        downloads.map((pdf) => (
+          <li>
+            <a href={pdf.href} hreflang={pdf.lang} lang={pdf.lang === cv.lang ? undefined : pdf.lang}>
+              {pdf.label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </header>
+
+  {
+    cv.sections.map((section) => (
+      <section class="section" aria-labelledby={section.id}>
+        <h2 id={section.id} class="section-heading mono-label">
+          {section.heading}
+        </h2>
+        <div class="section-body">
+          {section.entries?.map((entry) => (
+            <div class="entry">
+              <h3 class="entry-title">{entry.title}</h3>
+              <p class="entry-meta">
+                {entry.place && <span>{entry.place}</span>}
+                {entry.href && <a href={entry.href}>{printable(entry.href)}</a>}
+                {entry.dates && <span class="dates mono-label">{entry.dates}</span>}
+              </p>
+              {entry.lines.length > 0 && (
+                <ul class="lines">
+                  {entry.lines.map((line) => (
+                    <li>{line}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+          {section.items && (
+            <ul class="items">
+              {section.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          )}
+        </div>
+      </section>
+    ))
+  }
+</article>
+
+<style>
+  .cv {
+    padding-top: var(--space-page-top);
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .draft {
+    margin-bottom: var(--space-stack);
+    color: var(--color-text-muted);
+  }
+
+  .name {
+    font-size: var(--text-heading-1);
+    letter-spacing: var(--tracking-display);
+  }
+
+  .role {
+    margin-top: var(--space-tight);
+    font-size: var(--text-lead);
+  }
+
+  .contact,
+  .downloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight) var(--space-inline);
+    margin-top: var(--space-stack);
+  }
+
+  .contact {
+    align-items: baseline;
+    color: var(--color-text-muted);
+  }
+
+  .contact a,
+  .downloads a,
+  .entry-meta a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  /* Label column beside the content; the content wraps below it when the page is narrow. */
+  .section {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-heading) var(--space-gutter);
+    margin-top: var(--space-section);
+    padding-top: var(--space-stack);
+    border-top: var(--border-hairline) solid var(--color-rule-subtle);
+  }
+
+  .section-heading {
+    flex: 0 0 var(--layout-label-column);
+    padding-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-weight: var(--weight-regular);
+    line-height: var(--leading-mono);
+    text-transform: uppercase;
+  }
+
+  .section-body {
+    flex: 1 1 var(--measure-narrow);
+    max-width: var(--measure-text);
+    min-width: 0;
+  }
+
+  .entry + .entry {
+    margin-top: var(--space-stack);
+  }
+
+  .entry-title {
+    font-size: var(--text-lead);
+  }
+
+  .entry-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0 var(--space-inline);
+    margin-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .lines {
+    margin-top: var(--space-tight);
+  }
+
+  .lines li,
+  .items li {
+    padding-left: var(--space-4);
+    text-indent: calc(-1 * var(--space-4));
+  }
+
+  .lines li::before {
+    content: "–";
+    display: inline-block;
+    width: var(--space-4);
+    text-indent: 0;
+    color: var(--color-text-muted);
+  }
+
+  .lines li + li,
+  .items li + li {
+    margin-top: var(--space-1);
+  }
+
+  /*
+   * Print: the CV PDFs. Paper-coloured sheet, ink text, no site chrome; sizes
+   * follow the rem scale from a smaller root size.
+   */
+  @media print {
+    :global(html) {
+      font-size: var(--print-root-size);
+      background: none;
+      color: var(--print-text);
+    }
+
+    .downloads {
+      display: none;
+    }
+
+    .cv {
+      padding-top: 0;
+    }
+
+    .section {
+      margin-top: var(--space-4);
+      padding-top: var(--space-3);
+      border-top-color: var(--print-rule);
+    }
+
+    .contact {
+      margin-top: var(--space-4);
+    }
+
+    .entry + .entry {
+      margin-top: var(--space-3);
+    }
+
+    .lines {
+      margin-top: var(--space-1);
+    }
+
+    .lines li + li,
+    .items li + li {
+      margin-top: 0;
+    }
+
+    /* Skills, strengths and languages are short lines; they keep together. */
+    .items {
+      break-inside: avoid;
+    }
+
+    .draft,
+    .contact,
+    .section-heading,
+    .entry-meta,
+    .lines li::before {
+      color: var(--print-text-muted);
+    }
+
+    a {
+      color: var(--print-text);
+    }
+
+    /* A page may break between the lines of an entry, never inside one or after a heading. */
+    .lines li,
+    .entry-meta {
+      break-inside: avoid;
+    }
+
+    .entry-title,
+    .entry-meta {
+      break-after: avoid;
+    }
+  }
+
+  @page {
+    size: A4;
+    margin: var(--print-page-margin);
+  }
+</style>

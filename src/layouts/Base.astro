@@ -11,14 +11,18 @@ interface Props {
   /** Page title without the site name; omit on Home. */
   title?: string;
   description: string;
+  /** Language of the page's content; the header, skip link and footer stay English. Defaults to English. */
+  lang?: "en" | "de";
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = "en" } = Astro.props;
+// Marks the English site chrome on a page in another language (WCAG 3.1.2).
+const chromeLang = lang === "en" ? undefined : "en";
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend developer, Java and Spring`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,14 +33,14 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip-link mono-label" href="#main">Skip to content</a>
-    <header class="header">
+    <a class="skip-link mono-label" href="#main" lang={chromeLang}>Skip to content</a>
+    <header class="header" lang={chromeLang}>
       <a class="site-name mono-label" href="/">{SITE_NAME}</a>
     </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={chromeLang} />
   </body>
 </html>
 
@@ -83,5 +87,17 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
 
   main:focus {
     outline: none;
+  }
+
+  /* On paper the page is the content alone: no site chrome, no page gutter. */
+  @media print {
+    body > :global(*) {
+      margin-inline: 0;
+    }
+
+    .skip-link,
+    .header {
+      display: none;
+    }
   }
 </style>

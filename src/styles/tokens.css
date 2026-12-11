@@ -23,6 +23,8 @@
   --palette-moss-deep: #3b4430;
   --palette-umber: #6e6a5e;
   --palette-umber-deep: #3a3830;
+  /* The printed sheet of the CV PDFs; never drawn on screen. */
+  --palette-sheet: #ffffff;
 
   /* ── Colour: roles ──────────────────────────────────────────────────── */
   /* Page background. */
@@ -141,6 +143,8 @@
   /* ── Layout ─────────────────────────────────────────────────────────── */
   /* Widest the page content gets. */
   --layout-max: 72rem;
+  /* Width of the label column beside each CV section. */
+  --layout-label-column: 10rem;
 
   /* ── Borders and radius ─────────────────────────────────────────────── */
   --border-hairline: 1px;
@@ -173,6 +177,22 @@
   --ease-enter: cubic-bezier(0, 0, 0, 1);
   /* Elements leaving accelerate. */
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ── Print: the CV PDFs ─────────────────────────────────────────────
+   * The screen stays dark; on paper the CV is ink on a white sheet. These
+   * are separate tokens, not a second value for the screen tokens. */
+  /* The sheet the PDF is printed on (the PDF itself draws no background). */
+  --print-paper: var(--palette-sheet);
+  /* Text and links on paper. */
+  --print-text: var(--palette-ink);
+  /* Dates, labels and contact details on paper. */
+  --print-text-muted: var(--palette-umber);
+  /* Section rules on paper. */
+  --print-rule: var(--palette-umber);
+  /* Root font size on paper; the rem type and spacing scale follows it. */
+  --print-root-size: 9pt;
+  /* A4 page margin. */
+  --print-page-margin: 16mm;
 
   /* ── Layers ─────────────────────────────────────────────────────────── */
   /* The skip link sits above everything when focused. */

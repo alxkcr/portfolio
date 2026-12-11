@@ -1,0 +1,12 @@
+---
+import Cv from "../../components/Cv.astro";
+import Base from "../../layouts/Base.astro";
+import { CV } from "../../cv.ts";
+
+// The German CV: printed as the German PDF, not linked as a page.
+const cv = CV.de;
+---
+
+<Base title={cv.pageTitle} description={cv.description} lang={cv.lang}>
+  <Cv cv={cv} />
+</Base>
