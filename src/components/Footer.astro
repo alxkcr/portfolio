@@ -1,14 +1,24 @@
 ---
 import { CONTACT, SITE_NAME } from "../site.ts";
 
+interface Props {
+  /** Set when the page around the footer is in another language. */
+  lang?: string | undefined;
+}
+
+const { lang } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
-<footer class="footer">
+<footer class="footer" lang={lang}>
   <ul class="links" aria-label="Contact">
     <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
     <li><a href={CONTACT.github}>GitHub</a></li>
     <li><a href={CONTACT.linkedin}>LinkedIn</a></li>
+  </ul>
+  <ul class="links" aria-label="Legal">
+    <li><a href="/impressum/" hreflang="de">Imprint</a></li>
+    <li><a href="/datenschutz/" hreflang="de">Privacy</a></li>
   </ul>
   <p class="copyright mono-label">© {year} {SITE_NAME}</p>
 </footer>

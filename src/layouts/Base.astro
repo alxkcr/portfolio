@@ -11,14 +11,18 @@ interface Props {
   /** Page title without the site name; omit on Home. */
   title?: string;
   description: string;
+  /** Language of the page content. The shell (skip link, header, footer) stays English. */
+  lang?: "en" | "de";
 }
 
-const { title, description } = Astro.props;
+const { title, description, lang = "en" } = Astro.props;
+// On a German page, mark the English shell so screen readers switch voice for it.
+const shellLang = lang === "en" ? undefined : "en";
 const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend developer, Java and Spring`;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -29,14 +33,14 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
     <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
   </head>
   <body>
-    <a class="skip-link mono-label" href="#main">Skip to content</a>
-    <header class="header">
+    <a class="skip-link mono-label" href="#main" lang={shellLang}>Skip to content</a>
+    <header class="header" lang={shellLang}>
       <a class="site-name mono-label" href="/">{SITE_NAME}</a>
     </header>
     <main id="main" tabindex="-1">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={shellLang} />
   </body>
 </html>
 

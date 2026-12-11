@@ -1,0 +1,90 @@
+---
+import Legal from "../layouts/Legal.astro";
+import { CONTACT } from "../site.ts";
+---
+
+<Legal
+  title="Datenschutzerklärung"
+  description="Welche personenbezogenen Daten alexkuchar.com verarbeitet: Server-Logfiles beim Hosting über Cloudflare und E-Mails. Keine Cookies, keine Analysewerkzeuge."
+  revised="Dezember 2026"
+>
+  <p>
+    Diese Erklärung beschreibt, welche personenbezogenen Daten beim Besuch von alexkuchar.com und bei einer Kontaktaufnahme
+    per E-Mail verarbeitet werden, zu welchem Zweck und auf welcher Rechtsgrundlage.
+  </p>
+
+  <h2>Verantwortlicher</h2>
+  <p>Verantwortlich im Sinne von Art.&nbsp;4 Nr.&nbsp;7 DSGVO ist:</p>
+  <address>
+    [Vor- und Nachname]<br />
+    [Straße und Hausnummer]<br />
+    [Postleitzahl und Ort]<br />
+    Deutschland<br />
+    E-Mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+  </address>
+  <p>Die Angaben in eckigen Klammern sind Platzhalter und werden vor der Veröffentlichung ersetzt.</p>
+
+  <h2>Hosting und Server-Logfiles</h2>
+  <p>
+    Die Website wird über Cloudflare Pages ausgeliefert, einen Dienst der Cloudflare, Inc., 101 Townsend St., San Francisco,
+    CA 94107, USA. Wenn Sie eine Seite aufrufen, verarbeitet Cloudflare technisch notwendige Daten, die Ihr Browser
+    übermittelt:
+  </p>
+  <ul>
+    <li>Ihre IP-Adresse</li>
+    <li>Datum und Uhrzeit des Aufrufs</li>
+    <li>die aufgerufene Adresse und die übertragene Datenmenge</li>
+    <li>die zuvor besuchte Seite (Referrer), sofern Ihr Browser sie übermittelt</li>
+    <li>Browser und Betriebssystem (User-Agent)</li>
+  </ul>
+  <p>
+    Diese Daten werden verarbeitet, um die Website auszuliefern und vor Angriffen zu schützen. Rechtsgrundlage ist Art.&nbsp;6
+    Abs.&nbsp;1 lit.&nbsp;f DSGVO; mein berechtigtes Interesse liegt in einer sicheren und funktionsfähigen Website. Cloudflare
+    verarbeitet die Daten in meinem Auftrag auf Grundlage eines Vertrags zur Auftragsverarbeitung nach Art.&nbsp;28 DSGVO.
+  </p>
+  <p>
+    Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert; die
+    Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission nach Art.&nbsp;45 DSGVO. Wie lange
+    Cloudflare die Daten speichert, regelt die <a href="https://www.cloudflare.com/de-de/privacypolicy/" hreflang="de">Datenschutzerklärung von Cloudflare</a>.
+  </p>
+
+  <h2>Kontakt per E-Mail</h2>
+  <p>
+    Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse, Ihre Nachricht und die technischen Angaben der E-Mail,
+    um Ihnen zu antworten. E-Mails an <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a> empfängt ein Mailserver, den ich selbst betreibe; sie werden nicht
+    an einen E-Mail-Anbieter weitergegeben. Der Server steht bei [Anbieter und Standort des Mailservers].
+  </p>
+  <p>
+    Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, wenn Ihre Nachricht ein Arbeits- oder Ausbildungsverhältnis anbahnt,
+    sonst Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO; mein berechtigtes Interesse liegt darin, Ihre Anfrage zu beantworten. Ich lösche die
+    E-Mails, sobald sie dafür nicht mehr gebraucht werden und keine gesetzliche Aufbewahrungspflicht besteht.
+  </p>
+
+  <h2>Schriftarten</h2>
+  <p>
+    Die Schriftarten dieser Website liegen auf demselben Server wie die Seiten selbst. Ihr Browser stellt deshalb keine
+    Verbindung zu Google Fonts oder einem anderen Schriftenanbieter her.
+  </p>
+
+  <h2>Keine Cookies, keine Analyse</h2>
+  <p>
+    Diese Website verwendet keine Cookies und keine Analysewerkzeuge. Sie speichert nichts auf Ihrem Gerät, erstellt keine
+    Nutzungsprofile und bindet keine Inhalte von Dritten ein, etwa Videos, Karten oder Schaltflächen sozialer Netzwerke.
+  </p>
+
+  <h2>Ihre Rechte</h2>
+  <p>Sie haben nach der DSGVO das Recht auf</p>
+  <ul>
+    <li>Auskunft über die gespeicherten Daten (Art.&nbsp;15),</li>
+    <li>Berichtigung unrichtiger Daten (Art.&nbsp;16),</li>
+    <li>Löschung (Art.&nbsp;17),</li>
+    <li>Einschränkung der Verarbeitung (Art.&nbsp;18),</li>
+    <li>Datenübertragbarkeit (Art.&nbsp;20) und</li>
+    <li>Widerspruch gegen eine Verarbeitung auf Grundlage von Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;f DSGVO (Art.&nbsp;21).</li>
+  </ul>
+  <p>
+    Schreiben Sie dazu eine E-Mail an <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>. Außerdem können Sie sich
+    bei einer Datenschutz-Aufsichtsbehörde beschweren (Art.&nbsp;77 DSGVO), etwa bei der Behörde Ihres Wohnorts oder beim
+    Hamburgischen Beauftragten für Datenschutz und Informationsfreiheit.
+  </p>
+</Legal>
