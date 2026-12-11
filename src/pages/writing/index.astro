@@ -2,20 +2,21 @@
 import Base from "../../layouts/Base.astro";
 import PostList from "../../components/PostList.astro";
 import TagList from "../../components/TagList.astro";
-import { publishedPosts } from "../../writing/posts.ts";
+import { WRITING_DESCRIPTION, publishedPosts } from "../../writing/posts.ts";
 import { TAGS } from "../../writing/tags.ts";
 
 const posts = await publishedPosts();
 ---
 
-<Base title="Writing" description="Posts by Alex Kuchar on backend engineering with Java and Spring, the web, and working with AI agents.">
+<Base title="Writing" description={WRITING_DESCRIPTION}>
   <header class="intro">
     <h1 class="page-title">Writing</h1>
     <p class="lead">Notes on backend engineering with Java and Spring, the web, and how I work with AI agents.</p>
-    <nav class="topics" aria-label="Tags">
-      <p class="label mono-label">Tags</p>
+    <div class="topics">
+      <!-- The list below carries the name "Tags" for assistive technology. -->
+      <p class="label mono-label" aria-hidden="true">Tags</p>
       <TagList tags={TAGS} />
-    </nav>
+    </div>
     <p class="feed"><a href="/rss.xml">Subscribe by RSS</a></p>
   </header>
   {
@@ -23,7 +24,7 @@ const posts = await publishedPosts();
       <PostList posts={posts} label="Posts" />
     ) : (
       <p class="empty">
-        No posts yet. <a href="/">Go to the home page</a>
+        No posts yet. <a href="/">Go to the home page</a>.
       </p>
     )
   }

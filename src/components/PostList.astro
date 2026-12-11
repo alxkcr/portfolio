@@ -1,5 +1,6 @@
 ---
-import { formatDate, postPath, readingMinutes, type Post } from "../writing/posts.ts";
+import PostMeta from "./PostMeta.astro";
+import { postPath, type Post } from "../writing/posts.ts";
 
 interface Props {
   posts: Post[];
@@ -12,22 +13,17 @@ const { posts, label } = Astro.props;
 
 <ol class="posts" aria-label={label}>
   {
-    posts.map((entry) => {
-      const date = formatDate(entry.data.pubDate);
-      return (
-        <li class="post">
-          <h2 class="title">
-            <a href={postPath(entry)}>{entry.data.title}</a>
-          </h2>
-          <p class="meta mono-label">
-            <time datetime={date.datetime}>{date.text}</time>
-            <span aria-hidden="true">·</span>
-            <span>{readingMinutes(entry)} min read</span>
-          </p>
-          <p class="description">{entry.data.description}</p>
-        </li>
-      );
-    })
+    posts.map((entry) => (
+      <li class="post">
+        <h2 class="title">
+          <a href={postPath(entry)}>{entry.data.title}</a>
+        </h2>
+        <div class="meta">
+          <PostMeta entry={entry} />
+        </div>
+        <p class="description">{entry.data.description}</p>
+      </li>
+    ))
   }
 </ol>
 
@@ -54,11 +50,7 @@ const { posts, label } = Astro.props;
   }
 
   .meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-tight);
     margin-top: var(--space-tight);
-    color: var(--color-text-muted);
   }
 
   .description {
