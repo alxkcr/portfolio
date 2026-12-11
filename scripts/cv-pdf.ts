@@ -7,12 +7,13 @@
  * the print stylesheet.
  */
 import { chromium } from "@playwright/test";
-import { readFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { createServer } from "node:http";
 import type { AddressInfo } from "node:net";
 import { extname, join, normalize } from "node:path";
 import { fileURLToPath } from "node:url";
 import { CV, CV_PDFS, type Locale } from "../src/cv.ts";
+import { printCv } from "../src/cv-pdf.ts";
 
 const DIST = fileURLToPath(new URL("../dist", import.meta.url));
 
@@ -50,14 +51,8 @@ const browser = await chromium.launch();
 
 try {
   for (const lang of Object.keys(CV) as Locale[]) {
-    const page = await browser.newPage();
-    const response = await page.goto(origin + CV[lang].path);
-    if (!response?.ok()) throw new Error(`${CV[lang].path} answered ${response?.status()}; run astro build first`);
-    await page.evaluate(() => document.fonts.ready);
-    const out = join(DIST, CV_PDFS[lang].href);
-    await page.pdf({ path: out, preferCSSPageSize: true, tagged: true, outline: true });
+    await writeFile(join(DIST, CV_PDFS[lang].href), await printCv(browser, origin, lang));
     console.log(`cv-pdf: ${CV[lang].path} → dist${CV_PDFS[lang].href}`);
-    await page.close();
   }
 } finally {
   await browser.close();
