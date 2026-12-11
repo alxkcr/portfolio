@@ -5,14 +5,16 @@ interface Props {
   entry: Post;
   /** Show the updated date when the post has one; listings leave it out. */
   showUpdated?: boolean;
+  /** One fact per line, for a label column; otherwise one line separated by middle dots. */
+  stacked?: boolean;
 }
 
-const { entry, showUpdated = false } = Astro.props;
+const { entry, showUpdated = false, stacked = false } = Astro.props;
 const published = formatDate(entry.data.pubDate);
 const updated = showUpdated && entry.data.updatedDate ? formatDate(entry.data.updatedDate) : undefined;
 ---
 
-<p class="meta mono-label">
+<p class:list={["meta mono-label", { stacked }]}>
   <time datetime={published.datetime}>{published.text}</time>
   {
     updated && (
@@ -34,5 +36,14 @@ const updated = showUpdated && entry.data.updatedDate ? formatDate(entry.data.up
     flex-wrap: wrap;
     gap: var(--space-tight);
     color: var(--color-text-muted);
+  }
+
+  .stacked {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stacked > [aria-hidden="true"] {
+    display: none;
   }
 </style>

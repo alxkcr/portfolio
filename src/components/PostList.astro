@@ -14,14 +14,16 @@ const { posts, label } = Astro.props;
 <ol class="posts" aria-label={label}>
   {
     posts.map((entry) => (
-      <li class="post">
-        <h2 class="title">
-          <a href={postPath(entry)}>{entry.data.title}</a>
-        </h2>
-        <div class="meta">
-          <PostMeta entry={entry} />
+      <li class="post label-row">
+        <div class="label-row-label">
+          <PostMeta entry={entry} stacked />
         </div>
-        <p class="description">{entry.data.description}</p>
+        <div class="label-row-body">
+          <h2 class="title">
+            <a href={postPath(entry)}>{entry.data.title}</a>
+          </h2>
+          <p class="description">{entry.data.description}</p>
+        </div>
       </li>
     ))
   }
@@ -29,12 +31,14 @@ const { posts, label } = Astro.props;
 
 <style>
   .posts {
-    display: grid;
-    gap: var(--space-section);
-    max-width: var(--measure-text);
     margin: 0;
     padding: 0;
     list-style: none;
+  }
+
+  /* The first row sits closer to what's above it; the page sets that gap. */
+  .post:first-child {
+    margin-top: 0;
   }
 
   .title {
@@ -47,10 +51,6 @@ const { posts, label } = Astro.props;
 
   .title a:hover {
     text-decoration-line: underline;
-  }
-
-  .meta {
-    margin-top: var(--space-tight);
   }
 
   .description {

@@ -21,13 +21,15 @@ const { Content } = await render(entry);
   <article class="post" aria-labelledby="post-title">
     <header class="intro">
       <h1 id="post-title" class="page-title">{entry.data.title}</h1>
-      <div class="meta">
-        <PostMeta entry={entry} showUpdated />
-      </div>
-      <TagList tags={entry.data.tags} />
     </header>
-    <div class="prose">
-      <Content />
+    <div class="label-row">
+      <div class="label-row-label facts">
+        <PostMeta entry={entry} showUpdated stacked />
+        <TagList tags={entry.data.tags} />
+      </div>
+      <div class="label-row-body prose">
+        <Content />
+      </div>
     </div>
     <footer class="end">
       <a href="/writing/">See all writing</a>
@@ -37,32 +39,28 @@ const { Content } = await render(entry);
 
 <style>
   .intro {
-    max-width: var(--measure-text);
     padding-top: var(--space-page-top);
-    padding-bottom: var(--space-section);
   }
 
   .page-title {
+    max-width: var(--measure-headline);
     font-size: var(--text-heading-1);
   }
 
-  .meta {
-    margin-top: var(--space-after-headline);
-    margin-bottom: var(--space-tight);
+  /* Date, reading time and tags beside the text. */
+  .facts {
+    display: grid;
+    gap: var(--space-tight);
+    align-content: start;
   }
 
   .end {
-    max-width: var(--measure-text);
     margin-top: var(--space-section);
     padding-top: var(--space-stack);
     border-top: var(--border-hairline) solid var(--color-rule-subtle);
   }
 
-  /* The reading column. Markdown output carries no classes, so these reach it with :global. */
-  .prose {
-    max-width: var(--measure-text);
-  }
-
+  /* The reading column (label-row-body sets its measure). Markdown output carries no classes, so these reach it with :global. */
   .prose :global(:where(ul, ol, blockquote, pre)) {
     margin-block: 0;
   }

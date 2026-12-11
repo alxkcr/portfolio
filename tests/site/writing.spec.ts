@@ -132,6 +132,10 @@ test("every page links the RSS feed from its footer and announces it to feed rea
   }
 });
 
+/** The paragraphs of a post's text: every paragraph in the article except the date line. */
+const bodyParagraphs = (page: Page) =>
+  page.getByRole("article").locator("p").filter({ hasNot: page.locator("time") });
+
 test.describe("a post's body", () => {
   test.beforeEach(async ({ page }) => {
     const [latest] = await writingIndex(page);
@@ -151,7 +155,7 @@ test.describe("a post's body", () => {
 
   test("only the first paragraph opens with a drop cap", async ({ page }) => {
     const dropCap = (index: number) =>
-      page.getByRole("article").locator(":scope > div > p").nth(index).evaluate((p) => {
+      bodyParagraphs(page).nth(index).evaluate((p) => {
         const letter = getComputedStyle(p, "::first-letter");
         // Chromium sets the drop cap with `initial-letter`; other engines float a larger letter.
         const initial = letter.getPropertyValue("initial-letter");
@@ -169,7 +173,7 @@ test.describe("a post's body", () => {
 
   test("reading text runs 45 to 90 characters per line on a wide screen", async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
-    const perLine = await page.getByRole("article").locator(":scope > div > p").nth(1).evaluate((p) => {
+    const perLine = await bodyParagraphs(page).nth(1).evaluate((p) => {
       // Average character width of this paragraph's own text, in its own font.
       const text = p.textContent!;
       const probe = document.createElement("span");

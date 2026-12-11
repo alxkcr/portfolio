@@ -3,10 +3,6 @@
  * from tokens.css.
  */
 
-.writeup-body {
-  max-width: var(--measure-text);
-}
-
 .writeup-body > * + * {
   margin-top: var(--space-stack);
 }

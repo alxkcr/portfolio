@@ -40,10 +40,13 @@ const projectLinks = [
           <p class="draft draft-notice mono-label">Draft, waiting for review</p>
         )
       }
-      <dl class="facts">
+    </header>
+
+    <div class="label-row">
+      <dl class="label-row-label facts">
         <div>
           <dt class="label mono-label">Stack</dt>
-          <dd><StackList stack={stack} /></dd>
+          <dd><StackList stack={stack} stacked /></dd>
         </div>
         {
           projectLinks.length > 0 && (
@@ -62,24 +65,22 @@ const projectLinks = [
           )
         }
       </dl>
-    </header>
-
-    <div class="writeup-body">
-      <Content />
-      {
-        post && (
-          <p>
-            I explain the decisions behind it in the post <a href={postPath(post)}>{post.data.title}</a>.
-          </p>
-        )
-      }
+      <div class="label-row-body writeup-body">
+        <Content />
+        {
+          post && (
+            <p>
+              I explain the decisions behind it in the post <a href={postPath(post)}>{post.data.title}</a>.
+            </p>
+          )
+        }
+      </div>
     </div>
   </article>
 </Base>
 
 <style>
   .writeup-header {
-    max-width: var(--measure-text);
     padding-top: var(--space-page-top);
   }
 
@@ -101,10 +102,12 @@ const projectLinks = [
     margin-top: var(--space-stack);
   }
 
+  /* Stack and links beside the write-up. */
   .facts {
     display: grid;
-    gap: var(--space-4);
-    margin: var(--space-after-headline) 0 0;
+    gap: var(--space-stack);
+    align-content: start;
+    margin: 0;
   }
 
   dt {
@@ -116,9 +119,9 @@ const projectLinks = [
   }
 
   .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-tight) var(--space-inline);
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-small);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -128,9 +131,5 @@ const projectLinks = [
   .links a {
     display: inline-block;
     padding-block: var(--space-1);
-  }
-
-  .writeup-body {
-    margin-top: var(--space-section);
   }
 </style>

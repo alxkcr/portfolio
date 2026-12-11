@@ -16,12 +16,16 @@ const entries = await getWorkEntries();
     entries.length > 0 ? (
       <ol class="projects">
         {entries.map((entry) => (
-          <li class="project">
-            <h2 class="project-title">
-              <a href={workHref(entry)}>{entry.data.title}</a>
-            </h2>
-            <p class="summary">{entry.data.summary}</p>
-            <StackList stack={entry.data.stack} />
+          <li class="project label-row content-first">
+            <div class="label-row-label">
+              <StackList stack={entry.data.stack} stacked />
+            </div>
+            <div class="label-row-body">
+              <h2 class="project-title">
+                <a href={workHref(entry)}>{entry.data.title}</a>
+              </h2>
+              <p class="summary">{entry.data.summary}</p>
+            </div>
           </li>
         ))}
       </ol>
@@ -49,19 +53,13 @@ const entries = await getWorkEntries();
   }
 
   .projects {
-    margin: var(--space-12) 0 0;
+    margin: var(--space-section) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .project {
-    max-width: var(--measure-text);
-    padding-block: var(--space-section);
-    border-top: var(--border-hairline) solid var(--color-rule-subtle);
-  }
-
   .project:first-child {
-    padding-top: var(--space-12);
+    margin-top: 0;
   }
 
   .project-title {
@@ -69,7 +67,7 @@ const entries = await getWorkEntries();
   }
 
   .summary {
-    margin-block: var(--space-heading) var(--space-stack);
+    margin-top: var(--space-heading);
   }
 
   .empty {

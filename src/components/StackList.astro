@@ -1,13 +1,14 @@
 ---
-/** A project's stack as one line of mono labels, separated by middle dots. */
+/** A project's stack as mono labels: one line separated by middle dots, or one per line in a label column. */
 interface Props {
   stack: readonly string[];
+  stacked?: boolean;
 }
 
-const { stack } = Astro.props;
+const { stack, stacked = false } = Astro.props;
 ---
 
-<ul class="stack mono-label" aria-label="Stack">
+<ul class:list={["stack mono-label", { stacked }]} aria-label="Stack">
   {stack.map((item) => <li>{item}</li>)}
 </ul>
 
@@ -22,7 +23,12 @@ const { stack } = Astro.props;
     color: var(--color-text-muted);
   }
 
-  li:not(:last-child)::after {
+  /* One item per line, for a label column. */
+  .stacked {
+    flex-direction: column;
+  }
+
+  .stack:not(.stacked) li:not(:last-child)::after {
     /* The empty alternative keeps the dot out of the accessible name. */
     content: "·" / "";
     margin-inline-start: var(--space-2);
