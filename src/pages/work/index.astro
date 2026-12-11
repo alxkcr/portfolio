@@ -1,0 +1,74 @@
+---
+import Base from "../../layouts/Base.astro";
+import StackList from "../../components/StackList.astro";
+import { getWorkEntries, workPath } from "../../work.ts";
+
+const entries = await getWorkEntries();
+---
+
+<Base title="Work" description="Projects by Alex Kuchar, a backend developer working with Java and Spring: what each one does, how it is built and where to read the code.">
+  <section class="intro" aria-labelledby="work-title">
+    <h1 id="work-title">Work</h1>
+    <p class="lead">What I have built, how each project is put together, and where to read its code.</p>
+  </section>
+
+  {
+    entries.length > 0 ? (
+      <ol class="projects bare-list">
+        {entries.map((entry) => (
+          <li class="project label-row content-first">
+            <div class="label-row-label">
+              <StackList stack={entry.data.stack} stacked />
+            </div>
+            <div class="label-row-body">
+              <h2 class="project-title">
+                <a href={workPath(entry)}>{entry.data.title}</a>
+              </h2>
+              <p class="summary">{entry.data.summary}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    ) : (
+      <p class="empty">
+        No projects yet. <a href="/">Go to the home page</a>.
+      </p>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-page-top);
+  }
+
+  h1 {
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-heading);
+    font-size: var(--text-lead);
+  }
+
+  .projects {
+    margin: var(--space-section) 0 0;
+  }
+
+  .project:first-child {
+    margin-top: 0;
+  }
+
+  .project-title {
+    font-size: var(--text-heading-2);
+  }
+
+  .summary {
+    margin-top: var(--space-heading);
+  }
+
+  .empty {
+    margin-top: var(--space-section);
+  }
+</style>

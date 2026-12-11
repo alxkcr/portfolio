@@ -54,7 +54,7 @@ When an agent drafts a post:
 
 | Situation | Write |
 | --- | --- |
-| Home positioning line | “Backend developer, Java and Spring. By day in logistics in Hamburg; open to junior roles and apprenticeships.” |
+| Home positioning line | “Backend developer, Java and Spring. Night shifts in logistics in Hamburg; open to junior roles and apprenticeships.” |
 | Empty tag page | “No posts with this tag yet.” + “See all writing” |
 | CV download links | “CV (PDF, English)”, “Lebenslauf (PDF, Deutsch)” |
 | Write-up status line | “The API is not deployed yet. The repository has a quick start for running it locally.” |

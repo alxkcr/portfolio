@@ -5,12 +5,7 @@
  * docs/tokens.md records; tests/tokens/contrast.test.ts fails when a pair
  * drops below its minimum or the recorded table is out of date.
  */
-import { readFileSync } from "node:fs";
-import { fileURLToPath } from "node:url";
-
-const TOKENS_PATH = fileURLToPath(
-  new URL("../src/styles/tokens.css", import.meta.url),
-);
+import { readTokens, resolveColor } from "../src/styles/token-values.ts";
 
 /** Minimum ratios from WCAG 2.2: 1.4.3 (text), 1.4.11 (non-text). */
 const MINIMUM = { text: 4.5, nonText: 3, decorative: 0 } as const;
@@ -39,37 +34,17 @@ export const PAIRS: readonly Pair[] = [
   { foreground: "--color-rule", background: "--color-bg", requirement: "nonText", use: "Rules that carry meaning" },
   { foreground: "--color-rule", background: "--color-surface", requirement: "nonText", use: "Rules that carry meaning in panels" },
   { foreground: "--color-rule-subtle", background: "--color-bg", requirement: "decorative", use: "Decorative section rules (exempt)" },
+  { foreground: "--color-icon", background: "--color-icon-tile", requirement: "nonText", use: "The leaf icon on its tile" },
+  { foreground: "--print-text", background: "--print-paper", requirement: "text", use: "CV PDFs: text and links" },
+  { foreground: "--print-text-muted", background: "--print-paper", requirement: "text", use: "CV PDFs: dates, labels, contact" },
+  { foreground: "--print-rule", background: "--print-paper", requirement: "nonText", use: "CV PDFs: section rules" },
+  { foreground: "--color-code-text", background: "--color-surface", requirement: "text", use: "Code: plain text and punctuation" },
+  { foreground: "--color-code-comment", background: "--color-surface", requirement: "text", use: "Code: comments" },
+  { foreground: "--color-code-keyword", background: "--color-surface", requirement: "text", use: "Code: keywords" },
+  { foreground: "--color-code-string", background: "--color-surface", requirement: "text", use: "Code: strings" },
+  { foreground: "--color-code-entity", background: "--color-surface", requirement: "text", use: "Code: types and functions" },
+  { foreground: "--color-code-constant", background: "--color-surface", requirement: "text", use: "Code: numbers and constants" },
 ];
-
-/** Reads the custom properties declared in the first `:root` block. */
-export function readTokens(css: string = readFileSync(TOKENS_PATH, "utf8")): Map<string, string> {
-  const root = css.match(/:root\s*\{([\s\S]*?)\n\}/);
-  if (!root?.[1]) throw new Error("tokens.css has no :root block");
-  const tokens = new Map<string, string>();
-  for (const [, name, value] of root[1].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) {
-    if (name && value) tokens.set(name, value.trim());
-  }
-  return tokens;
-}
-
-/** Follows var() references until a hex colour is reached. */
-export function resolveColour(tokens: Map<string, string>, name: string): string {
-  const seen = new Set<string>();
-  let current = name;
-  for (;;) {
-    if (seen.has(current)) throw new Error(`Circular reference at ${current}`);
-    seen.add(current);
-    const value = tokens.get(current);
-    if (value === undefined) throw new Error(`Unknown token ${current}`);
-    const ref = value.match(/^var\((--[\w-]+)\)$/);
-    if (ref?.[1]) {
-      current = ref[1];
-      continue;
-    }
-    if (/^#[0-9a-f]{6}$/i.test(value)) return value.toLowerCase();
-    throw new Error(`${name} resolves to ${value}, expected a 6-digit hex colour`);
-  }
-}
 
 function relativeLuminance(hex: string): number {
   const channel = (offset: number): number => {
@@ -93,8 +68,8 @@ export interface Result extends Pair {
 
 export function evaluate(tokens: Map<string, string> = readTokens()): Result[] {
   return PAIRS.map((pair) => {
-    const foregroundHex = resolveColour(tokens, pair.foreground);
-    const backgroundHex = resolveColour(tokens, pair.background);
+    const foregroundHex = resolveColor(tokens, pair.foreground);
+    const backgroundHex = resolveColor(tokens, pair.background);
     const ratio = contrastRatio(foregroundHex, backgroundHex);
     // WCAG compares the unrounded ratio: 4.49:1 fails 4.5:1.
     return { ...pair, foregroundHex, backgroundHex, ratio, passes: ratio >= MINIMUM[pair.requirement] };

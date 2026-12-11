@@ -1,0 +1,45 @@
+---
+import PostMeta from "./PostMeta.astro";
+import { postPath, type Post } from "../writing/posts.ts";
+
+interface Props {
+  posts: Post[];
+  /** Accessible name of the list, such as "Posts" or "Posts tagged Java". */
+  label: string;
+}
+
+const { posts, label } = Astro.props;
+---
+
+<ol class="posts bare-list" aria-label={label}>
+  {
+    posts.map((entry) => (
+      <li class="post label-row">
+        <div class="label-row-label">
+          <PostMeta entry={entry} stacked />
+        </div>
+        <div class="label-row-body">
+          <h2 class="title">
+            <a class="title-link" href={postPath(entry)}>{entry.data.title}</a>
+          </h2>
+          <p class="description">{entry.data.description}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* The first row sits closer to what's above it; the page sets that gap. */
+  .post:first-child {
+    margin-top: 0;
+  }
+
+  .title {
+    font-size: var(--text-heading-3);
+  }
+
+  .description {
+    margin-top: var(--space-heading);
+  }
+</style>

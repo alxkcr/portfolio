@@ -1,0 +1,71 @@
+---
+import Base from "./Base.astro";
+
+interface Props {
+  /** The page heading, also used as the page title. */
+  title: string;
+  description: string;
+  /** When the text was last revised, as written on the page, e.g. „Dezember 2026“. */
+  revised: string;
+}
+
+const { title, description, revised } = Astro.props;
+---
+
+<Base title={title} description={description} lang="de">
+  <article class="legal" aria-labelledby="legal-title">
+    <h1 id="legal-title" class="title">{title}</h1>
+    <p class="revised mono-label">Stand: {revised}</p>
+    <slot />
+  </article>
+</Base>
+
+<style>
+  .legal {
+    max-width: var(--measure-text);
+    padding-top: var(--space-page-top);
+  }
+
+  .title {
+    font-size: var(--text-heading-1);
+    hyphens: auto;
+  }
+
+  .revised {
+    margin-top: var(--space-tight);
+    color: var(--color-text-muted);
+  }
+
+  /* Headings set large enough that long German compounds need hyphenation at 320 px. */
+  .legal :global(h2) {
+    margin-top: var(--space-section);
+    font-size: var(--text-heading-3);
+    hyphens: auto;
+  }
+
+  .legal :global(p),
+  .legal :global(address),
+  .legal :global(ul) {
+    margin-top: var(--space-heading);
+    overflow-wrap: break-word;
+  }
+
+  .legal :global(address) {
+    font-style: normal;
+  }
+
+  .legal :global(ul) {
+    padding-left: var(--space-6);
+  }
+
+  .legal :global(li + li) {
+    margin-top: var(--space-tight);
+  }
+
+  /* The notice that the Impressum still holds placeholders. */
+  .legal :global(.notice) {
+    margin-top: var(--space-after-headline);
+    padding-left: var(--space-inset);
+    border-left: var(--border-hairline) solid var(--color-rule);
+  }
+</style>

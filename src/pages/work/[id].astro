@@ -1,0 +1,133 @@
+---
+import type { GetStaticPaths } from "astro";
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import StackList from "../../components/StackList.astro";
+import { getWorkEntries, type WorkEntry } from "../../work.ts";
+import { postPath, visiblePost } from "../../writing/posts.ts";
+import "../../styles/prose.css";
+import "../../styles/writeup.css";
+import "../../styles/diagram.css";
+
+export const getStaticPaths = (async () => {
+  const entries = await getWorkEntries();
+  return entries.map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}) satisfies GetStaticPaths;
+
+interface Props {
+  entry: WorkEntry;
+}
+
+const { entry } = Astro.props;
+const { title, summary, stack, links, reviewed, post: postRef } = entry.data;
+const { Content } = await render(entry);
+const post = postRef && (await visiblePost(postRef.id));
+
+const projectLinks = [
+  { href: links.repo, text: "Repository on GitHub" },
+  { href: links.docs, text: `${title} documentation` },
+  { href: links.live, text: "Live site" },
+].filter((link): link is { href: string; text: string } => link.href !== undefined);
+---
+
+<Base title={`${title} · Work`} description={summary}>
+  <article aria-labelledby="writeup-title">
+    <header class="writeup-header">
+      <p class="parent-link mono-label"><a href="/work/">Work</a></p>
+      <h1 id="writeup-title">{title}</h1>
+      <p class="lead">{summary}</p>
+      {
+        !reviewed && (
+          <p class="draft draft-notice mono-label">Draft, waiting for review</p>
+        )
+      }
+    </header>
+
+    <div class="label-row">
+      <dl class="label-row-label facts">
+        <div>
+          <dt class="label mono-label">Stack</dt>
+          <dd><StackList stack={stack} stacked /></dd>
+        </div>
+        {
+          projectLinks.length > 0 && (
+            <div>
+              <dt class="label mono-label">Links</dt>
+              <dd>
+                <ul class="links bare-list">
+                  {projectLinks.map((link) => (
+                    <li>
+                      <a href={link.href}>{link.text}</a>
+                    </li>
+                  ))}
+                </ul>
+              </dd>
+            </div>
+          )
+        }
+      </dl>
+      <div class="label-row-body prose writeup-body">
+        <Content />
+        {
+          post && (
+            <p>
+              I explain the decisions behind it in the post <a href={postPath(post)}>{post.data.title}</a>.
+            </p>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .writeup-header {
+    padding-top: var(--space-page-top);
+  }
+
+  .parent-link {
+    margin-bottom: var(--space-heading);
+  }
+
+  h1 {
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-heading);
+    font-size: var(--text-lead);
+  }
+
+  .draft {
+    margin-top: var(--space-stack);
+  }
+
+  /* Stack and links beside the write-up. */
+  .facts {
+    display: grid;
+    gap: var(--space-stack);
+    align-content: start;
+    margin: 0;
+  }
+
+  dt {
+    margin-bottom: var(--space-1);
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  .links {
+    display: grid;
+    gap: var(--space-1);
+    font-size: var(--text-small);
+  }
+
+  .parent-link a,
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+</style>

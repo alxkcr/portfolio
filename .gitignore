@@ -6,3 +6,6 @@ dist/
 test-results/
 playwright-report/
 .claude/worktrees/
+# Private build settings such as IMPRINT_ADDRESS (see src/legal.ts).
+.env
+.env.*

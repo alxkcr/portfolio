@@ -1,0 +1,32 @@
+---
+import { TAG_LABELS, tagPath, type Tag } from "../writing/tags.ts";
+
+interface Props {
+  tags: readonly Tag[];
+}
+
+const { tags } = Astro.props;
+---
+
+<ul class="tags bare-list" aria-label="Tags">
+  {
+    tags.map((tag) => (
+      <li>
+        <a class="mono-label" href={tagPath(tag)}>{TAG_LABELS[tag]}</a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight) var(--space-inline);
+  }
+
+  .tags a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+</style>

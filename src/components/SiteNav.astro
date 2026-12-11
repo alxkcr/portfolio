@@ -1,0 +1,59 @@
+---
+/** The site's sections, in the order the navigation shows them. */
+const SECTIONS = [
+  { name: "Work", href: "/work/" },
+  { name: "Writing", href: "/writing/" },
+  { name: "About", href: "/about/" },
+  { name: "CV", href: "/cv/" },
+];
+
+const path = Astro.url.pathname;
+
+/** "page" on the section's own page, "true" anywhere inside it, such as a post or a write-up. */
+function current(href: string): "page" | "true" | undefined {
+  if (path === href || path === href.slice(0, -1)) return "page";
+  if (path.startsWith(href)) return "true";
+  return undefined;
+}
+---
+
+<nav aria-label="Main">
+  <ul class="sections bare-list">
+    {
+      SECTIONS.map(({ name, href }) => (
+        <li>
+          <a class="mono-label" href={href} aria-current={current(href)}>
+            {name}
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</nav>
+
+<style>
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight) var(--space-inline);
+  }
+
+  /* Quiet until it matters: plain text, the accent only for where the reader is. */
+  a {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-text-muted);
+    text-transform: uppercase;
+    text-decoration-line: none;
+  }
+
+  a:hover {
+    color: var(--color-text);
+  }
+
+  /* The current section: the accent plus an underline, so the cue isn't color alone. */
+  a[aria-current] {
+    color: var(--color-accent);
+    text-decoration-line: underline;
+  }
+</style>

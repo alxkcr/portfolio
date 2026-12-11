@@ -1,0 +1,104 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT, DOGEAR_URL } from "../site.ts";
+
+---
+
+<Base
+  title="About"
+  description="About Alex Kuchar: FC Associate at an Amazon sortation center in Hamburg and self-taught backend developer working with Java and Spring."
+>
+  <article class="about" aria-labelledby="about-title">
+    <h1 id="about-title" class="title">From logistics to backend development</h1>
+    <p class="lead">
+      I’m Alex Kuchar. I work at an Amazon sortation center in Hamburg, and I’m teaching myself backend development
+      with Java and Spring.
+    </p>
+
+    <section class="label-row" aria-labelledby="logistics">
+      <h2 class="label-row-label label mono-label" id="logistics">Logistics</h2>
+      <div class="label-row-body">
+        <p>
+          Since October 2026 I’ve worked as an FC Associate at an Amazon sortation center in Hamburg. I sort shipments,
+          load the conveyor and scan parcels with handheld devices.
+        </p>
+      </div>
+    </section>
+
+    <section class="label-row" aria-labelledby="software">
+      <h2 class="label-row-label label mono-label" id="software">Software</h2>
+      <div class="label-row-body">
+        <p>
+          I started programming in my early teens, writing Java plugins for Minecraft. From there I moved to the web,
+          with HTML, CSS and JavaScript, then React and Express, and from Express to backend development, where I’ve
+          stayed. I’m self-taught throughout.
+        </p>
+        <p>
+          I have no professional software experience yet, so my projects are the evidence of how I work. I’m looking
+          for a junior developer role or an apprenticeship.
+        </p>
+        <p>
+          I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL, with Docker, JUnit and
+          GitHub Actions around them. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
+          React.
+        </p>
+        <p>
+          My main project is Dogear, a book-tracking API. It is a modular monolith whose module boundaries Spring
+          Modulith checks in CI. Search runs on Elasticsearch and forgives typos, and a Spring Batch job imports books
+          from Open Library’s data dumps. The API tests run the whole app against PostgreSQL, Elasticsearch and Vault in
+          Testcontainers, and the build fails when the API drifts from its committed OpenAPI contract. Each major
+          decision has an ADR. The API is not deployed yet; <a href={DOGEAR_URL}>Dogear’s repository</a> has a quick
+          start for running it locally.
+        </p>
+      </div>
+    </section>
+
+    <section class="label-row" aria-labelledby="languages">
+      <h2 class="label-row-label label mono-label" id="languages">Languages</h2>
+      <div class="label-row-body">
+        <p>German and Russian are my native languages. My English is at C1 level.</p>
+      </div>
+    </section>
+
+    <section class="label-row" aria-labelledby="reading">
+      <h2 class="label-row-label label mono-label" id="reading">Reading</h2>
+      <div class="label-row-body">
+        <p>
+          Outside work and code, I read. Dogear, my main project, is a book-tracking API.
+        </p>
+      </div>
+    </section>
+
+    <section class="label-row" aria-labelledby="contact">
+      <h2 class="label-row-label label mono-label" id="contact">Contact</h2>
+      <div class="label-row-body">
+        <p>
+          Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or find me on{" "}
+          <a href={CONTACT.linkedin}>LinkedIn</a> and <a href={CONTACT.github}>GitHub</a>.
+        </p>
+        <p><a href="/cv/">My CV</a> has the full timeline.</p>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .about {
+    padding-top: var(--space-page-top);
+  }
+
+  .title {
+    max-width: var(--measure-headline);
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-after-headline);
+    font-size: var(--text-lead);
+  }
+
+  .label-row-body p + p {
+    margin-top: var(--space-stack);
+  }
+</style>

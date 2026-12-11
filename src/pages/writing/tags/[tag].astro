@@ -1,0 +1,53 @@
+---
+import type { GetStaticPaths } from "astro";
+import Base from "../../../layouts/Base.astro";
+import PostList from "../../../components/PostList.astro";
+import { postsTagged } from "../../../writing/posts.ts";
+import { TAGS, TAG_LABELS, type Tag } from "../../../writing/tags.ts";
+
+// Every tag in the fixed list gets a page, with or without posts.
+export const getStaticPaths = (() => TAGS.map((tag) => ({ params: { tag }, props: { tag } }))) satisfies GetStaticPaths;
+
+interface Props {
+  tag: Tag;
+}
+
+const { tag } = Astro.props;
+const label = TAG_LABELS[tag];
+const posts = await postsTagged(tag);
+---
+
+<Base title={`Writing tagged ${label}`} description={`Posts by Alex Kuchar tagged ${label}, newest first.`}>
+  <header class="intro">
+    <p class="label mono-label">Tag</p>
+    <h1 class="page-title">{label}</h1>
+    <p class="back"><a href="/writing/">See all writing</a></p>
+  </header>
+  {
+    posts.length > 0 ? (
+      <PostList posts={posts} label={`Posts tagged ${label}`} />
+    ) : (
+      <p class="empty">No posts with this tag yet.</p>
+    )
+  }
+</Base>
+
+<style>
+  .intro {
+    padding-top: var(--space-page-top);
+    padding-bottom: var(--space-section);
+  }
+
+  .label {
+    margin-bottom: var(--space-tight);
+  }
+
+  .page-title {
+    font-size: var(--text-heading-1);
+  }
+
+  .back {
+    margin-top: var(--space-stack);
+    font-size: var(--text-small);
+  }
+</style>

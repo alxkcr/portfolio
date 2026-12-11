@@ -1,0 +1,33 @@
+---
+/** A project's stack as mono labels: one line separated by middle dots, or one per line in a label column. */
+interface Props {
+  stack: readonly string[];
+  stacked?: boolean;
+}
+
+const { stack, stacked = false } = Astro.props;
+---
+
+<ul class:list={["stack mono-label bare-list", { stacked }]} aria-label="Stack">
+  {stack.map((item) => <li>{item}</li>)}
+</ul>
+
+<style>
+  .stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-2);
+    color: var(--color-text-muted);
+  }
+
+  /* One item per line, for a label column. */
+  .stacked {
+    flex-direction: column;
+  }
+
+  .stack:not(.stacked) li:not(:last-child)::after {
+    /* The empty alternative keeps the dot out of the accessible name. */
+    content: "·" / "";
+    margin-inline-start: var(--space-2);
+  }
+</style>

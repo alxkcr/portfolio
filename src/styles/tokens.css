@@ -23,6 +23,13 @@
   --palette-moss-deep: #3b4430;
   --palette-umber: #6e6a5e;
   --palette-umber-deep: #3a3830;
+  /* The printed sheet of the CV PDFs; never drawn on screen. */
+  --palette-sheet: #ffffff;
+  /* Syntax highlighting only. */
+  --palette-ochre: #d4b06c;
+  --palette-clay: #d89f88;
+  --palette-slate: #a4bccb;
+  --palette-heather: #c4b4d4;
 
   /* ── Colour: roles ──────────────────────────────────────────────────── */
   /* Page background. */
@@ -48,6 +55,15 @@
   --color-selection-bg: var(--palette-moss-deep);
   --color-selection-text: var(--palette-paper);
 
+  /* Syntax highlighting in code blocks, on --color-surface. The accent stays
+   * out of code, so it keeps meaning "link". */
+  --color-code-text: var(--palette-paper);
+  --color-code-comment: var(--palette-paper-dim);
+  --color-code-keyword: var(--palette-ochre);
+  --color-code-string: var(--palette-clay);
+  --color-code-entity: var(--palette-slate);
+  --color-code-constant: var(--palette-heather);
+
   /* ── Type: families ─────────────────────────────────────────────────── */
   /* Headlines and the positioning line. */
   --font-display: "Fraunces Variable", "Iowan Old Style", Georgia, serif;
@@ -71,6 +87,8 @@
   --text-body: 1.125rem;
   /* Lead paragraph under a headline. 21 px. */
   --text-lead: 1.3125rem;
+  /* Code in posts, inline and in blocks. 16 px; mono sets larger than the serif. */
+  --text-code: 1rem;
   /* Third-level headings. 24 px. */
   --text-heading-3: 1.5rem;
   /* Second-level headings and section titles. 32 px. */
@@ -90,6 +108,13 @@
   /* Mono labels and code. */
   --leading-mono: 1.4;
 
+  /* ── Type: drop cap on a post's first paragraph ─────────────────────── */
+  /* Lines of text the drop cap spans, where `initial-letter` is supported. */
+  --drop-cap-lines: 3;
+  /* The floated fallback, sized to roughly the same three lines. */
+  --text-drop-cap: 4.6em;
+  --leading-drop-cap: 0.8;
+
   /* ── Type: tracking ─────────────────────────────────────────────────── */
   /* Display sizes sit slightly tighter. */
   --tracking-display: -0.01em;
@@ -97,8 +122,10 @@
   --tracking-label: 0.06em;
 
   /* ── Type: reading measure (characters per line, 45–90) ─────────────── */
-  /* Posts, write-ups, About. */
-  --measure-text: 66ch;
+  /* 1ch is the width of Newsreader's "0", wider than its average letter:
+   * 1ch holds about 1.4 characters of running text. */
+  /* Posts, write-ups, About: about 70 characters per line. */
+  --measure-text: 50ch;
   /* Headlines, which read best on fewer characters. */
   --measure-headline: 22ch;
   /* Lead paragraphs and short intros. */
@@ -138,9 +165,23 @@
   /* Between inline items such as footer links. */
   --space-inline: var(--space-6);
 
+  /* ── Icons ──────────────────────────────────────────────────────────── */
+  /* Line icons, such as the footer's contact links; the link's padding brings the target to 24 px or more. */
+  --size-icon: 1.25rem;
+  --stroke-icon: 2;
+
+  /* The circuit-vein leaf: the favicon, the touch icon and the mark on
+   * preview images. Paper, not the accent: moss is reserved for links and
+   * the current page. It sits on its own ink tile so it reads on light and
+   * dark browser tabs alike. */
+  --color-icon: var(--palette-paper);
+  --color-icon-tile: var(--palette-ink);
+
   /* ── Layout ─────────────────────────────────────────────────────────── */
   /* Widest the page content gets. */
   --layout-max: 72rem;
+  /* Width of the label column beside each CV section. */
+  --layout-label-column: 10rem;
 
   /* ── Borders and radius ─────────────────────────────────────────────── */
   --border-hairline: 1px;
@@ -157,6 +198,8 @@
   --radius-control: 2px;
   /* Code blocks and panels. */
   --radius-surface: 4px;
+  /* Dash and gap length of dashed lines in diagrams. */
+  --dash-diagram: 4px;
 
   /* ── Motion: durations ──────────────────────────────────────────────── */
   /* Hover and press feedback. */
@@ -173,6 +216,45 @@
   --ease-enter: cubic-bezier(0, 0, 0, 1);
   /* Elements leaving accelerate. */
   --ease-exit: cubic-bezier(0.3, 0, 1, 1);
+
+  /* ── Print: the CV PDFs ─────────────────────────────────────────────
+   * The screen stays dark; on paper the CV is ink on a white sheet. These
+   * are separate tokens, not a second value for the screen tokens. */
+  /* The sheet the PDF is printed on (the PDF itself draws no background). */
+  --print-paper: var(--palette-sheet);
+  /* Text and links on paper. */
+  --print-text: var(--palette-ink);
+  /* Dates, labels and contact details on paper. */
+  --print-text-muted: var(--palette-umber);
+  /* Section rules on paper. */
+  --print-rule: var(--palette-umber);
+  /* Root font size on paper; the rem type and spacing scale follows it. */
+  --print-root-size: 9pt;
+  /* Mono labels on paper: 8.5pt is 11.3 px, above the 11 px floor (r8). */
+  --print-text-label: 8.5pt;
+  /* A4 page margin. */
+  --print-page-margin: 16mm;
+
+  /* ── Preview images: the link previews drawn at build time ───────────
+   * A fixed 1200 × 630 bitmap (the size is set in src/meta.ts), so lengths
+   * are px. Chats show it at about 500 px wide, so the type is set large
+   * enough to read at that scale. Colours and families come from the role
+   * tokens above. */
+  /* Margin around the card's content. */
+  --preview-margin: 80px;
+  /* The leaf in the top-left corner. */
+  --preview-icon: 56px;
+  /* Between the leaf and the site name. */
+  --preview-gap-inline: 16px;
+  /* The site name beside the leaf: mono label. 28 px stays above the 11 px
+   * floor when a chat shows the card at 500 px wide. */
+  --preview-text-label: 28px;
+  /* The page title: Fraunces. */
+  --preview-text-title: 76px;
+  /* The page description: Newsreader. */
+  --preview-text-description: 34px;
+  /* Under the site name's rule, and between the title and the description. */
+  --preview-gap: 32px;
 
   /* ── Layers ─────────────────────────────────────────────────────────── */
   /* The skip link sits above everything when focused. */

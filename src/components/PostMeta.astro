@@ -1,0 +1,49 @@
+---
+import { formatDate, readingMinutes, type Post } from "../writing/posts.ts";
+
+interface Props {
+  entry: Post;
+  /** Show the updated date when the post has one; listings leave it out. */
+  showUpdated?: boolean;
+  /** One fact per line, for a label column; otherwise one line separated by middle dots. */
+  stacked?: boolean;
+}
+
+const { entry, showUpdated = false, stacked = false } = Astro.props;
+const published = formatDate(entry.data.pubDate);
+const updated = showUpdated && entry.data.updatedDate ? formatDate(entry.data.updatedDate) : undefined;
+---
+
+<p class:list={["meta mono-label", { stacked }]}>
+  <time datetime={published.datetime}>{published.text}</time>
+  {
+    updated && (
+      <>
+        <span aria-hidden="true">·</span>
+        <span>
+          Updated <time datetime={updated.datetime}>{updated.text}</time>
+        </span>
+      </>
+    )
+  }
+  <span aria-hidden="true">·</span>
+  <span>{readingMinutes(entry)} min read</span>
+</p>
+
+<style>
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight);
+    color: var(--color-text-muted);
+  }
+
+  .stacked {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .stacked > [aria-hidden="true"] {
+    display: none;
+  }
+</style>
