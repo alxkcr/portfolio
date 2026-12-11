@@ -1,0 +1,49 @@
+---
+import { CONTACT, SITE_NAME } from "../site.ts";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer">
+  <ul class="links" aria-label="Contact">
+    <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
+    <li><a href={CONTACT.github}>GitHub</a></li>
+    <li><a href={CONTACT.linkedin}>LinkedIn</a></li>
+  </ul>
+  <p class="copyright">© {year} {SITE_NAME}</p>
+</footer>
+
+<style>
+  .footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-stack) var(--space-inline);
+    margin-top: var(--space-section);
+    padding-block: var(--space-8);
+    border-top: var(--border-hairline) solid var(--color-rule-subtle);
+    color: var(--color-text-muted);
+    font-size: var(--text-small);
+  }
+
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-tight) var(--space-inline);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .links a {
+    display: inline-block;
+    padding-block: var(--space-1);
+  }
+
+  .copyright {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+  }
+</style>

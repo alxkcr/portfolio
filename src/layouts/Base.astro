@@ -1,0 +1,93 @@
+---
+import "../styles/tokens.css";
+import "../styles/fonts.css";
+import "../styles/global.css";
+import Footer from "../components/Footer.astro";
+import { SITE_NAME } from "../site.ts";
+import frauncesUrl from "@fontsource-variable/fraunces/files/fraunces-latin-opsz-normal.woff2?url";
+import newsreaderUrl from "@fontsource-variable/newsreader/files/newsreader-latin-wght-normal.woff2?url";
+
+interface Props {
+  /** Page title without the site name; omit on Home. */
+  title?: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend developer, Java and Spring`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="dark" />
+    <link rel="preload" href={frauncesUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={newsreaderUrl} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="header">
+      <a class="site-name" href="/">{SITE_NAME}</a>
+    </header>
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* The page column; :global so it also reaches the Footer component's root. */
+  body > :global(*) {
+    margin-inline: max(var(--space-gutter), calc((100% - var(--layout-max)) / 2));
+  }
+
+  .skip-link {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: var(--layer-skip-link);
+    margin: 0;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-bg);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    transform: translateY(calc(-100% - var(--space-8)));
+  }
+
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  .header {
+    padding-block: var(--space-8);
+  }
+
+  .site-name {
+    display: inline-block;
+    padding-block: var(--space-1);
+    color: var(--color-text);
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: var(--tracking-label);
+    text-transform: uppercase;
+    text-decoration-line: none;
+  }
+
+  .site-name:hover {
+    color: var(--color-accent-hover);
+  }
+
+  main {
+    flex: 1;
+  }
+
+  main:focus {
+    outline: none;
+  }
+</style>
