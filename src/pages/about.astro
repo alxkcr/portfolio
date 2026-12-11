@@ -1,0 +1,111 @@
+---
+import Base from "../layouts/Base.astro";
+import { CONTACT } from "../site.ts";
+
+const DOGEAR_REPO = "https://github.com/alxkcr/dogear";
+
+/*
+ * The copy below is a draft written for Alex to review. It does not yet say
+ * why or when Alex started programming; no source states that. When Alex has
+ * approved it, delete the draft note and its test in tests/site/about.spec.ts.
+ */
+---
+
+<Base
+  title="About"
+  description="About Alex Kuchar: FC Associate at an Amazon sortation center in Hamburg and self-taught backend developer working with Java and Spring."
+>
+  <article class="about" aria-labelledby="about-title">
+    <p class="draft mono-label">Draft, waiting for review</p>
+    <h1 id="about-title" class="title">From logistics to backend development</h1>
+    <p class="lead">
+      I’m Alex Kuchar. I work at an Amazon sortation center in Hamburg, and I’m teaching myself backend development
+      with Java and Spring.
+    </p>
+
+    <section aria-labelledby="logistics">
+      <h2 id="logistics">Logistics</h2>
+      <p>
+        Since October 2026 I’ve worked as an FC Associate at an Amazon sortation center in Hamburg. I sort shipments,
+        load the conveyor and scan parcels with handheld devices.
+      </p>
+    </section>
+
+    <section aria-labelledby="software">
+      <h2 id="software">Software</h2>
+      <p>
+        I learned to program on my own. I have no professional software experience yet, so my projects are the
+        evidence of how I work. I’m looking for a junior developer role or an apprenticeship.
+      </p>
+      <p>
+        I focus on the backend and work mostly in Java with Spring Boot and PostgreSQL, with Docker, JUnit and
+        GitHub Actions around them. I’ve also written C# with .NET and EF Core, and TypeScript with Node.js and
+        React.
+      </p>
+      <p>
+        My main project is Dogear, a book-tracking API. It is a modular monolith whose module boundaries Spring
+        Modulith checks in CI. Search runs on Elasticsearch and forgives typos, and a Spring Batch job imports books
+        from Open Library’s data dumps. The API tests run the whole app against PostgreSQL, Elasticsearch and Vault in
+        Testcontainers, and the build fails when the API drifts from its committed OpenAPI contract. Each major
+        decision has an ADR. The API is not deployed yet; <a href={DOGEAR_REPO}>Dogear’s repository</a> has a quick
+        start for running it locally.
+      </p>
+    </section>
+
+    <section aria-labelledby="languages">
+      <h2 id="languages">Languages</h2>
+      <p>German and Russian are my native languages. My English is at C1 level.</p>
+    </section>
+
+    <section aria-labelledby="reading">
+      <h2 id="reading">Reading</h2>
+      <p>
+        Outside work and code, I read. Dogear, my main project, is a book-tracking API.
+      </p>
+    </section>
+
+    <section aria-labelledby="contact">
+      <h2 id="contact">Contact</h2>
+      <p>
+        Email me at <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>, or find me on{" "}
+        <a href={CONTACT.linkedin}>LinkedIn</a> and <a href={CONTACT.github}>GitHub</a>.
+      </p>
+      <p><a href="/cv">My CV</a> has the full timeline.</p>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .about {
+    max-width: var(--measure-text);
+    padding-top: var(--space-page-top);
+  }
+
+  .draft {
+    margin-bottom: var(--space-after-headline);
+    color: var(--color-text-muted);
+  }
+
+  .title {
+    font-size: var(--text-heading-1);
+  }
+
+  .lead {
+    max-width: var(--measure-narrow);
+    margin-top: var(--space-after-headline);
+    font-size: var(--text-lead);
+  }
+
+  section {
+    margin-top: var(--space-section);
+  }
+
+  h2 {
+    margin-bottom: var(--space-heading);
+    font-size: var(--text-heading-2);
+  }
+
+  section p + p {
+    margin-top: var(--space-stack);
+  }
+</style>
