@@ -157,6 +157,8 @@
   --radius-control: 2px;
   /* Code blocks and panels. */
   --radius-surface: 4px;
+  /* Dash and gap length of dashed lines in diagrams. */
+  --dash-diagram: 4px;
 
   /* ── Motion: durations ──────────────────────────────────────────────── */
   /* Hover and press feedback. */

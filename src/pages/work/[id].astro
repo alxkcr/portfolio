@@ -22,7 +22,7 @@ const { Content } = await render(entry);
 
 const projectLinks = [
   { href: links.repo, text: "Repository on GitHub" },
-  { href: links.docs, text: "Documentation" },
+  { href: links.docs, text: `${title} documentation` },
   { href: links.live, text: "Live site" },
 ].filter((link): link is { href: string; text: string } => link.href !== undefined);
 ---
@@ -30,12 +30,12 @@ const projectLinks = [
 <Base title={`${title} · Work`} description={summary}>
   <article aria-labelledby="writeup-title">
     <header class="writeup-header">
-      <p class="section mono-label"><a href="/work/">Work</a></p>
+      <p class="parent-link mono-label"><a href="/work/">Work</a></p>
       <h1 id="writeup-title">{title}</h1>
       <p class="lead">{summary}</p>
       {
         !reviewed && (
-          <p class="draft mono-label">Draft. This write-up has not been reviewed yet and may change.</p>
+          <p class="draft">Draft. This write-up has not been reviewed yet and may change.</p>
         )
       }
       <dl class="facts">
@@ -74,13 +74,8 @@ const projectLinks = [
     padding-top: var(--space-page-top);
   }
 
-  .section {
+  .parent-link {
     margin-bottom: var(--space-heading);
-  }
-
-  .section a {
-    display: inline-block;
-    padding-block: var(--space-1);
   }
 
   h1 {
@@ -98,7 +93,7 @@ const projectLinks = [
     margin-top: var(--space-stack);
     padding: var(--space-2) var(--space-3);
     border: var(--border-hairline) solid var(--color-rule);
-    color: var(--color-text);
+    font-size: var(--text-small);
   }
 
   .facts {
@@ -126,6 +121,7 @@ const projectLinks = [
     list-style: none;
   }
 
+  .parent-link a,
   .links a {
     display: inline-block;
     padding-block: var(--space-1);

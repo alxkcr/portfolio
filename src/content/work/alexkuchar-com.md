@@ -14,7 +14,7 @@ I have no professional software experience to point to yet. Dogear is the strong
 
 ## What I built
 
-A static Astro site with no server runtime and no analytics. Every color, type size, spacing, radius and duration lives in one tokens file. One test fails if a raw value appears anywhere else, and another checks every color pair against the WCAG 2.2 AA contrast minimums. The fonts are self-hosted, so no page makes a request to another site.
+A static Astro site with no server runtime and no analytics. Every color, type size, spacing, radius and duration lives in one tokens file. One test fails if a raw value appears in any other stylesheet, and another checks every color pair against the WCAG 2.2 AA contrast minimums. The fonts are self-hosted, so no page makes a request to another site.
 
 The other tests drive the built site in a browser with Playwright. They read the list of pages from the build output, so a new page is covered without editing a test. Every page has to pass an axe accessibility scan, have no broken internal links, make no request to another origin, have a working skip link and a visible focus indicator, stay still with reduced motion on, and fit a 320 px screen without scrolling sideways.
 

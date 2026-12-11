@@ -67,6 +67,7 @@ Sizes are in rem so the site follows the reader's browser font size.
 ## Spacing, radius, motion
 
 - Spacing steps `--space-1` … `--space-24` are multiples of 4 px (0.25rem); role tokens (`--space-tight`, `--space-stack`, `--space-heading`, `--space-section`, `--space-page-top`, `--space-after-headline`, `--space-band`, `--space-gutter`, `--space-inset`, `--space-inline`) point at them. `--space-gutter` is fluid between `--space-6` and `--space-16`. The focus offset is 4 px.
+- Dashed lines in diagrams use `--dash-diagram` (4 px dash, 4 px gap).
 - Radius: `--radius-none` for the editorial page, `--radius-control` (2 px) for focus rings and inline code, `--radius-surface` (4 px) for code blocks.
 - Durations: `--duration-feedback` 100 ms (hover), `--duration-change` 200 ms, `--duration-exit` 150 ms. Easings: `--ease-standard`, `--ease-enter` (decelerate), `--ease-exit` (accelerate), from Material 3.
 - Under `prefers-reduced-motion: reduce`, `--duration-change` and `--duration-exit` become 0 ms; colour fades on hover stay.

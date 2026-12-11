@@ -107,9 +107,9 @@ I chose a modular monolith over microservices because one developer with no need
 
 ## What I learned
 
-The ADRs also record where the first version was wrong. Two changes stand out.
+The ADRs record what didn’t work as well as what did. Two examples:
 
 - Search first asked Open Library in the same request whenever Elasticsearch found fewer than five books. An uncached call with a five-second timeout stalled search as you type, and search failed whenever Elasticsearch was down. Now Elasticsearch answers, PostgreSQL answers when it can’t, Open Library has its own endpoint that the app calls after a longer typing pause, and Redis caches book details and Open Library results ([ADR 0021](https://github.com/alxkcr/dogear/blob/main/docs/adr/0021-search-fallbacks-and-redis-cache.md)).
-- CI took about six minutes. Sharding the API tests by module set a target of two to two and a half, but five jobs downloading dependencies from Maven Central at once were rate-limited. Now one job fills the dependency cache and the others run offline ([ADR 0019](https://github.com/alxkcr/dogear/blob/main/docs/adr/0019-sharded-ci.md)).
+- CI took about six minutes. Sharding the API tests by module set a target of two to two and a half. Letting every shard fill the shared dependency cache was rejected: five jobs downloading from Maven Central at once were rate-limited. One job fills the cache and the others run offline ([ADR 0019](https://github.com/alxkcr/dogear/blob/main/docs/adr/0019-sharded-ci.md)).
 
-The API is feature-complete and waiting for its first deployment ([API roadmap](https://github.com/alxkcr/dogear/issues/1)). A mobile app built with Expo and a companion website built with Astro are in progress ([app and website roadmap](https://github.com/alxkcr/dogear/issues/65)).
+The first deployment is tracked in the [API roadmap](https://github.com/alxkcr/dogear/issues/1). A mobile app built with Expo and a companion website built with Astro are in progress ([app and website roadmap](https://github.com/alxkcr/dogear/issues/65)).

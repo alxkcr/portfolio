@@ -38,7 +38,7 @@
 }
 
 .diagram-dashed {
-  stroke-dasharray: var(--space-1) var(--space-1);
+  stroke-dasharray: var(--dash-diagram) var(--dash-diagram);
 }
 
 .diagram-arrow {
@@ -52,20 +52,22 @@
   text-anchor: middle;
 }
 
+/* --text-small, not --text-label: the diagram scales down to 0.8 at 320 px
+ * wide, and text must stay at 11 px or above. */
 .diagram-name {
   fill: var(--color-text);
   font-family: var(--font-mono);
-  font-size: var(--text-label);
+  font-size: var(--text-small);
 }
 
 .diagram-note {
   fill: var(--color-text-muted);
   font-family: var(--font-text);
-  font-size: var(--text-label);
+  font-size: var(--text-small);
 }
 
 .diagram-title {
   fill: var(--color-text);
   font-family: var(--font-display);
-  font-size: var(--text-small);
+  font-size: var(--text-body);
 }

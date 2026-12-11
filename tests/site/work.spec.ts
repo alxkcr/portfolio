@@ -57,14 +57,8 @@ test.describe("the Dogear write-up", () => {
   test("shows the architecture as an image with a text alternative", async ({ page }) => {
     const diagram = page.getByRole("img", { name: "Dogear architecture" });
     await expect(diagram).toBeVisible();
-    const description = await diagram.evaluate((svg) =>
-      (svg.getAttribute("aria-describedby") ?? "")
-        .split(" ")
-        .map((id) => document.getElementById(id)?.textContent ?? "")
-        .join(" "),
-    );
     for (const part of ["Caddy", "PostgreSQL", "Elasticsearch", "Redis", "Cloudflare R2", "Open Library", "SMTP", "Vault"]) {
-      expect(description).toContain(part);
+      await expect(diagram).toHaveAccessibleDescription(new RegExp(part));
     }
   });
 });
