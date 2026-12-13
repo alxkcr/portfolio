@@ -170,7 +170,7 @@
   --size-icon: 1.25rem;
   --stroke-icon: 2;
 
-  /* The circuit-vein leaf: the favicon, the touch icon and the mark on
+  /* The circuit seedling: the favicon, the touch icon and the mark on
    * preview images. Paper, not the accent: moss is reserved for links and
    * the current page. It sits on its own ink tile so it reads on light and
    * dark browser tabs alike. */
@@ -242,11 +242,11 @@
    * tokens above. */
   /* Margin around the card's content. */
   --preview-margin: 80px;
-  /* The leaf in the top-left corner. */
+  /* The seedling in the top-left corner. */
   --preview-icon: 56px;
-  /* Between the leaf and the site name. */
+  /* Between the seedling and the site name. */
   --preview-gap-inline: 16px;
-  /* The site name beside the leaf: mono label. 28 px stays above the 11 px
+  /* The site name beside the seedling: mono label. 28 px stays above the 11 px
    * floor when a chat shows the card at 500 px wide. */
   --preview-text-label: 28px;
   /* The page title: Fraunces. */

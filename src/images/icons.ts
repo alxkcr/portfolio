@@ -1,10 +1,10 @@
 /**
- * The site's icon files, drawn from the leaf in the token colours:
+ * The site's icon files, drawn from the seedling in the token colours:
  * an SVG favicon, a favicon.ico for clients that ask for it without reading
  * the page (feed readers, for one), and the 180 px touch icon.
  */
 import { Resvg } from "@resvg/resvg-js";
-import { leafSvg } from "../icon/leaf.ts";
+import { seedlingSvg } from "../icon/seedling.ts";
 import { ICON_PATHS } from "../meta.ts";
 import { readTokens, resolveColor, resolveNumber } from "../styles/token-values.ts";
 
@@ -46,8 +46,8 @@ export function iconFiles(tokens: Map<string, string> = readTokens()): Map<strin
   const tileColor = resolveColor(tokens, "--color-icon-tile");
   const stroke = resolveNumber(tokens, "--stroke-icon");
 
-  const favicon = leafSvg({ color, stroke, tile: { shape: "rounded", color: tileColor } });
-  const touch = leafSvg({ color, stroke, tile: { shape: "full-bleed", color: tileColor } });
+  const favicon = seedlingSvg({ color, stroke, tile: { shape: "rounded", color: tileColor } });
+  const touch = seedlingSvg({ color, stroke, tile: { shape: "full-bleed", color: tileColor } });
 
   return new Map([
     [ICON_PATHS.svg, { body: Buffer.from(favicon), type: "image/svg+xml" }],
