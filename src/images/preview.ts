@@ -1,13 +1,13 @@
 /**
  * The link preview of a page: a card in the site's colours and fonts with the
- * leaf, the site name, the page title and its description, drawn with Satori
+ * seedling, the site name, the page title and its description, drawn with Satori
  * and rasterised to PNG. Every value comes from tokens.css.
  */
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
 import satori, { type Font, type FontWeight } from "satori";
-import { leafSvg } from "../icon/leaf.ts";
+import { seedlingSvg } from "../icon/seedling.ts";
 import { PREVIEW_SIZE } from "../meta.ts";
 import { SITE_URL } from "../site.ts";
 import { readTokens, resolveColor, resolveFamily, resolveNumber, resolvePx, resolveToken } from "../styles/token-values.ts";
@@ -68,12 +68,8 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
     { name: mono, data: fontFile(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${regular}-normal.woff`), weight: regular, style: "normal" },
   ];
 
-  const leaf = leafSvg({
-    color: resolveColor(tokens, "--color-icon"),
-    stroke: resolveNumber(tokens, "--stroke-icon"),
-    size: iconSize,
-  });
-  const leafSrc = `data:image/svg+xml;base64,${Buffer.from(leaf).toString("base64")}`;
+  const seedling = seedlingSvg({ size: iconSize });
+  const iconSrc = `data:image/svg+xml;base64,${Buffer.from(seedling).toString("base64")}`;
 
   const color = {
     bg: resolveColor(tokens, "--color-bg"),
@@ -107,7 +103,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
             borderBottom: `${resolveToken(tokens, "--border-hairline")} solid ${color.rule}`,
           },
           [
-            element("img", { width: iconSize, height: iconSize }, undefined, { src: leafSrc, width: iconSize, height: iconSize }),
+            element("img", { width: iconSize, height: iconSize }, undefined, { src: iconSrc, width: iconSize, height: iconSize }),
             element(
               "div",
               {

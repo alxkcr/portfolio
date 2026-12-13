@@ -14,7 +14,7 @@ The word lists are hard rules (r59, r60): a listed word in any text an agent wri
 | Same radius and soft shadow on every surface | Radius per component role; elevation by a lighter surface | r17, §7 |
 | Even sections, identical spacing everywhere | Deliberate rhythm: large headline, tight mono metadata | r6 |
 | Fade-in on scroll for every section | Motion only for feedback, orientation or continuity | r22 |
-| Emoji as icons or bullets; glassmorphism; 3D blobs | The circuit-vein leaf as the only mark; flat ink surfaces | r54, §7 |
+| Emoji as icons or bullets; glassmorphism; 3D blobs | The seedling emoji as the site icon and nowhere else; flat ink surfaces | r54, §7 |
 | Generated illustrations or photos, no real work shown | Real diagrams drawn in the site's style, real code, links to the repository | r67 |
 | Bento grids; a dark hero section bolted onto a light page | One dark page throughout; layout from content | §7 |
 | Rules, small caps and drop caps sprinkled for "editorial" flavour | Each device used only where it has a job | r6 |

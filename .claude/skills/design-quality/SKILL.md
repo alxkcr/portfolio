@@ -14,7 +14,7 @@ Rule numbers such as (r14) point to section 9 of `docs/research/ui-quality.md`; 
 - Dark only, no theme switch: an ink background with paper text, never pure black or pure white (r20, overridden).
 - Three families, each with one job: a serif for display (Fraunces), a serif for text (Newsreader), a mono for metadata such as dates, tags, code and small labels (JetBrains Mono) (r7, overridden).
 - One moss accent, for links and the current page only (r14, overridden).
-- The icon is a single leaf whose veins are circuit traces with solder-point dots, monoline, legible at favicon size.
+- The icon is the seedling emoji, Alex's choice and the one emoji on the site; it stays legible at favicon size.
 - Every color, type, spacing, radius and duration value comes from the one tokens stylesheet; a raw hex or px value in a component is a finding (r1, r8, r23).
 - Editorial devices appear only where they have a job: thin rules between sections, small-caps labels, a drop cap on a post's first paragraph, a narrow reading column. Used as decoration, each one is a default (r6).
 

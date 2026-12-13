@@ -30,7 +30,7 @@ const fullTitle = title ? `${title} · ${SITE_NAME}` : `${SITE_NAME} · Backend 
 const previewTitle = title ?? SITE_NAME;
 const canonicalUrl = canonical ? new URL(Astro.url.pathname, SITE_URL).href : undefined;
 const previewImage = new URL(previewImagePath(Astro.url.pathname), SITE_URL).href;
-const previewAlt = `“${previewTitle}” and the page description, under the alexkuchar.com name and leaf icon`;
+const previewAlt = `“${previewTitle}” and the page description, under the alexkuchar.com name and seedling icon`;
 ---
 
 <!doctype html>

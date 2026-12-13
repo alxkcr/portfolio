@@ -37,7 +37,7 @@ CI (`.github/workflows/ci.yml`) runs all of the above on every pull request and 
 | `src/styles/fonts.css` | Self-hosted Fraunces, Newsreader and JetBrains Mono, Latin subset (covers German). |
 | `src/layouts/Base.astro` | Page shell: head metadata (canonical URL, icons, link preview), skip link, header, main, footer. |
 | `src/meta.ts` | The paths of the icon files and preview images, shared by the layout and the build step that draws them. |
-| `src/icon/leaf.ts` | The circuit-vein leaf icon, as SVG. |
+| `src/icon/seedling.ts` | The seedling emoji icon: the emoji as text for the favicon, the Noto Emoji drawing for the other files. |
 | `src/images/` | The build step that draws the icon files and each page's preview image. |
 | `src/pages/` | One file per route. |
 | `src/cv.ts` | The CV in English and German: one source for `/cv`, `/cv/de` and both PDFs. |
@@ -67,4 +67,4 @@ Tags come from the fixed list in `src/writing/tags.ts` (`engineering`, `ai-workf
 
 ## Licence
 
-The code is MIT-licensed. The written content (posts, Work write-ups, About, the CV and the site's copy) is © Alex Kuchar, all rights reserved. See [LICENSE](LICENSE) for what falls under which.
+The code is MIT-licensed. The written content (posts, Work write-ups, About, the CV and the site's copy) is © Alex Kuchar, all rights reserved. See [LICENSE](LICENSE) for what falls under which. The seedling artwork in `src/icon/seedling.ts` is from [Noto Emoji](https://github.com/googlefonts/noto-emoji), © Google LLC, under the Apache License 2.0.

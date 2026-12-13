@@ -34,7 +34,6 @@ export const PAIRS: readonly Pair[] = [
   { foreground: "--color-rule", background: "--color-bg", requirement: "nonText", use: "Rules that carry meaning" },
   { foreground: "--color-rule", background: "--color-surface", requirement: "nonText", use: "Rules that carry meaning in panels" },
   { foreground: "--color-rule-subtle", background: "--color-bg", requirement: "decorative", use: "Decorative section rules (exempt)" },
-  { foreground: "--color-icon", background: "--color-icon-tile", requirement: "nonText", use: "The leaf icon on its tile" },
   { foreground: "--print-text", background: "--print-paper", requirement: "text", use: "CV PDFs: text and links" },
   { foreground: "--print-text-muted", background: "--print-paper", requirement: "text", use: "CV PDFs: dates, labels, contact" },
   { foreground: "--print-rule", background: "--print-paper", requirement: "nonText", use: "CV PDFs: section rules" },
