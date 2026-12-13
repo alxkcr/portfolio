@@ -1,12 +1,13 @@
 /**
- * The site's icon files, drawn from the seedling in the token colours:
- * an SVG favicon, a favicon.ico for clients that ask for it without reading
- * the page (feed readers, for one), and the 180 px touch icon.
+ * The site's icon files, all the seedling emoji: an SVG favicon that holds
+ * the emoji as text, a favicon.ico for clients that ask for it without
+ * reading the page (feed readers, for one), and the 180 px touch icon on an
+ * ink tile, because iOS fills a transparent touch icon with black.
  */
 import { Resvg } from "@resvg/resvg-js";
-import { seedlingSvg } from "../icon/seedling.ts";
+import { seedlingEmojiSvg, seedlingSvg } from "../icon/seedling.ts";
 import { ICON_PATHS } from "../meta.ts";
-import { readTokens, resolveColor, resolveNumber } from "../styles/token-values.ts";
+import { readTokens, resolveColor } from "../styles/token-values.ts";
 
 /** The touch icon's size: iOS asks for 180 × 180. */
 const TOUCH_SIZE = 180;
@@ -42,16 +43,12 @@ function ico(images: { size: number; data: Buffer }[]): Buffer {
 
 /** Every icon file, keyed by the path it is served at. */
 export function iconFiles(tokens: Map<string, string> = readTokens()): Map<string, { body: Buffer; type: string }> {
-  const color = resolveColor(tokens, "--color-icon");
-  const tileColor = resolveColor(tokens, "--color-icon-tile");
-  const stroke = resolveNumber(tokens, "--stroke-icon");
-
-  const favicon = seedlingSvg({ color, stroke, tile: { shape: "rounded", color: tileColor } });
-  const touch = seedlingSvg({ color, stroke, tile: { shape: "full-bleed", color: tileColor } });
+  const artwork = seedlingSvg();
+  const touch = seedlingSvg({ tile: resolveColor(tokens, "--color-icon-tile") });
 
   return new Map([
-    [ICON_PATHS.svg, { body: Buffer.from(favicon), type: "image/svg+xml" }],
-    [ICON_PATHS.ico, { body: ico(ICO_SIZES.map((size) => ({ size, data: png(favicon, size) }))), type: "image/x-icon" }],
+    [ICON_PATHS.svg, { body: Buffer.from(seedlingEmojiSvg()), type: "image/svg+xml" }],
+    [ICON_PATHS.ico, { body: ico(ICO_SIZES.map((size) => ({ size, data: png(artwork, size) }))), type: "image/x-icon" }],
     [ICON_PATHS.touch, { body: png(touch, TOUCH_SIZE), type: "image/png" }],
   ]);
 }

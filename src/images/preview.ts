@@ -68,11 +68,7 @@ export function createPreviewRenderer(tokens: Map<string, string> = readTokens()
     { name: mono, data: fontFile(`@fontsource/jetbrains-mono/files/jetbrains-mono-latin-${regular}-normal.woff`), weight: regular, style: "normal" },
   ];
 
-  const seedling = seedlingSvg({
-    color: resolveColor(tokens, "--color-icon"),
-    stroke: resolveNumber(tokens, "--stroke-icon"),
-    size: iconSize,
-  });
+  const seedling = seedlingSvg({ size: iconSize });
   const iconSrc = `data:image/svg+xml;base64,${Buffer.from(seedling).toString("base64")}`;
 
   const color = {

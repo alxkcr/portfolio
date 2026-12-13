@@ -170,11 +170,8 @@
   --size-icon: 1.25rem;
   --stroke-icon: 2;
 
-  /* The circuit seedling: the favicon, the touch icon and the mark on
-   * preview images. Paper, not the accent: moss is reserved for links and
-   * the current page. It sits on its own ink tile so it reads on light and
-   * dark browser tabs alike. */
-  --color-icon: var(--palette-paper);
+  /* The ink tile behind the seedling emoji on the touch icon. The emoji
+   * brings its own colours, so the icon has no colour token. */
   --color-icon-tile: var(--palette-ink);
 
   /* ── Layout ─────────────────────────────────────────────────────────── */

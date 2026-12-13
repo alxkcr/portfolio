@@ -43,5 +43,5 @@ What each page of the site needs on top of [visual.md](visual.md), [interaction.
 
 ## Icon
 
-- The circuit seedling: a stem drawn as a circuit trace rising from a solder-point dot, with two leaves, monoline, in a token color.
+- The seedling emoji (U+1F331): the favicon holds the emoji as text; `favicon.ico`, the touch icon and the preview images use the Noto Emoji drawing.
 - It stays legible at 16 px as a favicon and is also the touch icon; check it at both sizes before merging a change to it.

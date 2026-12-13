@@ -1,65 +1,53 @@
 /**
- * The site's icon: a seedling drawn like a circuit. The stem is a trace that
- * rises from a solder point and carries two leaves, a single monoline on a
- * 24-unit grid. The favicon, the touch icon and the preview images all draw
- * it from here.
+ * The site's icon: the seedling emoji (U+1F331).
  *
- * Checked by eye at 16 px and 180 px: at 16 px the two leaves and the stem
- * read as a seedling and the solder point as its root; at 180 px each leaf
- * outline is distinct. Re-check both sizes after changing a point.
+ * The browser tab gets the emoji itself, as text in an SVG, so each platform
+ * draws its own seedling. Files that cannot hold text (favicon.ico, the touch
+ * icon, the preview images) use the Noto Emoji drawing of the same emoji.
+ *
+ * The artwork below is from Noto Emoji (2D/svg/emoji_u1f331.svg),
+ * © Google LLC, licensed under the Apache License 2.0:
+ * https://github.com/googlefonts/noto-emoji
+ * Its colours and coordinates are the artwork's own, not page design values.
  */
 
-/** The stem: a straight trace from the solder point up to the higher leaf. */
-const STEM = "M12 20.5V10.5";
-/** Two leaves, staggered: the larger one up and to the right, the smaller lower on the left. */
-const LEAVES = ["M12 10.5C12 6 15.5 2.5 21 2.5C21 8 17.5 10.5 12 10.5Z", "M12 14.5C12 11 9 8.5 4 8.5C4 12.5 7 14.5 12 14.5Z"];
-/** The solder point the stem grows from. */
-const SOLDER_POINTS = [{ cx: 12, cy: 20.5 }];
-const SOLDER_RADIUS = 1.75;
+export const SEEDLING_EMOJI = "\u{1F331}";
 
-/**
- * The tile shapes. Like the path coordinates above, these are the icon's own
- * geometry in grid units, not page design values.
- * - rounded: the favicon; the seedling fills the tile.
- * - full-bleed: the touch icon; platforms crop it to their own rounded
- *   shape, so the seedling is inset to three quarters.
- */
-const FULL_BLEED_SCALE = 0.75;
-const FULL_BLEED_INSET = (24 * (1 - FULL_BLEED_SCALE)) / 2;
-const TILES = {
-  rounded: { radius: 5, transform: "" },
-  "full-bleed": { radius: 0, transform: ` transform="translate(${FULL_BLEED_INSET} ${FULL_BLEED_INSET}) scale(${FULL_BLEED_SCALE})"` },
-} as const;
+/** The artwork's grid, in its own units. */
+const GRID = 128;
+const ARTWORK = [
+  { fill: "#99C23B", d: "M67.47,48.2l-1.11,18.48c0,0,3.76,10.64,2.71,25.45c-1.01,14.27-4.8,21.49-5.84,23.99 c-1.04,2.5-3.96,5.63,0,6.88s10.64,0.63,13.56-0.42c2.92-1.04,4.37-6.84,4.8-9.18c1.05-5.79,1.63-16.74-0.5-27.54 C79.46,77.56,76,63.33,76,63.33L67.47,48.2z" },
+  { fill: "#99C23B", d: "M66.78,45.4c0,0,4.28-13.43,14.12-23.62c9.43-9.76,19.06-12.96,26.78-13.92 c8.51-1.06,11.98-0.95,13.44,0.1s0.94,2.7,0.97,4.16c0.19,10.44,0.58,23.97-11.7,36.35C97.28,61.67,87.94,64.04,77.71,65.09 c-10.22,1.04-9.06-3.62-9.06-3.62L66.78,45.4z" },
+  { fill: "#99C23B", d: "M2.98,37.05c-0.37,1.83,9.29,23.31,27.95,30.07c20.09,7.29,39.03,0,39.03,0l1.56-19.34l-4.75-2.38 c0,0-10.07-11.11-21.26-15.21c-11.6-4.25-24.71-4.58-33.64,0.19C6.27,33.38,3.18,36.08,2.98,37.05z" },
+  { fill: "#E6DC9F", d: "M86.68,30.68c-9.3,11.02-13.99,22.13-14.48,25.03s1.12,2.78,2.03,1.55 c1.64-2.22,7.35-12.37,15.85-22.04c7.36-8.36,18.56-17.4,20.2-19.33c1.02-1.2-0.1-2.71-1.64-2.03 C107.1,14.53,96.19,19.41,86.68,30.68z" },
+  { fill: "#E6DC9F", d: "M41.43,41c-13.6-4.68-23.55-4.05-25.58-3.37c-2.03,0.68-1.93,2.9,0.48,3.19s12.24,1.27,24.56,5.7 c13.15,4.74,22.52,11.89,24.17,12.86c1.64,0.97,2.71-0.97,1.26-2.71C65.21,55.36,56.43,46.16,41.43,41z" },
+] as const;
+
+/** The touch icon is cropped to the platform's own rounded shape, so the seedling is inset. */
+const TILE_SCALE = 0.7;
+const TILE_INSET = (GRID * (1 - TILE_SCALE)) / 2;
+
+/** The favicon: the emoji as text, drawn by the visitor's own emoji font. */
+export function seedlingEmojiSvg(): string {
+  return (
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">` +
+    `<text x="50" y="50" font-size="84" text-anchor="middle" dominant-baseline="central">${SEEDLING_EMOJI}</text>` +
+    `</svg>`
+  );
+}
 
 export interface SeedlingOptions {
-  /** Colour of the seedling, a hex value from the tokens. */
-  color: string;
-  /** Stroke width in grid units (the icon grid is 24 units). */
-  stroke: number;
-  /**
-   * The tile behind the seedling: `rounded` for the favicon, `full-bleed` for the
-   * touch icon (the platform rounds the corners, so the seedling is inset), or
-   * none for a seedling drawn straight onto another surface.
-   */
-  tile?: { shape: keyof typeof TILES; color: string };
+  /** A full-bleed tile behind the seedling, a hex value from the tokens; the seedling is inset on it. */
+  tile?: string;
   /** Rendered size in px; omit to let the SVG scale to its container. */
   size?: number;
 }
 
-/** The seedling as a standalone SVG document. */
-export function seedlingSvg({ color, stroke, tile, size }: SeedlingOptions): string {
+/** The Noto drawing of the seedling as a standalone SVG document. */
+export function seedlingSvg({ tile, size }: SeedlingOptions = {}): string {
   const dimensions = size === undefined ? "" : ` width="${size}" height="${size}"`;
-  const shape = tile ? TILES[tile.shape] : undefined;
-  const background = tile && shape ? `<rect width="24" height="24" rx="${shape.radius}" fill="${tile.color}"/>` : "";
-  const transform = shape?.transform ?? "";
-  const lines = [STEM, ...LEAVES].map((d) => `<path d="${d}"/>`).join("");
-  const points = SOLDER_POINTS.map(({ cx, cy }) => `<circle cx="${cx}" cy="${cy}" r="${SOLDER_RADIUS}"/>`).join("");
-  return (
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"${dimensions}>` +
-    background +
-    `<g${transform}>` +
-    `<g fill="none" stroke="${color}" stroke-width="${stroke}" stroke-linecap="round" stroke-linejoin="round">${lines}</g>` +
-    `<g fill="${color}">${points}</g>` +
-    `</g></svg>`
-  );
+  const background = tile ? `<rect width="${GRID}" height="${GRID}" fill="${tile}"/>` : "";
+  const transform = tile ? ` transform="translate(${TILE_INSET} ${TILE_INSET}) scale(${TILE_SCALE})"` : "";
+  const shapes = ARTWORK.map(({ fill, d }) => `<path fill="${fill}" d="${d}"/>`).join("");
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${GRID} ${GRID}"${dimensions}>${background}<g${transform}>${shapes}</g></svg>`;
 }
