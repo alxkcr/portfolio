@@ -80,8 +80,12 @@ test("the postal address comes from IMPRINT_ADDRESS at build time, never from th
     for (const line of address.split(" | ")) expect(html, file).toContain(line);
     expect(html, file).not.toContain("[Straße und Hausnummer]");
   }
-  // With the address in place, the Impressum has nothing left to mark as a placeholder.
-  expect(readFileSync(join(build.dist, "impressum/index.html"), "utf8")).not.toContain("Platzhalter");
+  // With the address in place, neither page has anything left to mark as a placeholder.
+  for (const file of ["impressum/index.html", "datenschutz/index.html"]) {
+    const main = readFileSync(join(build.dist, file), "utf8").split("<main")[1]?.split("</main>")[0] ?? "";
+    expect(main, file).not.toContain("Platzhalter");
+    expect(main.replace(/<[^>]*>/g, ""), file).not.toMatch(/\[[^\]]+\]/);
+  }
 });
 
 test("without IMPRINT_ADDRESS the legal pages show marked placeholders", async ({}, testInfo) => {

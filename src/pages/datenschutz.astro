@@ -22,7 +22,11 @@ import { CONTACT } from "../site.ts";
     {PROVIDER.country}<br />
     E-Mail: <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
   </address>
-  <p class="notice">Die Angaben in eckigen Klammern sind Platzhalter und werden vor der Veröffentlichung ersetzt.</p>
+  {
+    PROVIDER.addressIsPlaceholder && (
+      <p class="notice">Die Angaben in eckigen Klammern sind Platzhalter und werden vor der Veröffentlichung ersetzt.</p>
+    )
+  }
 
   <h2>Hosting und Server-Logfiles</h2>
   <p>
@@ -45,8 +49,7 @@ import { CONTACT } from "../site.ts";
   <p>
     Dabei können Daten in die USA übermittelt werden. Cloudflare ist nach dem EU-U.S. Data Privacy Framework zertifiziert; die
     Übermittlung stützt sich auf den Angemessenheitsbeschluss der Europäischen Kommission nach Art.&nbsp;45 DSGVO. Die Daten werden
-    gelöscht, sobald sie für diese Zwecke nicht mehr gebraucht werden; Cloudflare speichert sie höchstens [Speicherdauer der
-    Logfiles]. Einzelheiten stehen in der
+    gelöscht, sobald sie für diese Zwecke nicht mehr gebraucht werden. Einzelheiten stehen in der
     <a href="https://www.cloudflare.com/de-de/privacypolicy/" hreflang="de">Datenschutzerklärung von Cloudflare</a>.
   </p>
 
@@ -54,8 +57,9 @@ import { CONTACT } from "../site.ts";
   <p>
     Wenn Sie mir eine E-Mail schreiben, verarbeite ich Ihre Adresse, Ihre Nachricht und die technischen Angaben der E-Mail,
     um Ihnen zu antworten. E-Mails an {CONTACT.email} empfängt ein Mailserver, den ich selbst betreibe; ich nutze dafür keinen E-Mail-Dienst wie
-    Gmail oder Outlook. Der Server läuft bei [Anbieter und Standort des Servers], der die Daten in meinem Auftrag nach
-    Art.&nbsp;28 DSGVO verarbeitet.
+    Gmail oder Outlook. Der Server steht in einem Rechenzentrum in Deutschland und wird von Prepaid-Host (Einzelunternehmen
+    Christopher Sakel, Im Eichengrund 10, 37170 Uslar) bereitgestellt. Prepaid-Host verarbeitet die Daten in meinem Auftrag
+    nach Art.&nbsp;28 DSGVO.
   </p>
   <p>
     Rechtsgrundlage ist Art.&nbsp;6 Abs.&nbsp;1 lit.&nbsp;b DSGVO, wenn Ihre Nachricht ein Arbeits- oder Ausbildungsverhältnis anbahnt,
